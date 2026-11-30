@@ -198,9 +198,9 @@ export default function BlockchainServicesTabs() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveIndex(idx)}
-                  className={`w-auto shrink-0 lg:w-full lg:shrink flex items-center gap-2.5 lg:gap-3.5 px-4 py-2.5 lg:py-3.5 rounded-[12px] lg:rounded-[14px] text-left whitespace-nowrap lg:whitespace-normal transition-all duration-200 cursor-pointer border-0 focus:outline-none ${
+                  className={`w-auto shrink-0 lg:w-full lg:shrink flex items-center justify-start gap-2.5 lg:gap-3.5 px-4 py-2.5 lg:py-3.5 rounded-[12px] lg:rounded-[14px] text-left whitespace-nowrap lg:whitespace-normal transition-all duration-200 cursor-pointer border-0 focus:outline-none ${
                     isActive
-                      ? 'bg-[#00CE44] text-black font-bold shadow-sm'
+                      ? 'bg-[#00CE44] hover:bg-[#00CE44] text-black font-bold shadow-sm'
                       : 'bg-transparent text-[#1a1a1a] hover:bg-black/5 font-medium'
                   }`}
                 >
@@ -210,7 +210,7 @@ export default function BlockchainServicesTabs() {
                       isActive ? 'text-black' : 'text-[#1a1a1a]'
                     }`}
                   />
-                  <span className="text-[14px] sm:text-[15px] leading-snug">
+                  <span className="text-[14px] sm:text-[15px] leading-snug lg:min-w-0 lg:flex-1">
                     {srv.title}
                   </span>
                 </button>
