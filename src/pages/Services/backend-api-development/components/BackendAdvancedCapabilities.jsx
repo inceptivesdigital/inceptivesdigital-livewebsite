@@ -78,18 +78,12 @@ export default function BackendAdvancedCapabilities() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {CAPABILITIES.map((cap, idx) => (
+          {CAPABILITIES.map((cap) => (
             <div
               key={cap.title}
-              className="group bg-[#181818]/90 backdrop-blur-sm border border-[#2C2C2C] hover:border-[#00E522] p-8 transition-all duration-300 flex flex-col justify-between"
+              className="group bg-[#181818]/90 backdrop-blur-sm border border-[#2C2C2C] hover:border-[#00E522] rounded-[20px] p-8 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="text-[13px] font-bold tracking-[0.12em] uppercase text-[#00E522]">
-                    0{idx + 1}
-                  </span>
-                  <span className="w-8 h-[2px] bg-[#2C2C2C] group-hover:bg-[#00E522] transition-colors" />
-                </div>
                 <h3 className="text-[22px] font-bold text-white leading-snug mb-4">
                   {cap.title}
                 </h3>

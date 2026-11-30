@@ -109,24 +109,26 @@ export default function BackendProcess() {
     },
   ]
 
+  const current = steps[activeTab]
+
   return (
     <section
       id="process"
-      className="py-20 lg:py-28 bg-[#0d0e11] relative overflow-hidden"
+      className="py-20 lg:py-28 bg-[#0c0d10] relative overflow-hidden"
     >
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
         {/* Section Header: Centered (H2 = 40px, Subtitle = 16px) */}
-        <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white text-center tracking-tight leading-[1.2] mb-4">
+        <div className="max-w-4xl mx-auto text-center mb-8 sm:mb-10">
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-white text-center tracking-tight leading-tight">
             Our{' '}
             <span className="text-[#00CE44]">Backend &amp; API</span> Development Process
           </h2>
-          <p className="text-white/90 text-[16px] leading-relaxed font-normal text-center max-w-3xl mx-auto">
+          <p className="mt-3 sm:mt-4 text-slate-300 text-[16px] sm:text-[18px] font-normal text-center max-w-3xl mx-auto leading-relaxed">
             Every backend engagement follows a defined path from architecture to deployment. Each phase builds on validated decisions from the one before it, so nothing gets built on an assumption that hasn&apos;t been confirmed.
           </p>
         </div>
 
-        {/* Exact Homepage Circular Process Tabs */}
+        {/* Interactive Step Navigation Tabs (5 Steps): Exact Homepage design */}
         <div
           ref={tabsRef}
           onMouseDown={handleMouseDown}
@@ -134,7 +136,8 @@ export default function BackendProcess() {
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
           onWheel={handleWheel}
-          className="flex items-center justify-start lg:justify-center gap-4 sm:gap-6 lg:gap-8 overflow-x-auto no-scrollbar pb-4 mb-10 cursor-grab active:cursor-grabbing select-none"
+          className="w-full max-w-full flex lg:grid lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-8 overflow-x-auto lg:overflow-visible no-scrollbar mb-10 sm:mb-14 pt-4 pb-4 lg:pt-3 lg:pb-0 scroll-smooth cursor-grab active:cursor-grabbing select-none"
+          style={{ WebkitOverflowScrolling: 'touch' }}
         >
           {steps.map((step, idx) => {
             const isActive = activeTab === idx
@@ -143,47 +146,73 @@ export default function BackendProcess() {
                 key={step.num}
                 type="button"
                 onClick={(e) => handleTabClick(idx, e)}
-                className={`group flex flex-col items-center shrink-0 transition-all duration-300 cursor-pointer ${
-                  isActive ? 'opacity-100 scale-105' : 'opacity-65 hover:opacity-95'
-                }`}
+                className="shrink-0 min-w-[135px] sm:min-w-[155px] lg:min-w-0 group flex flex-col items-center text-center focus:outline-none cursor-pointer transition-all duration-300 pt-1"
               >
+                {/* Circular Icon with Number Badge */}
                 <div
-                  className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full flex flex-col items-center justify-center p-3 border-2 transition-all duration-300 ${
+                  className={`w-14 h-14 sm:w-16 sm:h-16 relative flex items-center justify-center rounded-full mb-3.5 transition-all duration-300 ${
                     isActive
-                      ? 'bg-[#00CE44] border-[#00CE44] text-black shadow-lg'
-                      : 'bg-[#1a1c20] border-white/15 text-white group-hover:border-[#00CE44]/60'
+                      ? 'bg-[#00CE44] scale-105'
+                      : 'bg-[#202125] hover:bg-[#282a30] hover:scale-105'
                   }`}
                 >
                   <img
                     src={step.tabIcon}
                     alt={step.tabTitle}
-                    className={`w-7 h-7 sm:w-8 sm:h-8 object-contain mb-1.5 transition-all ${
+                    className={`w-7 h-7 sm:w-8 sm:h-8 object-contain transition-all duration-300 ${
                       isActive ? 'brightness-0' : ''
                     }`}
-                    loading="lazy"
                   />
-                  <span className="text-[11px] sm:text-xs font-bold leading-tight text-center">
-                    {step.num} {step.tabTitle}
+
+                  <span
+                    className={`absolute -top-1 -right-3.5 sm:-right-4.5 z-10 text-[11px] sm:text-[12px] font-mono font-medium px-2 sm:px-2.5 py-0.5 rounded-[50px] border whitespace-nowrap transition-colors ${
+                      isActive
+                        ? 'bg-black text-[#00CE44] border-[#00CE44]'
+                        : 'bg-black text-[#00CE44] border-[#00CE44]/60 group-hover:border-[#00CE44]'
+                    }`}
+                  >
+                    {step.num}
                   </span>
                 </div>
+
+                {/* Tab Label below circle */}
+                <span
+                  className={`text-[14px] sm:text-[15px] font-normal transition-colors duration-200 whitespace-nowrap ${
+                    isActive
+                      ? 'text-white'
+                      : 'text-slate-400 group-hover:text-slate-200'
+                  }`}
+                >
+                  {step.tabTitle}
+                </span>
               </button>
             )
           })}
         </div>
 
-        {/* Active Step Content Card */}
-        <div className="max-w-4xl mx-auto rounded-[24px] bg-[#18191d] border border-white/10 p-8 sm:p-10 lg:p-12 text-left">
-          <div className="flex items-center gap-3 mb-3">
-            <span className="text-2xl sm:text-3xl font-bold text-[#00CE44]">
-              {steps[activeTab].num}
-            </span>
-            <h3 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-white">
-              {steps[activeTab].cardTitle}
-            </h3>
+        {/* Content Card Box: Exact Homepage card with Green Circle Icon on Left + Title & Text on Right */}
+        <div className="bg-[#1b1c20] border border-[#2d2f36] rounded-[24px] sm:rounded-[28px] p-6 sm:p-9 lg:p-11 shadow-none transition-all duration-300 animate-in fade-in duration-200">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8 lg:gap-10">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-[#00CE44] flex items-center justify-center shrink-0 shadow-none">
+              <img
+                key={current.num}
+                src={current.tabIcon}
+                alt={current.cardTitle}
+                loading="eager"
+                decoding="sync"
+                className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 object-contain brightness-0"
+              />
+            </div>
+
+            <div className="text-left flex-1">
+              <h3 className="text-[22px] sm:text-[25px] font-bold text-[#00CE44] leading-tight mb-2.5 sm:mb-3">
+                {current.cardTitle}
+              </h3>
+              <p className="text-[15px] sm:text-[16px] text-slate-300 leading-relaxed font-normal max-w-4xl">
+                {current.cardDesc}
+              </p>
+            </div>
           </div>
-          <p className="text-white/90 text-sm sm:text-[16px] leading-relaxed font-normal">
-            {steps[activeTab].cardDesc}
-          </p>
         </div>
       </div>
     </section>

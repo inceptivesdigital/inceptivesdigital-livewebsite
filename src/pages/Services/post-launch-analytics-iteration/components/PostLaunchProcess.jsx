@@ -139,20 +139,20 @@ export default function PostLaunchProcess() {
   const activeStep = steps[activeTab]
 
   return (
-    <section className="py-16 sm:py-24 bg-[#0a0a0a] relative">
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
+    <section className="py-20 lg:py-24 bg-[#000000] text-white relative">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px]">
         {/* Header */}
-        <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white text-center tracking-tight leading-[1.2] mb-4">
+        <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-12">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold text-white tracking-tight leading-[1.16] mb-4">
             How Post-Launch Analytics and Iteration{' '}
             <span className="text-[#00CE44]">Engagement Run at Our Studio</span>
           </h2>
-          <p className="text-white/80 text-sm sm:text-base text-center leading-relaxed font-normal max-w-3xl mx-auto">
-            A structured five-step cycle drives each engagement, with every priority set by what the product's analytics reveal, not assumptions.
+          <p className="text-white/85 text-sm sm:text-base leading-relaxed font-normal">
+            A structured five-step cycle drives each engagement, with every priority set by what the product&apos;s analytics reveal, not assumptions.
           </p>
         </div>
 
-        {/* Draggable Tab Bar */}
+        {/* Single-Line Pill Tabs Bar matching Cross-Platform */}
         <div
           ref={tabsRef}
           onMouseDown={handleMouseDown}
@@ -160,53 +160,55 @@ export default function PostLaunchProcess() {
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
           onWheel={handleWheel}
-          className="flex items-center gap-3 overflow-x-auto pb-4 mb-8 sm:mb-12 no-scrollbar cursor-grab active:cursor-grabbing select-none"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          className="w-full max-w-full flex lg:grid lg:grid-cols-5 items-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-4 select-none scroll-smooth cursor-grab active:cursor-grabbing [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          style={{ WebkitOverflowScrolling: 'touch' }}
         >
           {steps.map((step, idx) => {
             const isActive = activeTab === idx
             return (
               <button
                 key={idx}
+                type="button"
                 onClick={(e) => handleTabClick(idx, e)}
-                className={`shrink-0 px-6 sm:px-8 py-3.5 sm:py-4 rounded-none font-bold text-sm sm:text-base transition-all duration-200 border-0 ${
+                className={`rounded-full shrink-0 lg:shrink min-w-[200px] lg:min-w-0 lg:w-full flex items-center justify-start gap-3 py-1.5 pl-1.5 pr-4 transition-all duration-200 cursor-pointer border-0 select-none ${
                   isActive
-                    ? 'bg-[#00CE44] text-black shadow-none'
-                    : 'bg-[#161616] text-white/80 hover:bg-[#222222] hover:text-white'
+                    ? 'bg-[#00CE44] text-white font-semibold'
+                    : 'bg-[#2c2c2c] hover:bg-[#383838] text-white/90 font-medium'
                 }`}
               >
-                <span className="mr-2 opacity-60">{step.num}</span>
-                {step.title}
+                <span className="w-8 h-8 rounded-full bg-white text-black font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0">
+                  {step.num.replace('.', '')}
+                </span>
+                <span className="text-sm sm:text-[15px] whitespace-nowrap lg:truncate">
+                  {step.title}
+                </span>
               </button>
             )
           })}
         </div>
 
-        {/* Active Step Content Card */}
-        <div className="p-8 sm:p-12 lg:p-14 rounded-[24px] bg-[#141414] border-0 text-left relative overflow-hidden">
+        {/* Wide Dark Grey Content Panel matching Cross-Platform */}
+        <div className="bg-[#333333] rounded-[14px] px-7 sm:px-10 lg:px-12 py-10 sm:py-12 min-h-[210px] text-left border-0">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column */}
             <div className="lg:col-span-7">
-              <div className="text-[#00CE44] text-xs sm:text-sm font-bold uppercase tracking-widest mb-2">
-                Step {activeStep.num}
-              </div>
-              <h3 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-white tracking-tight leading-tight mb-4">
+              <h3 className="text-2xl sm:text-[26px] font-bold text-[#00CE44] tracking-tight mb-2">
                 {activeStep.title}
               </h3>
-              <p className="text-[#00CE44] text-sm sm:text-base font-medium mb-6">
+              <p className="text-white text-sm sm:text-base font-medium mb-4">
                 {activeStep.tagline}
               </p>
-              <div className="text-white/85 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal">
+              <div className="text-white/90 text-sm sm:text-base leading-relaxed font-normal">
                 {activeStep.desc}
               </div>
             </div>
 
             {/* Right Deliverables Column */}
-            <div className="lg:col-span-5 bg-[#1b1b1b] p-6 sm:p-8 rounded-[18px]">
+            <div className="lg:col-span-5 bg-[#262626] p-6 sm:p-7 rounded-[14px]">
               <h4 className="text-white text-base sm:text-lg font-bold mb-4 tracking-tight">
                 Key Cycle Deliverables:
               </h4>
-              <ul className="space-y-3 text-white/85 text-xs sm:text-sm leading-relaxed">
+              <ul className="space-y-2.5 text-white/90 text-xs sm:text-sm leading-relaxed">
                 {activeStep.deliverables.map((item, i) => (
                   <li key={i} className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#00CE44] mt-2 shrink-0" />

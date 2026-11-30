@@ -245,24 +245,52 @@ export default function BlogDetailPage() {
     async ({ silent = false } = {}) => {
       if (!slug) return
 
-      const cachedRaw = getCachedPost(slug)
+      let cachedRaw = getCachedPost(slug)
+      let fromInitialSsr = false
+      if (!cachedRaw && typeof document !== 'undefined') {
+        try {
+          const el = document.getElementById('__ID_INITIAL_POST__')
+          if (el?.textContent) {
+            const parsed = JSON.parse(el.textContent)
+            if (parsed && parsed.slug === slug) {
+              cachedRaw = parsed
+              fromInitialSsr = true
+              setCachedPost(slug, parsed)
+            }
+          }
+        } catch {
+          // Ignore malformed inline post JSON
+        }
+      }
       if (cachedRaw) {
         const instantFormatted = formatRawPost(cachedRaw)
         setPost(instantFormatted)
         setNotFound(false)
         setLoading(false)
         applyYoastSeoToHead(cachedRaw, instantFormatted)
+        if (fromInitialSsr && !silent) return
       } else if (!silent) {
         setLoading(true)
         setNotFound(false)
       }
 
       try {
-        const res = await fetch(
-          `${WP_API_BASE}/posts?slug=${encodeURIComponent(slug)}&_embed=1`
-        )
-        if (!res.ok) throw new Error(`Status ${res.status}`)
-        const data = await res.json()
+        let data
+        try {
+          const res = await fetch(
+            `${WP_API_BASE}/posts?slug=${encodeURIComponent(slug)}&_embed=1`
+          )
+          if (!res.ok) throw new Error(`Status ${res.status}`)
+          data = await res.json()
+        } catch {
+          // Fallback to same-origin SSR JSON endpoint if WP Engine caches wrong CORS origin
+          const fallbackRes = await fetch(
+            `/api/blog-seo?slug=${encodeURIComponent(slug)}&format=json`
+          )
+          if (!fallbackRes.ok) throw new Error(`Fallback ${fallbackRes.status}`)
+          const fallbackJson = await fallbackRes.json()
+          data = fallbackJson?.post ? [fallbackJson.post] : []
+        }
 
         if (!Array.isArray(data) || data.length === 0) {
           if (!cachedRaw) {

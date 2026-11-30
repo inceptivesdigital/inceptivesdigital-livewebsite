@@ -78,7 +78,7 @@ export default function FlutterIndustries() {
           {industries.map((ind) => (
             <div
               key={ind.name}
-              className="group p-6 sm:p-7 xl:p-8 flex flex-col justify-start bg-[#18191d] hover:bg-[#00CE44] transition-all duration-300 min-h-[280px] lg:min-h-[300px] h-full select-none text-left"
+              className="group p-6 sm:p-7 xl:p-8 flex flex-col justify-start bg-[#18191d] hover:bg-[#00CE44] transition-all duration-300 min-h-[280px] lg:min-h-auto h-full select-none text-left"
             >
               {/* Icon (35px x 35px): Green by default, Solid Black on Card Hover */}
               <div className="w-[35px] h-[35px] mb-6 sm:mb-8 flex items-center justify-start shrink-0">

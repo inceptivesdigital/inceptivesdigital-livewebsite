@@ -77,7 +77,7 @@ export default function AndroidIndustries() {
           {industries.map((ind) => (
             <div
               key={ind.title}
-              className="group p-6 sm:p-7 xl:p-8 flex flex-col justify-start bg-[#18191d] hover:bg-[#00CE44] transition-all duration-300 min-h-[280px] lg:min-h-[300px] h-full select-none text-left"
+              className="group p-6 sm:p-7 xl:p-8 flex flex-col justify-start bg-[#18191d] hover:bg-[#00CE44] transition-all duration-300 min-h-[280px] lg:min-h-auto h-full select-none text-left"
             >
               {/* Icon (35px x 35px) */}
               <div className="w-[35px] h-[35px] mb-6 sm:mb-8 flex items-center justify-start shrink-0">

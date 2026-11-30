@@ -91,6 +91,7 @@ function applySeoAndBody(baseHtml, seo, bodyHtml) {
   const safeImage = escapeHtmlAttr(seo.image || `${SITE_URL}/assets/ID-logo.jpg`)
 
   let out = baseHtml
+  out = out.replace(/<link\s+rel=["']preload["'][^>]*hero-banner[^>]*>\s*/gi, '')
   out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
   out = out.replace(
     /<meta\s+name=["']robots["']\s+content=["'][^"']*["']\s*\/?>/i,
@@ -140,6 +141,11 @@ function applySeoAndBody(baseHtml, seo, bodyHtml) {
   if (seo.jsonLd) {
     const ldScript = `<script type="application/ld+json">${JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')}</script>\n  </head>`
     out = out.replace(/<\/head>/i, ldScript)
+  }
+
+  if (seo.initialPost) {
+    const postScript = `<script id="__ID_INITIAL_POST__" type="application/json">${JSON.stringify(seo.initialPost).replace(/</g, '\\u003c')}</script>\n  </head>`
+    out = out.replace(/<\/head>/i, postScript)
   }
 
   if (bodyHtml) {
@@ -212,6 +218,14 @@ export default async function handler(req, res) {
 
     const posts = await fetchWpJson(`/posts?slug=${encodeURIComponent(slug)}&_embed=1`)
     const post = Array.isArray(posts) ? posts[0] : null
+
+    if (req.query?.format === 'json') {
+      if (!post) {
+        return res.status(404).json({ ok: false, error: 'Post not found' })
+      }
+      res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400')
+      return res.status(200).json({ ok: true, post })
+    }
 
     if (!post) {
       const notFoundHtml = applySeoAndBody(
@@ -286,6 +300,7 @@ export default async function handler(req, res) {
         ogType: 'article',
         image: featuredImg,
         jsonLd,
+        initialPost: post,
       },
       bodyHtml
     )

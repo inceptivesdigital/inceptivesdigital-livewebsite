@@ -1,6 +1,5 @@
 import React from 'react';
-import { Check } from 'lucide-react';
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 
 const PRICING_TIERS = [
   {
@@ -16,7 +15,6 @@ const PRICING_TIERS = [
   {
     name: 'Full-System Backend Build',
     price: '$50,000 - $110,000',
-    highlighted: true,
     features: [
       'Up to 40 API endpoints across REST, GraphQL, or gRPC',
       'Multi-database architecture with Redis caching layer',
@@ -39,69 +37,63 @@ const PRICING_TIERS = [
 export default function BackendCostSection() {
   return (
     <>
-      <section className="bg-[#F8F9FA] py-20 lg:py-[100px] border-t border-[#EAEAEA]">
-        <div className="max-w-[1340px] mx-auto px-6 sm:px-10">
-          <div className="max-w-[820px] mb-12">
-            <h2 className="text-[32px] sm:text-[40px] font-bold text-[#111111] leading-[1.2] tracking-[-0.02em] mb-5">
-              Flexible Pricing Models Built Around Your Backend Scope
+      <section className="py-16 sm:py-24 bg-[#000000]">
+        <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
+          {/* Section Header: Centered matching mobile-app-development */}
+          <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
+            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white text-center tracking-tight leading-[1.2] mb-4">
+              <span className="text-[#00CE44]">Flexible Pricing Models</span>{' '}
+              Built Around Your Backend Scope
             </h2>
-            <p className="text-[16px] text-[#555555] leading-[1.65]">
+            <p className="text-white/90 text-[16px] text-center leading-relaxed font-normal max-w-3xl mx-auto">
               Backend &amp; API development costs are scoped to the project, confirmed before the first sprint, and never left open-ended once the engagement starts. The main{' '}
               <Link
                 to="/blog/factors-affecting-app-development-cost"
-                className="font-semibold text-[#111111] underline decoration-[#00CE44] decoration-2 underline-offset-4 hover:text-[#009e34] transition-colors"
->
+                className="text-[#00CE44] underline hover:opacity-80 transition-colors"
+              >
                 factors affecting app development cost
               </Link>{' '}
               are system complexity, integrations, architecture, and infrastructure requirements.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* 3 Equal Flat Dark Gray Lined Cards matching CostTimelineSection */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch w-full mb-12">
             {PRICING_TIERS.map((tier) => (
               <div
                 key={tier.name}
-                className={`flex flex-col justify-between p-8 border transition-all duration-300 ${
-                  tier.highlighted
-                    ? 'bg-[#141414] text-white border-[#00CE44]'
-                    : 'bg-white text-[#111111] border-[#E5E5E5] hover:border-[#111111]'
-                }`}
+                className="p-8 sm:p-9 rounded-[20px] bg-[#242424] text-left flex flex-col justify-start border-0 shadow-none"
               >
-                <div>
-                  <h3
-                    className={`text-[20px] font-bold mb-3 ${
-                      tier.highlighted ? 'text-white' : 'text-[#111111]'
-                    }`}
-                  >
-                    {tier.name}
-                  </h3>
-                  <div className="text-[28px] sm:text-[32px] font-bold text-[#00CE44] tracking-tight mb-6 pb-6 border-b border-current/15">
+                <h3 className="text-xl sm:text-2xl font-bold text-white pb-5 mb-5 border-b border-white/25">
+                  {tier.name}
+                </h3>
+
+                <div className="pb-5 mb-5 border-b border-white/25">
+                  <div className="text-lg sm:text-xl lg:text-[22px] font-bold text-white tracking-tight">
                     {tier.price}
                   </div>
-                  <ul className="space-y-4 mb-8">
-                    {tier.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-3 text-[15px] leading-relaxed">
-                        <Check className="w-5 h-5 text-[#00CE44] shrink-0 mt-0.5" />
-                        <span className={tier.highlighted ? 'text-[#E0E0E0]' : 'text-[#444444]'}>
-                          {feat}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
-                <a
-                  href="#contact"
-                  className={`inline-flex items-center justify-center w-full py-3.5 px-6 text-[15px] font-semibold rounded-none transition-colors ${
-                    tier.highlighted
-                      ? 'bg-[#00CE44] text-black hover:bg-[#00b83d]'
-                      : 'bg-[#111111] text-white hover:bg-[#00CE44] hover:text-black'
-                  }`}
-                >
-                  Discuss This Scope
-                </a>
+                <ul className="space-y-2.5 text-white/90 text-xs sm:text-sm leading-relaxed">
+                  {tier.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#00CE44] mt-2 shrink-0" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
+          </div>
+
+          {/* Centered Primary CTA */}
+          <div className="text-center">
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center px-8 py-4 rounded-none bg-[#00CE44] hover:bg-[#00b83d] text-black font-medium text-sm sm:text-base transition-colors border-0"
+            >
+              Discuss Your Backend Scope
+            </a>
           </div>
         </div>
       </section>
