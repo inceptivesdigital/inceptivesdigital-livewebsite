@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const tiers = [
   {
@@ -32,10 +33,16 @@ export default function BlockchainCostSection() {
         <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 md:px-16 lg:px-20">
           <div className="text-center max-w-[960px] mx-auto mb-12 md:mb-16">
             <h2 className="text-[28px] sm:text-[38px] lg:text-[44px] font-bold leading-[1.18] text-white mb-4">
-              Blockchain App Development Cost Breakdown
+              Blockchain App Development Cost Breakdown Estimates
             </h2>
             <p className="text-white/85 text-[15px] sm:text-[17px] leading-[1.65] font-normal">
-              Before planning, it is very important to understand the blockchain app development cost as the cost and timeframe vary based on the app’s features, complexity, and size requirements.
+              <Link
+                to="/blog/blockchain-app-development-cost"
+                className="text-[#00CE44] underline hover:opacity-80 transition-opacity"
+              >
+                Blockchain app development cost
+              </Link>{' '}
+              depends on product complexity, blockchain networks, smart contract requirements, integrations, security needs, and customization. The estimates below provide a starting point based on different product scopes.
             </p>
           </div>
 
@@ -90,6 +97,24 @@ export default function BlockchainCostSection() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Estimate CTA Box */}
+          <div className="mt-10 md:mt-12 bg-[#171717] border border-white/10 rounded-[24px] p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="max-w-[760px] text-left">
+              <h3 className="text-white text-[22px] sm:text-[26px] font-bold leading-snug mb-2">
+                Need a More Accurate Estimate for Your Blockchain Product?
+              </h3>
+              <p className="text-white/80 text-[15px] sm:text-[16px] leading-relaxed">
+                Every blockchain application has different requirements. Let’s discuss your goals, features, and technical needs to define the right investment.
+              </p>
+            </div>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center shrink-0 bg-[#00CE44] hover:bg-[#00e04b] text-black font-semibold text-[15px] sm:text-[16px] px-7 py-3.5 rounded-none transition-colors duration-200"
+            >
+              Get a Project Estimate
+            </a>
           </div>
         </div>
       </section>

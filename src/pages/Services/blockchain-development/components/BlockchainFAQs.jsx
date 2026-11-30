@@ -1,33 +1,49 @@
+import { Link } from 'react-router-dom'
 import FAQSection from '../../../../components/FAQSection'
 
 const faqs = [
   {
-    q: 'How can your blockchain solutions help our business grow in 2026?',
-    a: 'When building a blockchain application, our main focus is on solving real business problems such as enhancing transparency, cutting operational costs, and introducing new revenue opportunities for your industry.',
+    q: 'What is blockchain app development?',
+    a: 'Blockchain app development involves creating applications that use blockchain networks, smart contracts, and decentralized infrastructure to enable secure transactions, digital ownership, transparency, and automated processes.',
   },
   {
-    q: 'What industries do you specialize in when it comes to blockchain development?',
-    a: 'Our blockchain development experts have delivered 70+ digital solutions in 20+ distinct industries such as finance, healthcare, gaming, real estate, and many more. We will closely collaborate with you to customize a blockchain strategy that matches your specific industry requirements.',
+    q: 'How much does blockchain app development cost?',
+    a: 'The cost of blockchain app development depends on factors such as product complexity, blockchain network selection, smart contract requirements, integrations, security needs, and scalability goals. A basic blockchain application may start around $40,000, while advanced platforms with multi-chain functionality and enterprise requirements require a larger investment.',
   },
   {
-    q: 'Do you only build on specific blockchains, or can you work with multiple platforms?',
-    a: 'We are blockchain agnostic, so whether you want a solution running on Ethereum, Polygon, Hyperledger, Solana, or even a private network, we will help you find the platform that best fits your goals.',
+    q: 'What types of blockchain applications do you build?',
+    a: 'We build various blockchain applications, including DApps, DeFi platforms, NFT marketplaces, crypto wallets, tokenized ecosystems, smart contract-based solutions, and enterprise blockchain systems.',
   },
   {
-    q: 'How do you ensure security and compliance in the blockchain solutions you build for us?',
-    a: 'To ensure maximum security, we use proven token standards (ERC-721, ERC-1155), decentralized with IPFS, and smart contracts. Apart from these, we follow international standards and do audits to ensure your blockchain solution’s security and integrity.',
+    q: 'Which blockchain platforms do you work with?',
+    a: 'We work with multiple blockchain ecosystems, including Ethereum, Polygon, Solana, Hyperledger, Avalanche, BNB Chain, and other networks based on the specific requirements of the product.',
   },
   {
-    q: 'Can you help us with both strategy and development, or just coding?',
-    a: 'We offer a full-cycle blockchain development service. Our process includes stages such as strategy and consulting, designing, development, deployment, and ongoing support. This means you will get a trusted partner for your project.',
+    q: 'Do you develop smart contracts?',
+    a: 'Yes. We design and develop smart contracts for applications such as DeFi platforms, NFT ecosystems, tokenized products, and decentralized applications with a focus on security, efficiency, and reliability.',
   },
   {
-    q: 'What does the timeline look like if we want to launch a blockchain product with you?',
-    a: 'Every project is indeed unique, but generally it would take 8-12 weeks to build an MVP (minimum viable product). Milestones will be clearly defined and will be part of the planning process, so you know in more detail when results can be expected.',
+    q: 'Can you help decide if blockchain is right for our product?',
+    a: 'Yes. We evaluate your business model, user needs, and technical requirements to determine whether blockchain creates meaningful value for your product before development begins.',
   },
   {
-    q: 'How will you support us after the blockchain solution goes live?',
-    a: 'We will not hand off the product to the customer and run. We will do post-monitoring, upgrades, and continuous optimizations for the solutions to grow with your business.',
+    q: 'How long does it take to build a blockchain application?',
+    a: (
+      <>
+        Development timelines depend on product complexity, supported networks, features, integrations, and testing requirements. A focused blockchain{' '}
+        <Link
+          to="/mvp-development"
+          className="text-[#00CE44] underline hover:opacity-80 transition-opacity"
+        >
+          MVP development
+        </Link>{' '}
+        may take a few months, while larger ecosystems require additional development time.
+      </>
+    ),
+  },
+  {
+    q: 'Do you provide post-launch blockchain app support?',
+    a: 'Yes. We provide ongoing monitoring, optimization, upgrades, and technical support to help blockchain applications remain secure, scalable, and aligned with evolving business requirements.',
   },
 ]
 
@@ -38,7 +54,7 @@ export default function BlockchainFAQs() {
       heading={
         <>
           FAQs About Our{' '}
-          <span className="text-[#00CE44]">Blockchain Development Services</span>
+          <span className="text-[#00CE44]">Blockchain App Development Services</span>
         </>
       }
     />

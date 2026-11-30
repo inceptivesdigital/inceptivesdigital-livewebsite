@@ -4,7 +4,7 @@ import { BlockchainSolidIcon } from './BlockchainSolidIcons'
 const row1 = [
   { title: 'Healthcare Blockchain Solutions', icon: 'healthcare' },
   { title: 'Fitness Blockchain Solutions', icon: 'fitness' },
-  { title: 'e-Learning Blockchain Solutions', icon: 'elearning' },
+  { title: 'eLearning Blockchain Solutions', icon: 'elearning' },
 ]
 
 const row2 = [
@@ -15,8 +15,8 @@ const row2 = [
 ]
 
 const row3 = [
-  { title: 'Gaming Blockchain Solutions', icon: 'gaming' },
-  { title: 'e-Commerce Blockchain Solutions', icon: 'ecommerce' },
+  { title: 'Logistics Blockchain Solutions', icon: 'gaming' },
+  { title: 'eCommerce Blockchain Solutions', icon: 'ecommerce' },
 ]
 
 function IndustryCard({ item }) {
@@ -48,7 +48,7 @@ export default function BlockchainIndustries() {
           {/* Left Heading (Top-Aligned exactly like reference) */}
           <div className="lg:col-span-5 text-left lg:pt-4">
             <h2 className="text-[30px] sm:text-[40px] lg:text-[46px] font-bold leading-[1.16] text-white max-w-[520px]">
-              Cross-Industry Custom Blockchain Solutions We Offer
+              Blockchain App Development Across Industries and Business Models
             </h2>
           </div>
 

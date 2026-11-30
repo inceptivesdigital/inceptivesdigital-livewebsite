@@ -19,9 +19,9 @@ import BlockchainFAQs from './components/BlockchainFAQs'
 export default function BlockchainDevelopmentPage() {
   useJsonLdSchema(blockchainSchema, 'schema-blockchain-development')
   useEffect(() => {
-    const seoTitle = 'Blockchain Development Services | Inceptives Digital'
+    const seoTitle = 'Blockchain App Development Services | DApps & DeFi'
     const seoDesc =
-      'Our industry-leading blockchain development services are supported by 150+ experienced developers and 8+ years of industry experience. Smart contracts, DeFi, DApps, NFT platforms & enterprise integrations.'
+      'Blockchain app development services for DApps, DeFi, NFT platforms, and smart contracts. Build secure, scalable blockchain solutions for modern businesses.'
 
     document.title = seoTitle
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { BlockchainSolidIcon } from './BlockchainSolidIcons'
 
 const services = [
@@ -7,12 +8,21 @@ const services = [
     title: 'Blockchain App Development Services',
     icon: '/assets/blockchain-v2/sec4-icon1.webp',
     description:
-      'Our expertise is in developing customized blockchain-based applications that align with your business goals. Our blockchain app development services make sure that applications are responsive, user-friendly, and ready to handle heavy traffic, regardless of what you want from a app or an enterprise-level system.',
+      'Our blockchain app development services cover everything from smart contracts and decentralized applications to NFT platforms, DeFi products, and enterprise blockchain systems.',
     bullets: [
       'End-to-end blockchain application development.',
-      'Expertise in apps, enterprise apps, and ecosystem solutions.',
-      'Secure, scalable, and customized to business requirements.',
-      'Smooth integration with current systems and platforms.',
+      'DApps, enterprise apps, and blockchain ecosystem solutions.',
+      'Secure, scalable architectures built around business needs.',
+      <span key="sys-int">
+        Integration with existing systems and platforms through{' '}
+        <Link
+          to="/system-integration-api-automation"
+          className="text-[#00CE44] underline hover:opacity-80 transition-colors"
+        >
+          system integration API automation
+        </Link>
+        .
+      </span>,
     ],
   },
   {
@@ -20,12 +30,12 @@ const services = [
     title: 'NFT Development',
     icon: '/assets/blockchain-v2/sec4-icon2.webp',
     description:
-      'With our NFT development services, you can take advantage of the new digital ownership model. Our NFT development company builds expendable and feature-rich solutions for various fields, including art, gaming, real estate, and collectables. We incorporate ERC-721 and ERC-1155 token standards with IPFS-based decentralized storage to ensure that your digital assets are clear, interoperable, and retain value for a longer term.',
+      'Our NFT development services help businesses create digital ownership experiences through secure and scalable NFT solutions. As an NFT development company, we build platforms for industries including art, gaming, real estate, and collectibles using ERC-721, ERC-1155, and IPFS-based storage to support interoperability and long-term asset management.',
     bullets: [
       'Custom NFT Design & Tokenization (ERC-721/1155)',
-      'Secure Smart Contracts & Decentralized Storage',
+      'Smart Contracts & Decentralized Storage',
       'Cross-Chain & Multi-Chain NFT Solutions',
-      'Integration with Wallets & Marketplaces',
+      'Wallet & Marketplace Integrations',
       'Royalty, Rewards, and Fractional Ownership Features',
     ],
   },
@@ -34,26 +44,36 @@ const services = [
     title: 'NFT Marketplace Development',
     icon: '/assets/blockchain-v2/sec4-icon3.webp',
     description:
-      'Our NFT marketplace development company follows the best NFT token standards (ERC-721 and ERC-1155) with decentralized storage in combination with IPFS protocols and smart contracts. Partner with us to build a custom NFT marketplace with on-chain smart contracts for transparency, and off-chain features for scalability and user experience.',
+      'Our NFT marketplace development company builds custom marketplaces using proven token standards, decentralized storage, and smart contracts. We create scalable platforms with the infrastructure needed for secure transactions, better discoverability, and seamless digital asset experiences.',
     bullets: [
-      'Lazy Minting, Intriguing Storefront, and Efficient NFT Listings',
-      'Cross-chain and Multi-chain Compatibility',
-      'Advanced Search Options and Intricate Filters',
-      'In-built Wallets, KYC/AML, and Secure Payment Gateway',
-      'Royalty Mechanisms, Airdrops & Rewards, and Rating System',
+      'Lazy Minting, Storefronts, and NFT Listings',
+      'Cross-Chain and Multi-Chain Compatibility',
+      'Advanced Search and Filtering Options',
+      'Built-In Wallets, KYC/AML, and Payment Integration',
+      'Royalty Mechanisms, Airdrops, Rewards, and Ratings',
     ],
   },
   {
     id: 'metaverse',
     title: 'Metaverse App Development',
     icon: '/assets/blockchain-v2/sec4-icon4.webp',
-    description:
-      'With our metaverse app development, you can step into the future of digital interaction. We create apps that are dynamic, smooth, and powerful to grow with your evolving needs. These apps combine blockchain, AR/VR, AI, and 3D environments. We create experiences that are safe and easy to use, such as virtual real estate platforms, social spaces, and 3D marketplaces.',
+    description: (
+      <>
+        Our metaverse app development services help businesses create interactive digital environments powered by blockchain, AR/VR, AI, and 3D technologies. Where intelligent functionality is required,{' '}
+        <Link
+          to="/machine-learning-development-services"
+          className="text-[#00CE44] underline hover:opacity-80 transition-colors"
+        >
+          machine learning development services
+        </Link>{' '}
+        support personalized and data-driven experiences.
+      </>
+    ),
     bullets: [
       'Immersive 3D Environments & Custom Avatars',
       'Blockchain-Based Assets & NFT Integration',
       'Multi-Platform & Multi-Device Accessibility',
-      'Decentralized Economy with Wallets & Payments',
+      'Digital Economies with Wallets & Payments',
       'Social, Interactive, and Event-Driven Features',
     ],
   },
@@ -62,12 +82,12 @@ const services = [
     title: 'Crypto Wallet Development Services',
     icon: '/assets/blockchain-v2/sec4-icon5.webp',
     description:
-      "Facilitate your users with a reliable and simple way to store, trade, and control their digital assets with our crypto wallet development services. We can build wallets that are non-custodial, multi-currency, and highly scalable, that will provide full control, transparency, and security for the user's digital assets. Integrated with blockchain protocols, encryption standards, and multi-platform. Our wallets will provide users with the cleanest experience for storing, sending, and receiving cryptocurrency.",
+      'We build crypto wallet solutions that give users secure and convenient ways to manage digital assets. Our crypto wallet development services include non-custodial, multi-chain, and scalable wallets integrated with blockchain protocols, encryption standards, and modern security features.',
     bullets: [
       'Multi-Currency & Multi-Chain Wallets',
       'Non-Custodial Security with Private Key Management',
       'Biometric Authentication & Two-Factor Security',
-      'Seamless Integration with dApps & Exchanges',
+      'DApp & Exchange Integrations',
       'QR-Based Transactions & Real-Time Notifications',
     ],
   },
@@ -75,8 +95,18 @@ const services = [
     id: 'dapp',
     title: 'DApp Development Services',
     icon: '/assets/blockchain-v2/sec4-icon6.webp',
-    description:
-      "Use our DApp development services to take advantage of decentralization. We develop smart, agile, and transparent applications on a blockchain platform that reduces the need for intermediaries, increases trust, and puts users in control of their data. Whether it's a DeFi platform, game development, marketplace, or social app, our development solutions utilize smart contracts and blockchain protocols, along with customer-focused design to provide new digital experiences.",
+    description: (
+      <>
+        Our DApp development services focus on creating decentralized applications that deliver transparency, user ownership, and seamless experiences. From DeFi platforms and marketplaces to social applications, we combine smart contracts, blockchain protocols, and intuitive{' '}
+        <Link
+          to="/ui-ux-design"
+          className="text-[#00CE44] underline hover:opacity-80 transition-colors"
+        >
+          UI/UX design
+        </Link>{' '}
+        to build practical decentralized products.
+      </>
+    ),
     bullets: [
       'Smart Contract Development & Auditing',
       'Cross-Chain Compatible DApps',
@@ -90,12 +120,12 @@ const services = [
     title: 'DeFi Development Services',
     icon: '/assets/blockchain-v2/sec4-icon7.webp',
     description:
-      'With our DeFi development services, you can get more people to use your app and make more money. We make staking platforms that are highly secure, fast, and dependable. These platforms let users lock up their crypto assets and earn rewards without any problems. Our solutions use smart contracts, blockchain protocols, and decentralized finance standards to make operations.',
+      'Our DeFi development services help businesses build decentralized financial products with secure smart contracts, automated mechanisms, and scalable blockchain infrastructure. We create solutions that support staking, token-based systems, and transparent financial interactions.',
     bullets: [
       'Smart Contract-Based Staking Mechanisms',
       'Multi-Token & Cross-Chain Staking Support',
-      'Distributing rewards and calculating yields automatically',
-      'Integration of secure wallets and compliance with KYC and AML',
+      'Automated Rewards Distribution & Yield Calculations',
+      'Secure Wallet Integration & KYC/AML Support',
       'Real-Time Analytics, Leaderboards & Incentive Programs',
     ],
   },
@@ -135,11 +165,18 @@ export default function BlockchainServicesTabs() {
           />
 
           <div className="relative z-10 w-full lg:w-[44%] xl:w-[43%] p-7 sm:p-10 lg:py-12 lg:pl-12 lg:pr-10 xl:pl-14 xl:pr-12 text-left">
-            <h2 className="text-[26px] sm:text-[32px] lg:text-[32px] xl:text-[38px] 2xl:text-[42px] font-bold leading-[1.16] text-white mb-4 max-w-[460px]">
-              Blockchain Development Services for a Decentralized Future!
+            <h2 className="text-[24px] sm:text-[28px] lg:text-[28px] xl:text-[34px] 2xl:text-[38px] font-bold leading-[1.16] text-white mb-4 max-w-[480px]">
+              Blockchain App Development Services for Products, Platforms, and Digital Ecosystems
             </h2>
-            <p className="text-white/85 text-[14px] sm:text-[16px] lg:text-[15px] xl:text-[16px] leading-[1.65] font-normal max-w-[420px]">
-              Being a top-tier app development company, our objective is to deliver high-quality, secure, scalable, and impactful blockchain development services.
+            <p className="text-white/85 text-[14px] sm:text-[15px] leading-[1.65] font-normal max-w-[440px]">
+              Our blockchain app development services cover everything from smart contracts and decentralized applications to NFT platforms, DeFi products, and enterprise blockchain systems. Every solution is designed through{' '}
+              <Link
+                to="/product-strategy-consulting"
+                className="text-[#00CE44] underline hover:opacity-80 transition-colors"
+              >
+                product strategy consulting
+              </Link>{' '}
+              around business objectives, user adoption, and long-term scalability rather than technology alone.
             </p>
           </div>
         </div>

@@ -1,15 +1,13 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const platforms = [
-  { name: 'Ethereum', img: '/assets/blockchain-v2/sec9-icon1.webp' },
-  { name: 'Avalanche', img: '/assets/blockchain-v2/sec9-icon2.webp' },
-  { name: 'Polkadot', img: '/assets/blockchain-v2/sec9-icon3.webp' },
-  { name: 'Polygon', img: '/assets/blockchain-v2/sec9-icon4.webp' },
-  { name: 'Hyperledger', img: '/assets/blockchain-v2/sec9-icon5.webp' },
-  { name: 'Corda', img: '/assets/blockchain-v2/sec9-icon6.webp' },
-  { name: 'Stellar', img: '/assets/blockchain-v2/sec9-icon7.webp' },
-  { name: 'Cosmos', img: '/assets/blockchain-v2/sec9-icon8.webp' },
-  { name: 'Solana', img: '/assets/blockchain-v2/sec9-icon9.webp' },
+  { name: 'Decentralized Applications', img: '/assets/blockchain-v2/sec9-icon1.webp' },
+  { name: 'Tokenized Platforms', img: '/assets/blockchain-v2/sec9-icon2.webp' },
+  { name: 'Digital Asset Ecosystems', img: '/assets/blockchain-v2/sec9-icon3.webp' },
+  { name: 'Enterprise Blockchain Networks', img: '/assets/blockchain-v2/sec9-icon4.webp' },
+  { name: 'Smart Contract-Based Systems', img: '/assets/blockchain-v2/sec9-icon5.webp' },
+  { name: 'Web3 Marketplaces', img: '/assets/blockchain-v2/sec9-icon6.webp' },
 ]
 
 export default function BlockchainPlatforms() {
@@ -18,15 +16,22 @@ export default function BlockchainPlatforms() {
       <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 md:px-16 lg:px-20">
         <div className="text-center max-w-[920px] mx-auto mb-12 md:mb-16">
           <h2 className="text-[28px] sm:text-[38px] lg:text-[44px] font-bold leading-[1.18] text-white mb-4">
-            Diverse Blockchain Development Platforms We Support
+            Diverse Blockchain App Development Platforms We Support
           </h2>
           <p className="text-white/85 text-[15px] sm:text-[17px] leading-[1.65] font-normal">
-            As a leading blockchain development company in the USA, we use a wide range of blockchain networks to deliver custom blockchain solutions.
+            Successful blockchain products require more than choosing a network. Understanding the different{' '}
+            <Link
+              to="/blog/types-of-blockchain"
+              className="text-[#00CE44] underline hover:opacity-80 transition-opacity"
+            >
+              types of blockchain
+            </Link>{' '}
+            helps us design architectures around the product model, user experience, and business objectives, creating secure and scalable solutions across decentralized ecosystems.
           </p>
         </div>
 
-        {/* 9 Platform Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 xl:grid-cols-9 gap-4">
+        {/* 6 Platform Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {platforms.map((plat) => (
             <div
               key={plat.name}

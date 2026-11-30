@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const reviews = [
   {
@@ -8,7 +9,7 @@ const reviews = [
   },
   {
     name: 'GoodFirms',
-    href: 'https://www.goodfirms.co/company/inceptives-digital/',
+    href: 'https://www.goodfirms.co/company/inceptives-digital',
     img: '/assets/blockchain-v2/review4.webp',
   },
   {
@@ -36,11 +37,18 @@ export default function BlockchainHero() {
         <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 sm:px-10 md:px-16 lg:px-20">
           <div className="max-w-[980px] mx-auto text-center flex flex-col items-center">
             <h1 className="text-[36px] sm:text-[48px] md:text-[56px] lg:text-[64px] font-bold leading-[1.12] tracking-tight text-white mb-6">
-              Blockchain Development Services
+              Blockchain App Development Services
             </h1>
 
             <p className="text-white/90 text-[15px] sm:text-[17px] md:text-[18px] leading-[1.7] font-normal max-w-[880px] mb-10">
-              Our industry-leading blockchain development services are supported by 150+ experienced developers and 8+ years of industry experience. As a prominent blockchain development company, we provide secure, scalable, and custom solutions, including smart contracts, DeFi, DApps, NFT platforms, decentralized applications &amp; enterprise-level integrations, that will ultimately enable trust, transparency, and growth in the digital economy.
+              As a blockchain app development company and experienced{' '}
+              <Link
+                to="/mobile-app-development"
+                className="text-[#00CE44] underline hover:opacity-80 transition-colors"
+              >
+                mobile app development company
+              </Link>
+              , we build digital products where trust, ownership, and transactions cannot rely on centralized systems alone. Our blockchain app development services span smart contracts, DeFi platforms, DApps, NFT platforms, decentralized applications, and enterprise blockchain development ecosystems designed around real business models, secure infrastructure, and long-term adoption.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">

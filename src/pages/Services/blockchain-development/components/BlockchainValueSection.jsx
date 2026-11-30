@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { BlockchainSolidIcon } from './BlockchainSolidIcons'
 
 export default function BlockchainValueSection() {
@@ -14,11 +15,18 @@ export default function BlockchainValueSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div className="flex flex-col items-start text-left max-w-[660px]">
             <h2 className="text-[30px] sm:text-[38px] md:text-[44px] font-bold leading-[1.18] tracking-tight text-white mb-6">
-              Inceptives Digital as a Blockchain Development Company
+              Blockchain App Development for Products That Deliver Value
             </h2>
 
             <p className="text-white/85 text-[15px] sm:text-[17px] leading-[1.7] font-normal mb-9">
-              As a blockchain development company, we have a proven track record of helping businesses in decentralization to achieve resilience and competitive advantage. Being a leading blockchain software development company, we provide technically precise and impactful solutions. With this approach, we have helped several organizations across 20+ industries in scaling and securing their businesses.
+              Blockchain projects often fail when adoption is unclear, the token model is weak, or the user experience is too complex. These overlap with many{' '}
+              <Link
+                to="/blog/common-reasons-digital-products-fail"
+                className="text-[#00CE44] underline hover:opacity-80 transition-colors"
+              >
+                common reasons digital products fail
+              </Link>
+              . As a blockchain app development company, we help businesses identify where decentralization adds real value and build products that are usable, scalable, and designed for long-term growth.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">

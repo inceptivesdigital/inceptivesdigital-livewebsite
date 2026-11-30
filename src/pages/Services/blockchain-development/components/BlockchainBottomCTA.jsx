@@ -8,11 +8,10 @@ export default function BlockchainBottomCTA() {
           {/* Left Copy (Padded Vertically) */}
           <div className="w-full lg:w-[52%] py-14 sm:py-16 lg:py-20 flex flex-col items-start text-left">
             <h2 className="text-[28px] sm:text-[38px] lg:text-[44px] font-bold leading-[1.15] text-white mb-4">
-              Stay Ahead with <br className="hidden sm:block" />
-              Blockchain in 2026
+              Ready to Launch Your App?
             </h2>
             <p className="text-white/85 text-[15px] sm:text-[17px] leading-[1.65] font-normal max-w-[560px] mb-8">
-              Don’t let competitors outpace you. Adopt blockchain now and lead the future of digital transformation.
+              Let's Build It Together!
             </p>
             <a
               href="#contact"

@@ -64,7 +64,7 @@ export default function Hero() {
     const start = () => {
       if (!cancelled) setLoadVideo(true)
     }
-    const events = ['pointerdown', 'scroll', 'touchstart', 'keydown', 'wheel']
+    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel']
     events.forEach((evt) =>
       window.addEventListener(evt, start, { once: true, passive: true })
     )

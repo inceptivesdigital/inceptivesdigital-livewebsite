@@ -34,7 +34,7 @@
         function loadIntegrations() {
           if (loaded) return;
           loaded = true;
-          ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(function (evt) {
+          ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (evt) {
             window.removeEventListener(evt, loadIntegrations);
           });
 
@@ -93,7 +93,7 @@
           }, 2500);
         }
 
-        ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(function (evt) {
+        ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (evt) {
           window.addEventListener(evt, loadIntegrations, { once: true, passive: true });
         });
       })();
