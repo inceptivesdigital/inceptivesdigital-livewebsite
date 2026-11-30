@@ -2,6 +2,9 @@
   "functions": {
     "api/blog-seo.js": {
       "includeFiles": "dist/index.html"
+    },
+    "api/post-sitemap.js": {
+      "includeFiles": "api/_post-sitemap-fallback.xml"
     }
   },
   "redirects": [
@@ -1302,6 +1305,10 @@
     {
       "source": "/web-app-development-company/",
       "destination": "/web-app-development-company/index.html"
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/api/post-sitemap"
     },
     {
       "source": "/blog",
