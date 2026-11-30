@@ -180,9 +180,7 @@ function applyAuthorYoastSeo(user, fallbackSlug, currentPage) {
     'meta[name="robots"]',
     'name',
     'robots',
-    currentPage > 1
-      ? 'noindex, follow'
-      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
   )
 
   let link = document.querySelector('link[rel="canonical"]')

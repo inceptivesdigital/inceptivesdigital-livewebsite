@@ -4,6 +4,18 @@
       "includeFiles": "dist/index.html"
     }
   },
+  "redirects": [
+    {
+      "source": "/web-app-development",
+      "destination": "/web-app-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/web-app-development/",
+      "destination": "/web-app-development-company",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -1300,11 +1312,27 @@
       "destination": "/api/blog-seo"
     },
     {
+      "source": "/blogs",
+      "destination": "/api/blog-seo"
+    },
+    {
+      "source": "/blogs/",
+      "destination": "/api/blog-seo"
+    },
+    {
       "source": "/blog/:slug",
       "destination": "/api/blog-seo?slug=:slug"
     },
     {
       "source": "/blog/:slug/",
+      "destination": "/api/blog-seo?slug=:slug"
+    },
+    {
+      "source": "/blogs/:slug",
+      "destination": "/api/blog-seo?slug=:slug"
+    },
+    {
+      "source": "/blogs/:slug/",
       "destination": "/api/blog-seo?slug=:slug"
     },
     {

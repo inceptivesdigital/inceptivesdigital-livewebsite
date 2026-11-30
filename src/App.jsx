@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, Component, lazy as reactLazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
 import Navbar from './components/Navbar'
 import ThirdPartyRouteTracker from './components/ThirdPartyRouteTracker'
@@ -353,6 +353,7 @@ export default function App() {
             <Route path="/services/kotlin-multiplatform-development" element={<KotlinMultiplatformAppDevelopment />} />
             <Route path="/backend-api-development" element={<BackendApiDevelopment />} />
             <Route path="/services/backend-api-development" element={<BackendApiDevelopment />} />
+            <Route path="/web-app-development" element={<Navigate to="/web-app-development-company" replace />} />
             <Route path="/web-app-development-company" element={<WebAppDevelopmentCompany />} />
             <Route path="/services/web-app-development-company" element={<WebAppDevelopmentCompany />} />
             <Route path="/cross-platform-app-development" element={<CrossPlatformAppDevelopment />} />

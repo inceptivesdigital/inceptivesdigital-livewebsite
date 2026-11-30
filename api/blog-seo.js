@@ -257,10 +257,8 @@ export default async function handler(req, res) {
       `${SITE_URL}/assets/ID-logo.jpg`
     const authorName =
       post._embedded?.author?.[0]?.name || yoast.author || 'Inceptives Digital'
-    const robots =
-      yoast.robots && typeof yoast.robots === 'object'
-        ? Object.values(yoast.robots).filter(Boolean).join(', ')
-        : undefined
+    // Always index published posts on inceptivesdigital.com even if headless WP has noindex
+    const robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 
     const articleContent = String(post.content?.rendered || `<p>${escapeHtmlText(excerptText)}</p>`)
       .replace(/<script\b[\s\S]*?<\/script>/gi, '')

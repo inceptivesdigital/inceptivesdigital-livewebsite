@@ -48,11 +48,17 @@ function extractMetaFromPageFile(filePath, routePath) {
     )
     if (m && m[2]) description = decodeJsString(m[2])
   }
+  if (!description) {
+    const m = src.match(
+      /(?:metaDescription|metaDesc|descEl)\.content\s*=\s*(?:\n\s*)?(['"`])([\s\S]*?)\1/
+    )
+    if (m && m[2]) description = decodeJsString(m[2])
+  }
 
   let canonical = extractVarOrInline(src, ['canonical', 'canonicalUrl'])
   if (!canonical) {
     const m = src.match(
-      /(?:setMeta\([^)]*canonical[^)]*,\s*|canonical\.setAttribute\(\s*['"]href['"]\s*,\s*)(['"`])(https:\/\/inceptivesdigital\.com[^'"`]*)\1/
+      /(?:setMeta\([^)]*canonical[^)]*,\s*|canonical\.setAttribute\(\s*['"]href['"]\s*,\s*|canonical\.href\s*=\s*)(['"`])(https:\/\/inceptivesdigital\.com[^'"`]*)\1/
     )
     if (m && m[2]) canonical = decodeJsString(m[2])
   }

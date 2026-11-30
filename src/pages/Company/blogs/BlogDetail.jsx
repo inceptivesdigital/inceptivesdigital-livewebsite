@@ -128,11 +128,13 @@ function applyYoastSeoToHead(p, formatted) {
   setMetaTag('meta[name="description"]', 'name', 'description', seoDesc)
   setCanonicalLink(canonical)
 
-  // Yoast Robots
-  if (yoast.robots && typeof yoast.robots === 'object') {
-    const robotsStr = Object.values(yoast.robots).filter(Boolean).join(', ')
-    if (robotsStr) setMetaTag('meta[name="robots"]', 'name', 'robots', robotsStr)
-  }
+  // Robots (always index published posts on live domain even if headless WP sets noindex)
+  setMetaTag(
+    'meta[name="robots"]',
+    'name',
+    'robots',
+    'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+  )
 
   // Open Graph (Facebook / LinkedIn / WhatsApp share preview)
   setMetaTag('meta[property="og:type"]', 'property', 'og:type', yoast.og_type || 'article')
