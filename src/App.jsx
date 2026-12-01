@@ -336,8 +336,9 @@ export default function App() {
             <Route path="/services/ar-app-development" element={<ArAppDevelopment />} />
             <Route path="/virtual-reality-development" element={<VirtualRealityDevelopment />} />
             <Route path="/services/virtual-reality-development" element={<VirtualRealityDevelopment />} />
-            <Route path="/iot-development" element={<IotDevelopment />} />
-            <Route path="/services/iot-development" element={<IotDevelopment />} />
+            <Route path="/iot-app-development" element={<IotDevelopment />} />
+            <Route path="/iot-development" element={<Navigate to="/iot-app-development" replace />} />
+            <Route path="/services/iot-development" element={<Navigate to="/iot-app-development" replace />} />
             <Route path="/ios-app-development" element={<IosAppDevelopment />} />
             <Route path="/services/ios-app-development" element={<IosAppDevelopment />} />
             <Route path="/android-app-development" element={<AndroidAppDevelopment />} />

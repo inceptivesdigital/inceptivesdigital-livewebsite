@@ -164,7 +164,7 @@ export default function IotDevelopmentPage() {
       canonical.setAttribute('rel', 'canonical')
       document.head.appendChild(canonical)
     }
-    canonical.setAttribute('href', 'https://inceptivesdigital.com/iot-development')
+    canonical.setAttribute('href', 'https://inceptivesdigital.com/iot-app-development')
   }, [])
 
   return (

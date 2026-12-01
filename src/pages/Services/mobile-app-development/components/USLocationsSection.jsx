@@ -1,9 +1,9 @@
 export default function USLocationsSection() {
   const offices = [
-    { city: 'New York, NY', link: 'https://maps.app.goo.gl/mcXLE474casuT3FA6' },
-    { city: 'San Francisco, CA', link: 'https://maps.app.goo.gl/P8gLLpGYAk2P18mH7' },
-    { city: 'Austin, TX', link: 'https://maps.app.goo.gl/ZAP6cZF3KBd4caBdA' },
-    { city: 'Allen, TX', link: 'https://maps.app.goo.gl/YgDeroKW3UghwupD8' },
+    { city: 'New York, NY', link: 'https://maps.app.goo.gl/ve7UreGvGPWfsE8YA' },
+    { city: 'San Francisco, CA', link: 'https://maps.app.goo.gl/jWHfghRNXVpjzwas7' },
+    { city: 'Austin, TX', link: 'https://maps.app.goo.gl/9aWRmvf3Dvof7oLHA' },
+    { city: 'Allen, TX', link: 'https://maps.app.goo.gl/9ZiPVsFCWnAXrwr39' },
   ]
 
   return (

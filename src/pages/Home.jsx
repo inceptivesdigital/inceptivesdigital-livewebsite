@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, lazy, Suspense } from 'react'
 import Hero from '../components/Hero'
 import ClientMarquee from '../components/ClientMarquee'
-import ScheduleSection from '../components/ScheduleSection'
+const ScheduleSection = lazy(() => import('../components/ScheduleSection'))
 
 // Lazy-load below-the-fold homepage sections so Mobile & Desktop initial JS & network stay minimal
 const CoreCapabilities = lazy(() => import('../components/CoreCapabilities'))
@@ -92,8 +92,8 @@ export default function Home() {
         <DiscoverySprintCTA />
         <ProcessSection />
       </LazyOnScroll>
-      <ScheduleSection />
-      <LazyOnScroll minHeight={420}>
+      <LazyOnScroll minHeight={640}>
+        <ScheduleSection />
         <SuccessSection />
         <BlogSection />
         <FAQSection />

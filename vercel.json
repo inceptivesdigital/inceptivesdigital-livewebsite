@@ -17,6 +17,16 @@
       "source": "/web-app-development/",
       "destination": "/web-app-development-company",
       "permanent": true
+    },
+    {
+      "source": "/iot-development",
+      "destination": "/iot-app-development",
+      "permanent": true
+    },
+    {
+      "source": "/iot-development/",
+      "destination": "/iot-app-development",
+      "permanent": true
     }
   ],
   "headers": [
@@ -459,12 +469,12 @@
       "destination": "/ios-app-development/index.html"
     },
     {
-      "source": "/iot-development",
-      "destination": "/iot-development/index.html"
+      "source": "/iot-app-development",
+      "destination": "/iot-app-development/index.html"
     },
     {
-      "source": "/iot-development/",
-      "destination": "/iot-development/index.html"
+      "source": "/iot-app-development/",
+      "destination": "/iot-app-development/index.html"
     },
     {
       "source": "/kotlin-multiplatform-app-development",

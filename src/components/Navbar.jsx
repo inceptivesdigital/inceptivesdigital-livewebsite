@@ -239,7 +239,7 @@ export default function Navbar() {
                 <li><Link to="/cross-platform-app-development" className="hover:text-white transition">Cross-Platform Development</Link></li>
                 <li><Link to="/ar-app-development" className="hover:text-white transition">AR App Development</Link></li>
                 <li><Link to="/virtual-reality-development" className="hover:text-white transition">VR App Development</Link></li>
-                <li><Link to="/iot-development" className="hover:text-white transition">IoT App Development</Link></li>
+                <li><Link to="/iot-app-development" className="hover:text-white transition">IoT App Development</Link></li>
                 <li><Link to="/mobile-game-development" className="hover:text-white transition">Mobile Game Development</Link></li>
               </ul>
 
@@ -595,7 +595,7 @@ export default function Navbar() {
                           VR App Development
                         </Link>
                         <Link
-                          to="/iot-development"
+                          to="/iot-app-development"
                           onClick={() => setMobileOpen(false)}
                           className="block hover:text-white transition-colors"
                         >

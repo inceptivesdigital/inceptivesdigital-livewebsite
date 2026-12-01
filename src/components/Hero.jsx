@@ -57,8 +57,8 @@ export default function Hero() {
     return () => mq.removeEventListener?.('change', sync)
   }, [])
 
-  // Load the 6.1 MB hero MP4 on first user interaction (scroll/touch/pointer/key)
-  // so Mobile & Desktop LCP paints instantly from the 100 KB poster with 0 MB video bloat.
+  // Load the optimized faststart hero MP4 on first user interaction or after 2.2s
+  // so Mobile & Desktop LCP paints instantly from the crisp WebP poster and video auto-plays.
   useEffect(() => {
     let cancelled = false
     const start = () => {
@@ -68,8 +68,10 @@ export default function Hero() {
     events.forEach((evt) =>
       window.addEventListener(evt, start, { once: true, passive: true })
     )
+    const timer = window.setTimeout(start, 2200)
     return () => {
       cancelled = true
+      window.clearTimeout(timer)
       events.forEach((evt) => window.removeEventListener(evt, start))
     }
   }, [])
@@ -110,13 +112,13 @@ export default function Hero() {
 
             <div className="mt-7 w-full h-[240px] sm:h-[340px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0c0d10] border border-white/10 shadow-2xl relative">
               <img
-                src="/assets/hero-banner-mobile.jpg"
+                src="/assets/hero-banner-mobile.webp"
                 alt="Inceptives Digital App Showcase"
-                width={768}
-                height={382}
+                width={960}
+                height={540}
                 fetchPriority="high"
                 decoding="sync"
-                className="w-[188%] max-w-none h-full object-cover object-right -ml-[88%]"
+                className="w-full h-full object-cover object-right"
               />
               {loadVideo && (
                 <video
@@ -125,7 +127,7 @@ export default function Hero() {
                   muted
                   playsInline
                   preload="metadata"
-                  poster="/assets/hero-banner-mobile.jpg"
+                  poster="/assets/hero-banner-mobile.webp"
                   className="absolute inset-0 w-full h-full object-cover object-right"
                 >
                   <source src="/assets/comp-bannerhero.mp4" type="video/mp4" />
@@ -161,7 +163,7 @@ export default function Hero() {
             {/* Background Poster + Deferred Video Container */}
             <div className="w-full h-[520px] xl:h-[580px] 2xl:h-[620px] rounded-[36px] lg:rounded-[44px] overflow-hidden bg-[#0c0d10] border border-white/10 shadow-2xl relative z-0">
               <img
-                src="/assets/hero-banner-full.jpg"
+                src="/assets/hero-banner-full.webp"
                 alt="Inceptives Digital App Showcase"
                 width={1600}
                 height={900}
@@ -176,7 +178,7 @@ export default function Hero() {
                   muted
                   playsInline
                   preload="metadata"
-                  poster="/assets/hero-banner-full.jpg"
+                  poster="/assets/hero-banner-full.webp"
                   className="absolute inset-0 w-full h-full object-cover object-right"
                 >
                   <source src="/assets/comp-bannerhero.mp4" type="video/mp4" />
@@ -189,11 +191,11 @@ export default function Hero() {
             {/* Slanted Green Shape & Managed Content */}
             <div className="absolute -top-5 -bottom-5 left-0 lg:-top-6 lg:-bottom-6 w-[60%] xl:w-[58%] 2xl:w-[45%] z-20 flex flex-col justify-between p-8 lg:p-10 xl:p-11 select-none">
               <img
-                src="/assets/green-banner-shape.png"
+                src="/assets/green-banner-shape.webp"
                 alt=""
                 aria-hidden="true"
-                width={900}
-                height={660}
+                width={865}
+                height={993}
                 fetchPriority="high"
                 decoding="sync"
                 className="absolute inset-0 w-full h-full object-fill pointer-events-none -z-10 drop-shadow-[0_25px_50px_rgba(0,0,0,0.55)]"
