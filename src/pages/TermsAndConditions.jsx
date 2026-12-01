@@ -99,7 +99,7 @@ export default function TermsAndConditions() {
 
       {/* 1. HERO BANNER (Matches Elementor post-15776 with image-153.png) */}
       <section
-        className="relative w-full min-h-[380px] sm:min-h-[460px] lg:min-h-[550px] flex items-center justify-center pt-24 pb-10 bg-cover bg-center bg-no-repeat"
+        className="compact-hero-45dvh relative w-full flex items-center justify-center pt-24 pb-10 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: 'url("/assets/privacy-policy/image-153.png")' }}
       >
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px] text-center">
