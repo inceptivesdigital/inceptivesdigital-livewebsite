@@ -1321,6 +1321,10 @@
       "destination": "/api/post-sitemap"
     },
     {
+      "source": "/press-release-sitemap.xml",
+      "destination": "/api/press-release-sitemap"
+    },
+    {
       "source": "/blog",
       "destination": "/api/blog-seo"
     },
