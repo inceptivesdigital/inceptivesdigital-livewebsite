@@ -99,10 +99,11 @@
   border-radius: 50%;
 }
 
+html body main .idap-wrap h1.idap-avatar-name,
 .idap-avatar-name {
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(18px, 1.6vw, 24px);
-  line-height: 1.3;
+  font-size: clamp(18px, 1.5vw, 22px) !important;
+  line-height: 1.3 !important;
   font-weight: 800;
   color: var(--id-ink);
   margin: 14px 0 0;

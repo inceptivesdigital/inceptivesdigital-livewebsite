@@ -405,7 +405,7 @@ export default function BlogsGrid({
 
             {pageNumbers.map((num, idx) => {
               const prev = idx > 0 ? pageNumbers[idx - 1] : 0
-              const showEllipsis = prev && num - prev > 1
+              const showEllipsis = prev > 0 && num - prev > 1
               const isActive = num === currentPage
 
               return (

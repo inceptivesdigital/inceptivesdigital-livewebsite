@@ -561,7 +561,7 @@ export default function AuthorPage() {
 
                     {pageNumbers.map((num, idx) => {
                       const prev = idx > 0 ? pageNumbers[idx - 1] : 0
-                      const showEllipsis = prev && num - prev > 1
+                      const showEllipsis = prev > 0 && num - prev > 1
                       return (
                         <span key={num} className="inline-flex items-center gap-[7px]">
                           {showEllipsis && <span className="idap-ellipsis">…</span>}

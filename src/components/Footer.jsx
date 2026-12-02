@@ -109,10 +109,10 @@ export default function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" className="inline-block">
               <img
-                src="/assets/footer-logo.png"
+                src="/assets/footer-logo.webp"
                 alt="Inceptives Digital"
-                width={200}
-                height={40}
+                width={203}
+                height={56}
                 className="h-8 sm:h-9 w-auto object-contain"
               />
             </Link>

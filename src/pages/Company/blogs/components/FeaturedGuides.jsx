@@ -334,8 +334,9 @@ function FeaturedCard({ post, hero = false }) {
             src={post.image}
             alt={post.imageAlt || post.title}
             className="id-featured-three__image"
-            loading="lazy"
-            decoding="async"
+            loading={hero ? 'eager' : 'lazy'}
+            fetchPriority={hero ? 'high' : undefined}
+            decoding={hero ? 'sync' : 'async'}
             sizes={
               hero
                 ? '(max-width: 1024px) 100vw, 60vw'

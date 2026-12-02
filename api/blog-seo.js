@@ -138,6 +138,11 @@ function applySeoAndBody(baseHtml, seo, bodyHtml) {
     `<meta name="twitter:image" content="${safeImage}" />`
   )
 
+  if (seo.image && !String(seo.image).includes('/assets/ID-logo.jpg')) {
+    const preloadTag = `<link rel="preload" as="image" href="${safeImage}" fetchpriority="high" />\n  </head>`
+    out = out.replace(/<\/head>/i, preloadTag)
+  }
+
   if (seo.jsonLd) {
     const ldScript = `<script type="application/ld+json">${JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')}</script>\n  </head>`
     out = out.replace(/<\/head>/i, ldScript)

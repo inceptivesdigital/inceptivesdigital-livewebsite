@@ -808,7 +808,14 @@ export default function BlogDetailPage() {
         <article className="id-article-main">
           {post.image && (
             <div className="id-featured-image">
-              <img src={post.image} alt={post.title} fetchPriority="high" />
+              <img
+                src={post.image}
+                alt={post.title}
+                width={1024}
+                height={474}
+                fetchPriority="high"
+                decoding="sync"
+              />
             </div>
           )}
 

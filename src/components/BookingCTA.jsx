@@ -67,8 +67,10 @@ export default function BookingCTA() {
           {/* Left Column: Circular Locations Wheel Graphic */}
           <div className="lg:col-span-6 flex justify-center">
             <img
-              src="/assets/mobile-app/footer-locations.png"
+              src="/assets/mobile-app/footer-locations.webp"
               alt="Inceptives Digital Global Offices"
+              width={892}
+              height={890}
               className="w-full max-w-[540px] h-auto object-contain select-none"
               loading="lazy"
             />

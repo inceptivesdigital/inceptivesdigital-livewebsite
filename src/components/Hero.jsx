@@ -114,8 +114,8 @@ export default function Hero() {
               <img
                 src="/assets/hero-banner-mobile.webp"
                 alt="Inceptives Digital App Showcase"
-                width={960}
-                height={540}
+                width={768}
+                height={432}
                 fetchPriority="high"
                 decoding="sync"
                 className="w-full h-full object-cover object-right"
