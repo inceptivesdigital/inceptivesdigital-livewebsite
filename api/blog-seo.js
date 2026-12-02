@@ -138,8 +138,9 @@ function applySeoAndBody(baseHtml, seo, bodyHtml) {
     `<meta name="twitter:image" content="${safeImage}" />`
   )
 
-  if (seo.image && !String(seo.image).includes('/assets/ID-logo.jpg')) {
-    const preloadTag = `<link rel="preload" as="image" href="${safeImage}" fetchpriority="high" />\n  </head>`
+  const preloadUrl = seo.preloadImage || (seo.image && !String(seo.image).includes('/assets/ID-logo.jpg') ? seo.image : '')
+  if (preloadUrl) {
+    const preloadTag = `<link rel="preload" as="image" href="${escapeHtmlAttr(preloadUrl)}" fetchpriority="high" />\n  </head>`
     out = out.replace(/<\/head>/i, preloadTag)
   }
 
@@ -151,6 +152,11 @@ function applySeoAndBody(baseHtml, seo, bodyHtml) {
   if (seo.initialPost) {
     const postScript = `<script id="__ID_INITIAL_POST__" type="application/json">${JSON.stringify(seo.initialPost).replace(/</g, '\\u003c')}</script>\n  </head>`
     out = out.replace(/<\/head>/i, postScript)
+  }
+
+  if (seo.initialFeatured) {
+    const featuredScript = `<script id="__ID_INITIAL_FEATURED__" type="application/json">${JSON.stringify(seo.initialFeatured).replace(/</g, '\\u003c')}</script>\n  </head>`
+    out = out.replace(/<\/head>/i, featuredScript)
   }
 
   if (bodyHtml) {
@@ -171,14 +177,32 @@ export default async function handler(req, res) {
 
     // Blog index: /blog or /blog/
     if (!slug) {
-      let posts = []
-      try {
-        posts = await fetchWpJson('/posts?per_page=12&_fields=slug,title,excerpt,date')
-      } catch {
-        posts = []
-      }
+      const FEATURED_SLUGS = [
+        'what-is-mobile-app-development-a-beginners-guide',
+        'mobile-app-development-cost',
+        'app-development-timeline',
+      ]
+      const [postsRes, featuredRes] = await Promise.allSettled([
+        fetchWpJson('/posts?per_page=12&_fields=slug,title,excerpt,date'),
+        fetchWpJson(`/posts?slug=${FEATURED_SLUGS.join(',')}&per_page=3&status=publish&_embed=1`),
+      ])
 
-      const listItems = (Array.isArray(posts) ? posts : [])
+      const posts = postsRes.status === 'fulfilled' && Array.isArray(postsRes.value) ? postsRes.value : []
+      const rawFeatured =
+        featuredRes.status === 'fulfilled' && Array.isArray(featuredRes.value) ? featuredRes.value : []
+
+      const bySlug = new Map(rawFeatured.map((p) => [p.slug, p]))
+      const orderedFeatured = FEATURED_SLUGS.map((s) => bySlug.get(s)).filter(Boolean)
+      const heroRaw = orderedFeatured[0]
+      const heroMedia = heroRaw?._embedded?.['wp:featuredmedia']?.[0]
+      const heroSizes = heroMedia?.media_details?.sizes
+      const heroImg =
+        heroSizes?.large?.source_url ||
+        heroSizes?.medium_large?.source_url ||
+        heroMedia?.source_url ||
+        ''
+
+      const listItems = posts
         .map((p) => {
           const postTitle = escapeHtmlText(stripTags(p?.title?.rendered || p?.slug || ''))
           const postExcerpt = escapeHtmlText(stripTags(p?.excerpt?.rendered || '').slice(0, 220))
@@ -197,6 +221,8 @@ export default async function handler(req, res) {
             'Explore engineering, mobile app development, AI product strategy, and industry guides from Inceptives Digital.',
           canonical: `${SITE_URL}/blog`,
           ogType: 'website',
+          preloadImage: heroImg,
+          initialFeatured: orderedFeatured.length ? orderedFeatured : undefined,
         },
         bodyHtml
       )

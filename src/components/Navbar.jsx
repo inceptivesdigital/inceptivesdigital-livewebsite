@@ -86,8 +86,8 @@ export default function Navbar() {
             <img
               src="/assets/update-logo.png"
               alt="Inceptives Digital"
-              width={160}
-              height={32}
+              width={154}
+              height={46}
               decoding="sync"
               className="h-7 sm:h-8 w-auto object-contain brightness-110"
             />

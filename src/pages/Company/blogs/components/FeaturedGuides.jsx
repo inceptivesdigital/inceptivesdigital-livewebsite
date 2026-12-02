@@ -375,8 +375,30 @@ function FeaturedCard({ post, hero = false }) {
   )
 }
 
+function readInitialFeatured() {
+  if (typeof document === 'undefined') return null
+  const el = document.getElementById('__ID_INITIAL_FEATURED__')
+  if (!el?.textContent) return null
+  try {
+    const rawPosts = JSON.parse(el.textContent)
+    if (!Array.isArray(rawPosts) || rawPosts.length === 0) return null
+    seedCachedPosts(rawPosts)
+    const bySlug = new Map(rawPosts.map((p) => [p.slug, p]))
+    const ordered = FEATURED_SLUGS.map((s) => bySlug.get(s))
+      .filter(Boolean)
+      .map((raw, idx) => formatFeaturedPost(raw, idx === 0))
+    if (ordered.length > 0) {
+      setCachedList(CACHE_KEY, ordered)
+      return ordered
+    }
+  } catch {
+    // Ignore malformed hydration JSON
+  }
+  return null
+}
+
 export default function FeaturedGuides() {
-  const initialCached = getCachedList(CACHE_KEY)
+  const initialCached = getCachedList(CACHE_KEY) || readInitialFeatured()
   const [posts, setPosts] = useState(() => initialCached || [])
   const [loading, setLoading] = useState(() => !initialCached)
 
