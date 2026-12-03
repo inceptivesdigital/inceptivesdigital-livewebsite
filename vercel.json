@@ -1357,7 +1357,39 @@
       "destination": "/api/blog-seo?slug=:slug"
     },
     {
-      "source": "/((?!api/|cdn-cgi/|assets/|images/|fonts/|custom-mobile-application-development/|reviews/|email-signature/|robots\\.txt|sitemap_index\\.xml|(?:page-|post-|author-)?sitemap\\.xml).*)",
+      "source": "/press-release",
+      "destination": "/api/blog-seo?type=press-release"
+    },
+    {
+      "source": "/press-release/",
+      "destination": "/api/blog-seo?type=press-release"
+    },
+    {
+      "source": "/press-media",
+      "destination": "/api/blog-seo?type=press-release"
+    },
+    {
+      "source": "/press-media/",
+      "destination": "/api/blog-seo?type=press-release"
+    },
+    {
+      "source": "/press-release/:slug",
+      "destination": "/api/blog-seo?type=press-release&slug=:slug"
+    },
+    {
+      "source": "/press-release/:slug/",
+      "destination": "/api/blog-seo?type=press-release&slug=:slug"
+    },
+    {
+      "source": "/press-media/:slug",
+      "destination": "/api/blog-seo?type=press-release&slug=:slug"
+    },
+    {
+      "source": "/press-media/:slug/",
+      "destination": "/api/blog-seo?type=press-release&slug=:slug"
+    },
+    {
+      "source": "/((?!api/|cdn-cgi/|assets/|images/|fonts/|custom-mobile-application-development/|reviews/|email-signature/|robots\\.txt|sitemap_index\\.xml|(?:page-|post-|author-|press-release-)?sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ]

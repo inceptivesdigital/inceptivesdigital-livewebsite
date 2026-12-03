@@ -172,11 +172,48 @@ function applySeoAndBody(baseHtml, seo, bodyHtml) {
 export default async function handler(req, res) {
   try {
     const baseHtml = await loadBaseHtml()
+    const isPressRelease = req.query?.type === 'press-release'
+    const basePath = isPressRelease ? 'press-release' : 'blog'
     const rawSlug = typeof req.query?.slug === 'string' ? req.query.slug : ''
     const slug = rawSlug.trim().replace(/^\/+|\/+$/g, '')
 
-    // Blog index: /blog or /blog/
+    // Index: /press-release or /blog
     if (!slug) {
+      if (isPressRelease) {
+        let pressPosts = []
+        try {
+          pressPosts = await fetchWpJson('/posts?categories=53&per_page=12&status=publish&_fields=slug,title,excerpt,date')
+        } catch {
+          pressPosts = []
+        }
+
+        const listItems = (Array.isArray(pressPosts) ? pressPosts : [])
+          .map((p) => {
+            const postTitle = escapeHtmlText(stripTags(p?.title?.rendered || p?.slug || ''))
+            const postExcerpt = escapeHtmlText(stripTags(p?.excerpt?.rendered || '').slice(0, 220))
+            const postSlug = encodeURIComponent(String(p?.slug || ''))
+            return `<li><a href="/press-release/${postSlug}">${postTitle}</a><p>${postExcerpt}</p></li>`
+          })
+          .join('')
+
+        const bodyHtml = `<main class="seo-ssr-blog"><h1>Press Releases &amp; Media Coverage</h1><p>Official press releases, awards, and media announcements from Inceptives Digital.</p><ul>${listItems}</ul></main>`
+
+        const html = applySeoAndBody(
+          baseHtml,
+          {
+            title: 'Press Releases & Media Coverage | Inceptives Digital',
+            description:
+              'Explore official press releases, industry recognitions, awards, and media coverage for Inceptives Digital.',
+            canonical: `${SITE_URL}/press-release`,
+            ogType: 'website',
+          },
+          bodyHtml
+        )
+
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400')
+        return res.status(200).send(html)
+      }
       const FEATURED_SLUGS = [
         'what-is-mobile-app-development-a-beginners-guide',
         'mobile-app-development-cost',
@@ -236,12 +273,14 @@ export default async function handler(req, res) {
       const notFoundHtml = applySeoAndBody(
         baseHtml,
         {
-          title: 'Article Not Found | Inceptives Digital',
-          description: 'The requested blog article could not be found.',
-          canonical: `${SITE_URL}/blog/${slug}`,
+          title: isPressRelease ? 'Press Release Not Found | Inceptives Digital' : 'Article Not Found | Inceptives Digital',
+          description: isPressRelease ? 'The requested press release could not be found.' : 'The requested blog article could not be found.',
+          canonical: `${SITE_URL}/${basePath}/${slug}`,
           robots: 'noindex, nofollow',
         },
-        `<main><h1>Article Not Found</h1><p><a href="/blog">Browse all articles</a></p></main>`
+        isPressRelease
+          ? `<main><h1>Press Release Not Found</h1><p><a href="/press-release">Browse all press releases</a></p></main>`
+          : `<main><h1>Article Not Found</h1><p><a href="/blog">Browse all articles</a></p></main>`
       )
       res.setHeader('Content-Type', 'text/html; charset=utf-8')
       return res.status(404).send(notFoundHtml)
@@ -262,12 +301,14 @@ export default async function handler(req, res) {
       const notFoundHtml = applySeoAndBody(
         baseHtml,
         {
-          title: 'Article Not Found | Inceptives Digital',
-          description: 'The requested blog article could not be found.',
-          canonical: `${SITE_URL}/blog/${slug}`,
+          title: isPressRelease ? 'Press Release Not Found | Inceptives Digital' : 'Article Not Found | Inceptives Digital',
+          description: isPressRelease ? 'The requested press release could not be found.' : 'The requested blog article could not be found.',
+          canonical: `${SITE_URL}/${basePath}/${slug}`,
           robots: 'noindex, nofollow',
         },
-        `<main><h1>Article Not Found</h1><p><a href="/blog">Browse all articles</a></p></main>`
+        isPressRelease
+          ? `<main><h1>Press Release Not Found</h1><p><a href="/press-release">Browse all press releases</a></p></main>`
+          : `<main><h1>Article Not Found</h1><p><a href="/blog">Browse all articles</a></p></main>`
       )
       res.setHeader('Content-Type', 'text/html; charset=utf-8')
       res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600')
@@ -281,7 +322,7 @@ export default async function handler(req, res) {
     const seoDesc =
       decodeHtml(yoast.description || yoast.og_description || excerptText).slice(0, 320) ||
       postTitleText
-    const canonical = `${SITE_URL}/blog/${slug}`
+    const canonical = `${SITE_URL}/${basePath}/${slug}`
     const featuredImg =
       yoast.og_image?.[0]?.url ||
       post._embedded?.['wp:featuredmedia']?.[0]?.source_url ||
@@ -298,7 +339,7 @@ export default async function handler(req, res) {
 
     const jsonLd = {
       '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
+      '@type': isPressRelease ? 'NewsArticle' : 'BlogPosting',
       headline: postTitleText,
       description: seoDesc,
       image: featuredImg,
@@ -341,14 +382,22 @@ export default async function handler(req, res) {
     // Fallback to base HTML without wrong homepage canonical if WP API temporarily fails
     try {
       const baseHtml = await loadBaseHtml()
+      const isPressRelease = req.query?.type === 'press-release'
+      const basePath = isPressRelease ? 'press-release' : 'blog'
       const rawSlug = typeof req.query?.slug === 'string' ? req.query.slug : ''
       const slug = rawSlug.trim().replace(/^\/+|\/+$/g, '')
-      const canonical = slug ? `${SITE_URL}/blog/${slug}` : `${SITE_URL}/blog`
+      const canonical = slug ? `${SITE_URL}/${basePath}/${slug}` : `${SITE_URL}/${basePath}`
       const html = applySeoAndBody(
         baseHtml,
         {
-          title: slug ? `${slug.replace(/-/g, ' ')} | Inceptives Digital` : 'Blog | Inceptives Digital',
-          description: 'Inceptives Digital engineering, mobile app, and AI insights.',
+          title: slug
+            ? `${slug.replace(/-/g, ' ')} | Inceptives Digital`
+            : isPressRelease
+              ? 'Press Releases & Media Coverage | Inceptives Digital'
+              : 'Blog | Inceptives Digital',
+          description: isPressRelease
+            ? 'Official press releases and media announcements from Inceptives Digital.'
+            : 'Inceptives Digital engineering, mobile app, and AI insights.',
           canonical,
           ogType: slug ? 'article' : 'website',
         },
