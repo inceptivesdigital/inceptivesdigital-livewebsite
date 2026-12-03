@@ -16,7 +16,7 @@ export default function BackendStatsBar() {
       icon: '/assets/kmp-app/Industries-Servedd.svg',
     },
     {
-      value: '4.7',
+      value: '4.8',
       label: 'Clutch Rating',
       icon: '/assets/mobile-app/rating.svg',
     },

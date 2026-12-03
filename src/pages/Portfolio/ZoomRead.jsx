@@ -255,7 +255,7 @@ export default function ZoomRead() {
 
             <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
               <img
-                src="/assets/portfolio/zoom-read/zoom-mobilefull.png"
+                src="/assets/portfolio/zoom-read/zoom-mobilefull.webp"
                 alt="Zoom Read Reader Mobile Application"
                 loading="lazy"
                 className="w-full max-w-[300px] lg:max-w-[340px] h-auto block object-contain select-none"

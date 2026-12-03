@@ -368,7 +368,7 @@ export default function MyTangoEvent() {
 
             <div className="lg:col-span-7 flex justify-center lg:justify-end self-end">
               <img
-                src="/assets/portfolio/my-tango-event/trango-section.png"
+                src="/assets/portfolio/my-tango-event/trango-section.webp"
                 alt="My Tango Event Platform Administration Console"
                 loading="lazy"
                 className="w-full max-w-[640px] h-auto block object-contain select-none"

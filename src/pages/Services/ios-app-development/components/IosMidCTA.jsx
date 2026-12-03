@@ -15,7 +15,7 @@ export default function IosMidCTA() {
             alt=""
             aria-hidden="true"
             className="absolute top-0 left-0 w-32 sm:w-44 lg:w-56 h-auto pointer-events-none select-none opacity-80"
-          />
+           loading="lazy" decoding="async"/>
 
           {/* Bottom-Right Decorative Graphic */}
           <img
@@ -23,7 +23,7 @@ export default function IosMidCTA() {
             alt=""
             aria-hidden="true"
             className="absolute bottom-0 right-0 w-32 sm:w-44 lg:w-56 h-auto pointer-events-none select-none opacity-80"
-          />
+           loading="lazy" decoding="async"/>
 
           {/* Centered Content */}
           <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">

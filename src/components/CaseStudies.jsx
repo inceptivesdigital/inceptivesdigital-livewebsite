@@ -101,7 +101,7 @@ export default function CaseStudies({
       buttonTextCol: 'text-white',
       playStoreBadge: '/assets/case-studies/play-store.png',
       link: '/portfolio/dps-airem',
-      mockup: '/assets/case-studies/dps-mockup.png',
+      mockup: '/assets/case-studies/dps-mockup.webp',
       mockupAlt: 'DPS Airem App Screens',
       alt: 'DPS Airem App Screens'
     },
@@ -373,7 +373,7 @@ export default function CaseStudies({
                             src={slide.playStoreBadge}
                             alt="Google Play"
                             className="w-7 h-7 object-contain select-none"
-                          />
+                           loading="lazy" decoding="async"/>
                         </div>
                       )} */}
                     </div>
@@ -395,7 +395,7 @@ export default function CaseStudies({
                             src={slide.appStoreBadge}
                             alt="App Store"
                             className="w-full h-full object-contain select-none brightness-0 invert"
-                          />
+                           loading="lazy" decoding="async"/>
                         </div>
                       )} */}
                     </div>

@@ -177,7 +177,7 @@ export default function ComputerVisionProcess() {
                     className={`w-7 h-7 sm:w-8 sm:h-8 object-contain transition-all duration-300 ${
                       isActive ? 'brightness-0' : ''
                     }`}
-                  />
+                   loading="lazy" decoding="async"/>
 
                   <span
                     className={`absolute -top-1 -right-3.5 sm:-right-4.5 z-10 text-[11px] sm:text-[12px] font-mono font-medium px-2 sm:px-2.5 py-0.5 rounded-[50px] border whitespace-nowrap transition-colors ${

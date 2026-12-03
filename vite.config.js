@@ -6,6 +6,12 @@ import tailwindcss from '@tailwindcss/vite'
 import { collectAllRouteSeo } from './scripts/prerender-route-seo.mjs'
 
 const SEO_ROUTES = {
+  '/web-development': {
+    title: 'Web Development Services | Website Design & Development',
+    description:
+      'Professional web development services for custom websites, design, and development that boost performance, user experience, and business growth.',
+    canonical: 'https://inceptivesdigital.com/web-development',
+  },
   '/mobile-app-development': {
     title: 'Custom Mobile App Development Services | Inceptives Digital',
     description:

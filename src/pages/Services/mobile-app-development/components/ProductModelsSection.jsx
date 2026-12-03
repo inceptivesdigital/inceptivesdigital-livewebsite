@@ -68,7 +68,7 @@ export default function ProductModelsSection() {
               src={topLeftCard.icon}
               alt={topLeftCard.title}
               className="w-9 h-9 object-contain mb-4 select-none"
-            />
+             loading="lazy" decoding="async"/>
             <h3 className="text-lg sm:text-xl font-bold text-[#00CE44] mb-2.5 leading-snug">
               {topLeftCard.title}
             </h3>
@@ -93,7 +93,7 @@ export default function ProductModelsSection() {
               src={topRightCard.icon}
               alt={topRightCard.title}
               className="w-9 h-9 object-contain mb-4 select-none"
-            />
+             loading="lazy" decoding="async"/>
             <h3 className="text-lg sm:text-xl font-bold text-[#00CE44] mb-2.5 leading-snug">
               {topRightCard.title}
             </h3>
@@ -114,7 +114,7 @@ export default function ProductModelsSection() {
                 src={card.icon}
                 alt={card.title}
                 className="w-9 h-9 object-contain mb-4 select-none"
-              />
+               loading="lazy" decoding="async"/>
               <h3 className="text-lg font-bold text-[#00CE44] mb-2.5 leading-snug">
                 {card.title}
               </h3>

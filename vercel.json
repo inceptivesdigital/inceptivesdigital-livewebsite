@@ -1309,6 +1309,14 @@
       "destination": "/virtual-reality-development/index.html"
     },
     {
+      "source": "/web-development",
+      "destination": "/web-development/index.html"
+    },
+    {
+      "source": "/web-development/",
+      "destination": "/web-development/index.html"
+    },
+    {
       "source": "/web-app-development-company",
       "destination": "/web-app-development-company/index.html"
     },

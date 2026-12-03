@@ -147,7 +147,7 @@ export default function StakBread() {
 
           <div className="w-full max-w-[960px] mx-auto">
             <img
-              src="/assets/portfolio/stakbread/stak-banner.png"
+              src="/assets/portfolio/stakbread/stak-banner.webp"
               alt="StakBread Social Commerce Platform Mockup"
               loading="eager"
               className="w-full h-auto block mx-auto select-none"

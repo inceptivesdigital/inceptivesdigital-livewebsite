@@ -3,7 +3,7 @@ export default function TorontoStatsBar() {
     { value: '70+', label: 'Digital Products Delivered', icon: '/assets/mobile-app/apps-launch.svg' },
     { value: '3+M', label: 'Downloads', icon: '/assets/mobile-app/app-downloads.svg' },
     { value: '8+', label: 'years of Product Engineering', icon: '/assets/mobile-app/active-developer.svg' },
-    { value: '4.7★', label: 'Clutch Ratings', icon: '/assets/mobile-app/rating.svg' },
+    { value: '4.8★', label: 'Clutch Ratings', icon: '/assets/mobile-app/rating.svg' },
   ]
 
   return (

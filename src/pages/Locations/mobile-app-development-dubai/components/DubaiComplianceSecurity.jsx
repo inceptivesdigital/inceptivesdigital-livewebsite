@@ -4,7 +4,7 @@ export default function DubaiComplianceSecurity() {
   const cards = [
     {
       title: 'UAE & Dubai Data Protection',
-      image: '/assets/locations/dubai/dubai-compliance-privacy.jpg',
+      image: '/assets/locations/dubai/dubai-compliance-privacy.webp',
       items: [
         'UAE Personal Data Protection Law (PDPL)',
         'DIFC Data Protection Law No. 5 of 2020',
@@ -15,7 +15,7 @@ export default function DubaiComplianceSecurity() {
     },
     {
       title: 'Fintech & Payment Compliance',
-      image: '/assets/locations/dubai/dubai-compliance-fintech.jpg',
+      image: '/assets/locations/dubai/dubai-compliance-fintech.webp',
       items: [
         'Central Bank of the UAE (CBUAE) Regulations',
         'Retail Payment Services and Card Schemes Regulation',
@@ -26,7 +26,7 @@ export default function DubaiComplianceSecurity() {
     },
     {
       title: 'Healthcare & Patient Data',
-      image: '/assets/locations/dubai/dubai-compliance-healthcare.jpg',
+      image: '/assets/locations/dubai/dubai-compliance-healthcare.webp',
       items: [
         'UAE Federal Health ICT Law No. 2 of 2019',
         'Dubai Health Authority (DHA) Requirements',
@@ -37,7 +37,7 @@ export default function DubaiComplianceSecurity() {
     },
     {
       title: 'Application & Cybersecurity',
-      image: '/assets/locations/dubai/dubai-compliance-cybersecurity.jpg',
+      image: '/assets/locations/dubai/dubai-compliance-cybersecurity.webp',
       items: [
         'Dubai Electronic Security Center (DESC) Requirements',
         'Dubai Information Security Regulation (ISR)',
@@ -48,7 +48,7 @@ export default function DubaiComplianceSecurity() {
     },
     {
       title: 'Government & Digital Accessibility',
-      image: '/assets/locations/dubai/dubai-compliance-gov.jpg',
+      image: '/assets/locations/dubai/dubai-compliance-gov.webp',
       items: [
         'UAE National Digital Accessibility Policy',
         'Web Content Accessibility Guidelines (WCAG 2.2 AA)',

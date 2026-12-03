@@ -5,7 +5,7 @@ export default function DatingCta1() {
     <FullWidthCtaSection
       heading={<>Ready to Disrupt the Online Dating Industry?</>}
       ctaText="Get Started Today"
-      img="/assets/dating/dating-cta1.png"
+      img="/assets/dating/dating-cta1.webp"
       imgAlt="Disrupt the Online Dating Industry"
     />
   )

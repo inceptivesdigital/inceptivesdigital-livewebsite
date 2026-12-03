@@ -78,10 +78,10 @@ export default function SmartCapabilities() {
       {/* Angled App Screens Collage Background matching Screenshot 8 (media_1794571633423_efb6f922.jpg) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
         <div className="absolute -inset-24 opacity-[0.14] flex items-center justify-center gap-8 -rotate-12 scale-110">
-          <img src="/assets/mobile-app/dps-screen.png" alt="" className="w-72 h-auto object-cover rounded-2xl" />
-          <img src="/assets/mobile-app/wordsmith-screen.png" alt="" className="w-72 h-auto object-cover rounded-2xl" />
-          <img src="/assets/mobile-app/stateofart-screen.png" alt="" className="w-72 h-auto object-cover rounded-2xl" />
-          <img src="/assets/mobile-app/feg-screen.png" alt="" className="w-72 h-auto object-cover rounded-2xl" />
+          <img src="/assets/mobile-app/dps-screen.png" alt="" className="w-72 h-auto object-cover rounded-2xl"  loading="lazy" decoding="async"/>
+          <img src="/assets/mobile-app/wordsmith-screen.png" alt="" className="w-72 h-auto object-cover rounded-2xl"  loading="lazy" decoding="async"/>
+          <img src="/assets/mobile-app/stateofart-screen.png" alt="" className="w-72 h-auto object-cover rounded-2xl"  loading="lazy" decoding="async"/>
+          <img src="/assets/mobile-app/feg-screen.png" alt="" className="w-72 h-auto object-cover rounded-2xl"  loading="lazy" decoding="async"/>
         </div>
         {/* Dark Vignette + Left Emerald Glow Overlay */}
         <div

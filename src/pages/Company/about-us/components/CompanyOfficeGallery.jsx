@@ -1,7 +1,7 @@
 export default function CompanyOfficeGallery() {
   const images = [
     {
-      src: '/assets/about-us/image13.png',
+      src: '/assets/about-us/image13.webp',
       caption: 'Collaborative Problem Solving',
       tag: 'Office Culture',
       span: 'md:col-span-8 md:row-span-2',

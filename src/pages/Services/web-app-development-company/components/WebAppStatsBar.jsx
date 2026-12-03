@@ -39,7 +39,7 @@ export default function WebAppStatsBar() {
     { value: '70+', label: 'Digital Products Delivered', Icon: RocketFilledIcon },
     { value: '150+', label: 'Development Professionals', Icon: DevelopersFilledIcon },
     { value: '8+', label: 'Years of Development Experience', Icon: ExperienceFilledIcon },
-    { value: '4.7/5', label: 'Clutch Rating', Icon: ClutchIcon },
+    { value: '4.8/5', label: 'Clutch Rating', Icon: ClutchIcon },
   ]
 
   return (

@@ -667,10 +667,10 @@ export default function BlogDetailPage() {
             <div className="id-editorial-person">
               {post.author.slug ? (
                 <Link to={`/author/${encodeURIComponent(post.author.slug)}`} aria-label={post.author.name}>
-                  <img src={post.author.avatar} alt={post.author.name} />
+                  <img src={post.author.avatar} alt={post.author.name}  loading="lazy" decoding="async"/>
                 </Link>
               ) : (
-                <img src={post.author.avatar} alt={post.author.name} />
+                <img src={post.author.avatar} alt={post.author.name}  loading="lazy" decoding="async"/>
               )}
               <div>
                 <small>WRITTEN BY</small>
@@ -693,10 +693,10 @@ export default function BlogDetailPage() {
               <div className="id-editorial-person">
                 {post.reviewer.slug ? (
                   <Link to={`/author/${encodeURIComponent(post.reviewer.slug)}`} aria-label={post.reviewer.name}>
-                    <img src={post.reviewer.avatar} alt={post.reviewer.name} />
+                    <img src={post.reviewer.avatar} alt={post.reviewer.name}  loading="lazy" decoding="async"/>
                   </Link>
                 ) : (
-                  <img src={post.reviewer.avatar} alt={post.reviewer.name} />
+                  <img src={post.reviewer.avatar} alt={post.reviewer.name}  loading="lazy" decoding="async"/>
                 )}
                 <div>
                   <small>REVIEWED &amp; APPROVED BY</small>
@@ -833,10 +833,10 @@ export default function BlogDetailPage() {
             <div className="id-author-card">
               {post.author.slug ? (
                 <Link to={`/author/${encodeURIComponent(post.author.slug)}`} aria-label={post.author.name}>
-                  <img src={post.author.avatar} alt={post.author.name} />
+                  <img src={post.author.avatar} alt={post.author.name}  loading="lazy" decoding="async"/>
                 </Link>
               ) : (
-                <img src={post.author.avatar} alt={post.author.name} />
+                <img src={post.author.avatar} alt={post.author.name}  loading="lazy" decoding="async"/>
               )}
               <div>
                 <div className="id-person-label">WRITTEN BY</div>
@@ -857,10 +857,10 @@ export default function BlogDetailPage() {
               <div className="id-author-card id-review-card">
                 {post.reviewer.slug ? (
                   <Link to={`/author/${encodeURIComponent(post.reviewer.slug)}`} aria-label={post.reviewer.name}>
-                    <img src={post.reviewer.avatar} alt={post.reviewer.name} />
+                    <img src={post.reviewer.avatar} alt={post.reviewer.name}  loading="lazy" decoding="async"/>
                   </Link>
                 ) : (
-                  <img src={post.reviewer.avatar} alt={post.reviewer.name} />
+                  <img src={post.reviewer.avatar} alt={post.reviewer.name}  loading="lazy" decoding="async"/>
                 )}
                 <div>
                   <div className="id-person-label">REVIEWED &amp; APPROVED BY</div>

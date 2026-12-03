@@ -6,7 +6,7 @@ const LEADERS = [
     tag: 'CHIEF EXECUTIVE',
     name: 'Hannan Shahnoor',
     role: 'Chief Executive Officer',
-    image: '/assets/leadership/live/hannan-shahnoor.png',
+    image: '/assets/leadership/live/hannan-shahnoor.webp',
     focus:
       'Company direction, leadership development, business standards, client value, long-term growth',
     belief: '“The company should never depend on one important person.”',
@@ -16,7 +16,7 @@ const LEADERS = [
     tag: 'CHIEF OPERATING',
     name: 'Areeb Rehman',
     role: 'Chief Operating Officer',
-    image: '/assets/leadership/live/areeb-rehman.png',
+    image: '/assets/leadership/live/areeb-rehman.webp',
     focus:
       'Sales operations, commercial process, opportunity coordination, pre-onboarding readiness',
     belief: '“Clear expectations create stronger client relationships.”',
@@ -26,7 +26,7 @@ const LEADERS = [
     tag: 'REVOPS & DEVOPS',
     name: 'Aaron Francis',
     role: 'Vice President RevOps | DevOps',
-    image: '/assets/leadership/live/aaron-francis.jpg',
+    image: '/assets/leadership/live/aaron-francis.webp',
     focus:
       'Sales Strategy, Revenue Growth, Pipeline Management, Client Acquisition',
     belief: '“Strong Sales Strategies Turn Opportunities Into Lasting Partnerships”',

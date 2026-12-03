@@ -64,7 +64,7 @@ export default function FlutterAppDevelopmentPage() {
       {/* 4. Flutter App Development Services, Scoped Around Your Product (6 Cards + Get in Touch Bar) */}
       <FlutterServicesGrid />
 
-      {/* 5. 4 Stats Counters (70+ Products Shipped | 150+ Engineers | 3M+ App Downloads | 4.7 Rating on Clutch) */}
+      {/* 5. 4 Stats Counters (70+ Products Shipped | 150+ Engineers | 3M+ App Downloads | 4.8 Rating on Clutch) */}
       <FlutterStatsAndCTA />
 
       {/* 6. Flutter App Development Across Every Major Industry (9 Homepage Box Cards) */}

@@ -1,4 +1,4 @@
-import hannanAvatar from '../../../../assets/hannan-shahnoor-avatar.png'
+import hannanAvatar from '../../../../assets/hannan-shahnoor-avatar.webp'
 
 export default function CompanyCeoQuote() {
   return (

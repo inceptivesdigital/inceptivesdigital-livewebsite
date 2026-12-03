@@ -3,7 +3,7 @@ export default function LeadershipClients() {
     { name: 'Getz Pharma', logo: '/assets/leadership/client-getz.png' },
     { name: 'Hyundai Highway', logo: '/assets/leadership/client-hyundai.png' },
     { name: 'GOHAR Group of Companies', logo: '/assets/leadership/client-gohar.png' },
-    { name: 'KCR Pencil Carbon Paper', logo: '/assets/leadership/client-kcr.png' },
+    { name: 'KCR Pencil Carbon Paper', logo: '/assets/leadership/client-kcr.webp' },
   ]
 
   const marqueeClients = [

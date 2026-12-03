@@ -67,7 +67,7 @@ export default function TorontoComplianceSecurity() {
     {
       title: 'Data Privacy & Sovereignty',
       desc: "Privacy requirements shape how applications collect, store, and process personal information. For Toronto businesses, this can involve PIPEDA, consent management, data retention, and breach-response procedures. Applications handling personal health information may also require safeguards under Ontario's PHIPA.",
-      image: '/assets/locations/new-york/ny-compliance-privacy.jpg',
+      image: '/assets/locations/new-york/ny-compliance-privacy.webp',
       items: [
         'PIPEDA (Personal Information Protection and Electronic Documents Act)',
         'PHIPA (Personal Health Information Protection Act, Ontario)',
@@ -78,7 +78,7 @@ export default function TorontoComplianceSecurity() {
     {
       title: 'Digital Accessibility (AODA)',
       desc: "Accessibility starts with navigation, readable interfaces, and interactions that accommodate different users. Toronto businesses may face obligations under Ontario's AODA, depending on their organization and digital services. Design and testing can address applicable accessibility requirements before release.",
-      image: '/assets/locations/new-york/ny-compliance-ai.jpg',
+      image: '/assets/locations/new-york/ny-compliance-ai.webp',
       items: [
         'Accessibility for Ontarians with Disabilities Act (AODA)',
         'Integrated Accessibility Standards Regulation (IASR)',
@@ -89,7 +89,7 @@ export default function TorontoComplianceSecurity() {
     {
       title: 'Anti-Spam & Communication',
       desc: "Commercial messaging features require careful handling of consent, sender identification, and unsubscribe mechanisms. Canada's Anti-Spam Legislation (CASL) may apply to promotional emails, SMS, and certain app communications. Message content, delivery methods, and applicable exemptions determine the requirements.",
-      image: '/assets/locations/new-york/ny-compliance-healthcare.jpg',
+      image: '/assets/locations/new-york/ny-compliance-healthcare.webp',
       items: [
         "Canada's Anti-Spam Legislation (CASL)",
         'CRTC enforcement guidelines for electronic messaging',
@@ -99,7 +99,7 @@ export default function TorontoComplianceSecurity() {
     {
       title: 'Payment & Fintech Security',
       desc: 'Payment applications must account for transaction security, sensitive financial data, and third-party integrations. For Toronto fintech businesses, requirements may include PCI DSS, the Retail Payment Activities Act, or FINTRAC obligations, depending on the services provided and regulatory classification.',
-      image: '/assets/locations/new-york/ny-compliance-fintech.jpg',
+      image: '/assets/locations/new-york/ny-compliance-fintech.webp',
       items: [
         'PCI DSS (Payment Card Industry Data Security Standard)',
         'Retail Payment Activities Act (RPAA), Bank of Canada',
@@ -109,7 +109,7 @@ export default function TorontoComplianceSecurity() {
     {
       title: 'App Store & Federal Identity',
       desc: "Toronto apps must satisfy platform-level review standards beyond privacy and payment rules. We align builds with Apple and Google's Canadian data handling policies, and we account for identity verification needs in regulated industries.",
-      image: '/assets/locations/new-york/ny-compliance-gov.jpg',
+      image: '/assets/locations/new-york/ny-compliance-gov.webp',
       items: [
         'Apple App Store and Google Play regional compliance policies',
         'Know Your Customer (KYC) identity verification standards',

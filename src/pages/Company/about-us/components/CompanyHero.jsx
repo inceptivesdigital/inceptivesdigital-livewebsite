@@ -83,7 +83,7 @@ export default function CompanyHero() {
           muted
           loop
           playsInline
-          poster="/assets/about-us/image13.png"
+          poster="/assets/about-us/image13.webp"
           className="w-full h-full object-cover opacity-30 scale-105"
         >
           <source src="/assets/comp-bannerhero.mp4" type="video/mp4" />

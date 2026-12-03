@@ -34,7 +34,7 @@ export default function LeadershipCulture() {
         {/* 3-Photo Culture Collage (Attachment 6) */}
         <div className="mb-14 rounded-2xl overflow-hidden border border-white/10 bg-[#121316] shadow-2xl p-2 sm:p-4">
           <img
-            src="/assets/leadership/culture-collage.png"
+            src="/assets/leadership/culture-collage.webp"
             alt="Our people and culture at Inceptives Digital"
             className="w-full h-auto object-contain rounded-xl select-none"
             loading="lazy"

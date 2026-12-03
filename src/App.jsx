@@ -114,6 +114,7 @@ const ReactNativeAppDevelopment = lazy(() => import('./pages/Services/react-nati
 const FlutterAppDevelopment = lazy(() => import('./pages/Services/flutter-app-development'))
 const KotlinMultiplatformAppDevelopment = lazy(() => import('./pages/Services/kotlin-multiplatform-app-development'))
 const BackendApiDevelopment = lazy(() => import('./pages/Services/backend-api-development'))
+const WebDevelopment = lazy(() => import('./pages/Services/web-development'))
 const WebAppDevelopmentCompany = lazy(() => import('./pages/Services/web-app-development-company'))
 const CrossPlatformAppDevelopment = lazy(() => import('./pages/Services/cross-platform-app-development'))
 const ProductLaunchStrategy = lazy(() => import('./pages/Services/product-launch-strategy'))
@@ -354,7 +355,8 @@ export default function App() {
             <Route path="/services/kotlin-multiplatform-development" element={<KotlinMultiplatformAppDevelopment />} />
             <Route path="/backend-api-development" element={<BackendApiDevelopment />} />
             <Route path="/services/backend-api-development" element={<BackendApiDevelopment />} />
-            <Route path="/web-app-development" element={<Navigate to="/web-app-development-company" replace />} />
+            <Route path="/web-development" element={<WebDevelopment />} />
+            <Route path="/services/web-development" element={<WebDevelopment />} />
             <Route path="/web-app-development-company" element={<WebAppDevelopmentCompany />} />
             <Route path="/services/web-app-development-company" element={<WebAppDevelopmentCompany />} />
             <Route path="/cross-platform-app-development" element={<CrossPlatformAppDevelopment />} />

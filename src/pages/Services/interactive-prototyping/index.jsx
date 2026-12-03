@@ -227,17 +227,17 @@ export default function InteractivePrototyping() {
                   src="/assets/interactive-prototyping/clutch.png"
                   alt="Clutch Reviews"
                   className="h-9 sm:h-11 w-auto object-contain select-none"
-                />
+                 loading="lazy" decoding="async"/>
                 <img
                   src="/assets/interactive-prototyping/bark.png"
                   alt="Bark Reviews"
                   className="h-9 sm:h-11 w-auto object-contain select-none"
-                />
+                 loading="lazy" decoding="async"/>
                 <img
                   src="/assets/interactive-prototyping/trustpilot.png"
                   alt="Trustpilot Reviews"
                   className="h-9 sm:h-11 w-auto object-contain select-none"
-                />
+                 loading="lazy" decoding="async"/>
               </div>
             </div>
 
@@ -265,7 +265,7 @@ export default function InteractivePrototyping() {
                     src={s.icon}
                     alt={s.label}
                     className="w-full h-full object-contain select-none"
-                  />
+                   loading="lazy" decoding="async"/>
                 </div>
                 <div className="text-[19px] font-bold text-[#00CE44] leading-[1.32] mb-2">
                   {s.value}

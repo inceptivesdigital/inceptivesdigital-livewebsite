@@ -154,7 +154,7 @@ export default function BlogSection() {
                     src="/images/blog/sparkle.png"
                     alt=""
                     className="w-full h-full object-contain"
-                  />
+                   loading="lazy" decoding="async"/>
                 </div>
               </div>
 

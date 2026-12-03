@@ -183,7 +183,7 @@ export default function SuccessSection() {
                     src="/assets/success/success-icon-1.png"
                     alt="Contact Us Now - Let's Build Your App Together"
                     className="w-full h-full object-contain animate-[spin_18s_linear_infinite]"
-                  />
+                   loading="lazy" decoding="async"/>
                 </div>
               </a>
             </div>

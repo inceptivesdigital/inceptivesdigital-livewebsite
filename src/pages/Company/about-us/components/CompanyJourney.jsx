@@ -51,7 +51,7 @@ export default function CompanyJourney() {
       title: '70+ Products, Recognized Industry-Wide',
       desc: "The studio surpassed 70 delivered products, each backed by a satisfied client relationship. Clutch and RightFirms recognized this track record, confirming the studio's place among trusted, full-service digital product partners.",
       highlight: '70+ shipped digital products and top Clutch rankings.',
-      img: '/assets/about-us/image13.png',
+      img: '/assets/about-us/image13.webp',
     },
   ]
 

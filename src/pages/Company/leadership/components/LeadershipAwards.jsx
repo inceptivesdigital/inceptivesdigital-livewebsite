@@ -32,7 +32,7 @@ export default function LeadershipAwards() {
         {/* Authentic 8-Badge Composite Grid Image (Clean, No Border/BG, No Text Cards Below) */}
         <div className="flex items-center justify-center">
           <img
-            src="/assets/leadership/awards-grid.png"
+            src="/assets/leadership/awards-grid.webp"
             alt="Awards and Recognition Earned Along the Way - Inceptives Digital"
             className="w-full h-auto object-contain select-none"
             loading="lazy"

@@ -19,7 +19,7 @@ export default function PostLaunchStatsBar() {
       alt: 'App Downloads',
     },
     {
-      value: '4.7',
+      value: '4.8',
       label: 'Rating on Clutch',
       icon: '/assets/mobile-app/rating.svg',
       alt: 'Rating on Clutch',

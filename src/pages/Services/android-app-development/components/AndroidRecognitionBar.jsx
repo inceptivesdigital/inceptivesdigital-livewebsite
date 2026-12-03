@@ -55,7 +55,7 @@ export default function AndroidRecognitionBar() {
       icon: '/assets/mobile-app/active-developer.svg',
     },
     {
-      value: '4.7',
+      value: '4.8',
       label: 'Clutch rating',
       icon: '/assets/mobile-app/rating.svg',
     },
@@ -71,7 +71,7 @@ export default function AndroidRecognitionBar() {
               <span className="text-[#00CE44]">Globally Recognized</span> as an Android App Development Partner
             </h2>
             <p className="text-white/90 text-[16px] font-medium text-center">
-              70+ apps delivered &middot; 3M+ downloads &middot; 150+ Engineering Professionals &middot; 4.7 Clutch rating
+              70+ apps delivered &middot; 3M+ downloads &middot; 150+ Engineering Professionals &middot; 4.8 Clutch rating
             </p>
           </div>
 

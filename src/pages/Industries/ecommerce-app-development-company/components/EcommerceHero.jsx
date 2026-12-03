@@ -16,7 +16,7 @@ export default function EcommerceHero() {
       {/* Right Full-Height Large Hero Image (Desktop) */}
       <div className="hidden lg:flex items-end justify-end pointer-events-none absolute inset-y-0 right-0 w-[50%] xl:w-[52%] pr-4 xl:pr-10 pt-20">
         <img
-          src="/assets/ecommerce/ecommerces-section.png"
+          src="/assets/ecommerce/ecommerces-section.webp"
           alt="eCommerce App Development Company Showcase"
           className="w-full max-w-[760px] max-h-[650px] object-contain object-bottom drop-shadow-[0_24px_60px_rgba(0,206,68,0.18)]"
           loading="eager"
@@ -58,7 +58,7 @@ export default function EcommerceHero() {
           {/* Mobile / Tablet Hero Visual */}
           <div className="w-full flex justify-center mt-10 lg:hidden">
             <img
-              src="/assets/ecommerce/ecommerces-section.png"
+              src="/assets/ecommerce/ecommerces-section.webp"
               alt="eCommerce App Development Company Showcase"
               className="w-full max-w-[520px] h-auto object-contain"
               loading="eager"

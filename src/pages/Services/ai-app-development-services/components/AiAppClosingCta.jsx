@@ -45,7 +45,7 @@ export default function AiAppClosingCta() {
           {/* Right WordPress Visual */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end items-end self-end pt-4 lg:pt-6 pb-0">
             <img
-              src="/assets/ai-app-services/cta-last-aiap.png"
+              src="/assets/ai-app-services/cta-last-aiap.webp"
               alt="Discuss Your AI App Idea"
               className="w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[480px] h-auto object-contain object-bottom block select-none"
               loading="lazy"

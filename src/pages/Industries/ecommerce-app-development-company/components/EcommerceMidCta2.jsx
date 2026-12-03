@@ -11,7 +11,7 @@ export default function EcommerceMidCta2() {
       }
       description="Get a tailored estimate based on your app features, platform requirements, and integration complexity."
       ctaText="Request My Development Quote"
-      img="/assets/ecommerce/ecommerces-section.png"
+      img="/assets/ecommerce/ecommerces-section.webp"
       imgAlt="Request eCommerce App Development Quote"
     />
   )

@@ -61,7 +61,7 @@ export default function LifePrinciplesGrid() {
                       src={c.icon}
                       alt={c.title}
                       className="w-8 h-8 object-contain select-none"
-                    />
+                     loading="lazy" decoding="async"/>
                   </div>
                   <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#00CE44] transition-colors mb-4 leading-snug">
                     {c.title}

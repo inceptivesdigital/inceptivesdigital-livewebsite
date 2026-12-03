@@ -7,7 +7,7 @@ export default function MarketStatBanner() {
           src="/assets/mobile-app/market-bg-cover.png"
           alt=""
           className="w-full h-full object-cover object-center opacity-[0.14]"
-        />
+         loading="lazy" decoding="async"/>
         <div className="absolute inset-0 bg-black/85" />
       </div>
 

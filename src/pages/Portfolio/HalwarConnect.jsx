@@ -171,7 +171,7 @@ export default function HalwarConnect() {
 
           <div className="w-full max-w-[960px] mx-auto">
             <img
-              src="/assets/portfolio/halwar-connect/halwar-banner.png"
+              src="/assets/portfolio/halwar-connect/halwar-banner.webp"
               alt="Halwar Connect Marketplace Platform Mockup"
               loading="eager"
               className="w-full h-auto block mx-auto select-none"

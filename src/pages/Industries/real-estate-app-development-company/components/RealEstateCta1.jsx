@@ -11,7 +11,7 @@ export default function RealEstateCta1() {
       }
       description="Get a technical review of your real estate app requirements and establish the development scope with Inceptives Digital."
       ctaText="Get My App Scope Reviewed"
-      img="/assets/real-estate/rea-cta1.png"
+      img="/assets/real-estate/rea-cta1.webp"
       imgAlt="Have a Real Estate App Concept Ready for Engineering"
     />
   )

@@ -146,7 +146,7 @@ export default function WordSmithPro() {
 
           <div className="w-full max-w-[960px] mx-auto">
             <img
-              src="/assets/portfolio/wordsmith-pro/wordpresssmith.png"
+              src="/assets/portfolio/wordsmith-pro/wordpresssmith.webp"
               alt="WordSmith Pro AI Writing Platform Mockup"
               loading="eager"
               className="w-full h-auto block mx-auto select-none"

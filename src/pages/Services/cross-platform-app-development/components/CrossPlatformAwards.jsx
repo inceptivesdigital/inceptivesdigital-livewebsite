@@ -38,7 +38,7 @@ export default function CrossPlatformAwards() {
               <span className="text-[#00CE44]">Cross-Platform App Development</span> Expertise
             </h2>
             <p className="text-white/90 text-[16px] leading-relaxed font-normal">
-              Inceptives Digital has been recognized across Clutch, SoftwareWorld, and RightFirms for its software and app development capabilities, supported by a 4.7/5 Clutch rating.
+              Inceptives Digital has been recognized across Clutch, SoftwareWorld, and RightFirms for its software and app development capabilities, supported by a 4.8/5 Clutch rating.
             </p>
           </div>
 
@@ -46,7 +46,7 @@ export default function CrossPlatformAwards() {
           <div className="flex flex-col items-start lg:items-end gap-3 shrink-0">
             <div className="text-left lg:text-right">
               <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2">
-                <span>4.7 / 5</span>
+                <span>4.8 / 5</span>
                 <span className="text-[#00CE44] text-xl">★★★★★</span>
               </div>
               <div className="text-xs sm:text-sm text-white/70 font-medium mt-0.5">Clutch Rating</div>

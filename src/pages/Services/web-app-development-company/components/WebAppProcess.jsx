@@ -143,7 +143,7 @@ export default function WebAppProcess() {
                     className={`w-7 h-7 sm:w-8 sm:h-8 object-contain transition-all duration-300 ${
                       isActive ? 'brightness-0' : ''
                     }`}
-                  />
+                   loading="lazy" decoding="async"/>
 
                   <span
                     className={`absolute -top-1 -right-3.5 sm:-right-4.5 z-10 text-[11px] sm:text-[12px] font-mono font-medium px-2 sm:px-2.5 py-0.5 rounded-[50px] border whitespace-nowrap transition-colors ${
@@ -178,7 +178,7 @@ export default function WebAppProcess() {
                 src={current.tabIcon}
                 alt={current.tabTitle}
                 className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 object-contain brightness-0"
-              />
+               loading="lazy" decoding="async"/>
             </div>
 
             <div className="text-left flex-1">

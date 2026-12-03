@@ -61,7 +61,7 @@ export default function AustinHireDevelopers() {
             <div className="relative max-w-md w-full">
               <div className="bg-[#12141a] border border-white/10 rounded-3xl p-4 overflow-hidden">
                 <img
-                  src="/assets/locations/austin/image14.png"
+                  src="/assets/locations/austin/image14.webp"
                   alt="Austin Mobile App Development Team"
                   className="w-full h-auto rounded-2xl object-cover select-none"
                   loading="lazy"

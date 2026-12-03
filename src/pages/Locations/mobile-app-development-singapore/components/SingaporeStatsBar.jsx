@@ -11,7 +11,7 @@ export default function SingaporeStatsBar() {
       icon: '/assets/mobile-app/active-developer.svg',
     },
     {
-      value: '4.7★',
+      value: '4.8★',
       label: 'Rating on Clutch',
       icon: '/assets/mobile-app/rating.svg',
     },

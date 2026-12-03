@@ -13,7 +13,7 @@ export default function AustinMarketOpportunities() {
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#00CE44]/15 rounded-full blur-[100px] pointer-events-none" />
               
               <img
-                src="/assets/locations/austin/austin-market-mobiles.png"
+                src="/assets/locations/austin/austin-market-mobiles.webp"
                 alt="Austin Mobile App Showcase"
                 className="relative z-10 w-full max-w-[380px] sm:max-w-[420px] lg:max-w-full h-auto object-contain select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]"
                 loading="lazy"

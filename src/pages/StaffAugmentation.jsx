@@ -1,20 +1,20 @@
-import { useEffect } from 'react'
+import { useEffect, lazy, Suspense } from 'react'
 import ClientMarquee from '../components/ClientMarquee'
-import Testimonials from '../components/Testimonials'
-import AwardsSection from '../components/AwardsSection'
-import FAQSection from '../components/FAQSection'
-import BlogSection from '../components/BlogSection'
-import BookingCTA from '../components/BookingCTA'
-
 import StaffHero from './StaffAugmentation/StaffHero'
-import StaffScaleSmarter from './StaffAugmentation/StaffScaleSmarter'
-import StaffBenefits from './StaffAugmentation/StaffBenefits'
-import StaffTeamBuilder from './StaffAugmentation/StaffTeamBuilder'
-import StaffRolesGrid from './StaffAugmentation/StaffRolesGrid'
-import StaffTechSections from './StaffAugmentation/StaffTechSections'
-import StaffToolsStack from './StaffAugmentation/StaffToolsStack'
-import StaffProcess from './StaffAugmentation/StaffProcess'
-import StaffWhyChoose from './StaffAugmentation/StaffWhyChoose'
+
+const Testimonials = lazy(() => import('../components/Testimonials'))
+const AwardsSection = lazy(() => import('../components/AwardsSection'))
+const FAQSection = lazy(() => import('../components/FAQSection'))
+const BlogSection = lazy(() => import('../components/BlogSection'))
+const BookingCTA = lazy(() => import('../components/BookingCTA'))
+const StaffScaleSmarter = lazy(() => import('./StaffAugmentation/StaffScaleSmarter'))
+const StaffBenefits = lazy(() => import('./StaffAugmentation/StaffBenefits'))
+const StaffTeamBuilder = lazy(() => import('./StaffAugmentation/StaffTeamBuilder'))
+const StaffRolesGrid = lazy(() => import('./StaffAugmentation/StaffRolesGrid'))
+const StaffTechSections = lazy(() => import('./StaffAugmentation/StaffTechSections'))
+const StaffToolsStack = lazy(() => import('./StaffAugmentation/StaffToolsStack'))
+const StaffProcess = lazy(() => import('./StaffAugmentation/StaffProcess'))
+const StaffWhyChoose = lazy(() => import('./StaffAugmentation/StaffWhyChoose'))
 
 const STAFF_FAQS = [
   {
@@ -71,23 +71,27 @@ export default function StaffAugmentation() {
   return (
     <div className="bg-[#000000] text-white selection:bg-[#00CE44] selection:text-black">
       <StaffHero />
-      <StaffScaleSmarter />
+      <Suspense fallback={null}>
+        <StaffScaleSmarter />
+      </Suspense>
       <ClientMarquee />
-      <StaffBenefits />
-      <StaffTeamBuilder />
-      <StaffRolesGrid />
-      <StaffTechSections />
-      <StaffToolsStack />
-      <StaffProcess />
-      <Testimonials
-        heading="Hear It From Our Clients!"
-        subtitle="We build products that work — and relationships that last. Our clients don't just launch with us, they scale with us. These reviews speak for themselves."
-      />
-      <StaffWhyChoose />
-      <AwardsSection />
-      <FAQSection faqs={STAFF_FAQS} heading="IT Staff Augmentation FAQs" />
-      <BlogSection />
-      <BookingCTA />
+      <Suspense fallback={null}>
+        <StaffBenefits />
+        <StaffTeamBuilder />
+        <StaffRolesGrid />
+        <StaffTechSections />
+        <StaffToolsStack />
+        <StaffProcess />
+        <Testimonials
+          heading="Hear It From Our Clients!"
+          subtitle="We build products that work — and relationships that last. Our clients don't just launch with us, they scale with us. These reviews speak for themselves."
+        />
+        <StaffWhyChoose />
+        <AwardsSection />
+        <FAQSection faqs={STAFF_FAQS} heading="IT Staff Augmentation FAQs" />
+        <BlogSection />
+        <BookingCTA />
+      </Suspense>
     </div>
   )
 }

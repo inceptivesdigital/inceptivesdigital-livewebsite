@@ -31,7 +31,7 @@ export default function TravelIntroCta() {
 
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <img
-              src="/assets/travel/travel-cta1.png"
+              src="/assets/travel/travel-cta1.webp"
               alt="Custom Travel Platform Engineering"
               className="w-full max-w-[480px] lg:max-w-[540px] h-auto object-contain select-none"
               loading="lazy"

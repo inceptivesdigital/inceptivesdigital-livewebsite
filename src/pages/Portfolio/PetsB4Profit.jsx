@@ -171,7 +171,7 @@ export default function PetsB4Profit() {
 
           <div className="w-full max-w-[960px] mx-auto">
             <img
-              src="/assets/portfolio/pets-b4-profit/pets-banenr.png"
+              src="/assets/portfolio/pets-b4-profit/pets-banenr.webp"
               alt="Pets B4 Profit Mobile App and AI Platform Mockup"
               loading="eager"
               className="w-full h-auto block mx-auto select-none"

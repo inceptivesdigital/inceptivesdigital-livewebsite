@@ -65,7 +65,7 @@ export default function IosWhyChooseUs() {
       icon: '/assets/mobile-app/active-developer.svg',
     },
     {
-      value: '4.7',
+      value: '4.8',
       label: 'Clutch rating',
       icon: '/assets/mobile-app/rating.svg',
     },

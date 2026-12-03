@@ -68,7 +68,7 @@ export default function LondonComplianceSecurity() {
     {
       title: 'UK Data Privacy & Protection',
       shortTitle: 'UK Data Privacy & Protection',
-      image: '/assets/locations/new-york/ny-compliance-privacy.jpg',
+      image: '/assets/locations/new-york/ny-compliance-privacy.webp',
       items: [
         {
           law: 'UK GDPR & Data Protection Act 2018',
@@ -91,7 +91,7 @@ export default function LondonComplianceSecurity() {
     {
       title: 'FCA & Financial Services Compliance',
       shortTitle: 'FCA & Financial Services',
-      image: '/assets/locations/new-york/ny-compliance-fintech.jpg',
+      image: '/assets/locations/new-york/ny-compliance-fintech.webp',
       items: [
         {
           law: 'Financial Conduct Authority (FCA)',
@@ -114,7 +114,7 @@ export default function LondonComplianceSecurity() {
     {
       title: 'NHS & Healthcare Data Protection',
       shortTitle: 'NHS & Healthcare Data',
-      image: '/assets/locations/new-york/ny-compliance-healthcare.jpg',
+      image: '/assets/locations/new-york/ny-compliance-healthcare.webp',
       items: [
         {
           law: 'NHS Digital Technology Assessment Criteria (DTAC)',
@@ -137,7 +137,7 @@ export default function LondonComplianceSecurity() {
     {
       title: 'Application & Engineering Security',
       shortTitle: 'Application Security',
-      image: '/assets/locations/new-york/ny-compliance-ai.jpg',
+      image: '/assets/locations/new-york/ny-compliance-ai.webp',
       items: [
         {
           law: 'OWASP Mobile Application Security Verification Standard (MASVS)',
@@ -160,7 +160,7 @@ export default function LondonComplianceSecurity() {
     {
       title: 'Accessibility & Digital Governance',
       shortTitle: 'Accessibility & Governance',
-      image: '/assets/locations/new-york/ny-compliance-gov.jpg',
+      image: '/assets/locations/new-york/ny-compliance-gov.webp',
       items: [
         {
           law: 'Equality Act 2010',

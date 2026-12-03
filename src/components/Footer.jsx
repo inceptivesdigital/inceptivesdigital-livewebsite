@@ -114,7 +114,7 @@ export default function Footer() {
                 width={203}
                 height={56}
                 className="h-8 sm:h-9 w-auto object-contain"
-              />
+               loading="lazy" decoding="async"/>
             </Link>
             <p className="text-[#fff] text-[13px] leading-relaxed max-w-[300px]">
               We build apps, digital products, and AI-powered systems for businesses that cannot afford to get it wrong.
@@ -285,7 +285,7 @@ export default function Footer() {
                   src={badge.src}
                   alt={badge.alt}
                   className="h-10 sm:h-11 w-auto object-contain"
-                />
+                 loading="lazy" decoding="async"/>
               </a>
             ))}
           </div>
@@ -313,7 +313,7 @@ export default function Footer() {
                     src={loc.flag}
                     alt={loc.name}
                     className="w-8 h-8 rounded-full object-contain mb-3 block"
-                  />
+                   loading="lazy" decoding="async"/>
                   {/* Name has NO underline on hover */}
                   <div className="text-white font-bold text-[14px] leading-snug mb-1.5 select-none">
                     {loc.name}
@@ -342,7 +342,7 @@ export default function Footer() {
                     src={loc.flag}
                     alt={loc.name}
                     className="w-8 h-8 rounded-full object-cover mb-3 block"
-                  />
+                   loading="lazy" decoding="async"/>
                   {/* Name has NO underline on hover */}
                   <div className="text-white font-bold text-[14px] leading-snug mb-1.5 select-none">
                     {loc.name}
@@ -372,7 +372,7 @@ export default function Footer() {
                   src={loc.flag}
                   alt={loc.name}
                   className="w-8 h-8 rounded-full object-cover mb-3 block"
-                />
+                 loading="lazy" decoding="async"/>
                 {/* Name has NO underline on hover */}
                 <div className="text-white font-bold text-[14px] leading-snug mb-1.5 select-none">
                   {loc.name}

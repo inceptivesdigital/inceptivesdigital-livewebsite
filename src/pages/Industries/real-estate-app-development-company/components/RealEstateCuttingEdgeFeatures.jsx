@@ -76,7 +76,7 @@ export default function RealEstateCuttingEdgeFeatures() {
                 src={item.icon}
                 alt={item.title}
                 className="w-12 h-12 object-contain select-none mb-5"
-              />
+               loading="lazy" decoding="async"/>
               <h3 className="text-[#00CE44] text-[19px] md:text-[20px] font-bold leading-snug mb-3">
                 {item.title}
               </h3>

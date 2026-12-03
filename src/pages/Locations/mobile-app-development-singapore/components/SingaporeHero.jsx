@@ -8,7 +8,7 @@ export default function SingaporeHero() {
       <div
         className="absolute inset-0 z-0 select-none pointer-events-none bg-no-repeat bg-right lg:bg-center bg-cover opacity-60"
         style={{
-          backgroundImage: `url('/assets/locations/singapore/singapore-hero-banner-hd.jpg')`,
+          backgroundImage: `url('/assets/locations/singapore/singapore-hero-banner-hd.webp')`,
         }}
       />
       {/* Dark gradient blend on left for high-contrast typography */}

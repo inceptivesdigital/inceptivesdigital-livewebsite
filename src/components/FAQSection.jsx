@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function FAQSection({ faqs: customFaqs, heading = "Frequently Asked Questions." }) {
+export default function FAQSection({ faqs: customFaqs, heading = "Frequently Asked Questions.", bgClass = 'bg-[#000]' }) {
   // Default first item expanded as on live site
   const [openIdx, setOpenIdx] = useState(0)
 
@@ -30,7 +30,7 @@ export default function FAQSection({ faqs: customFaqs, heading = "Frequently Ask
   }
 
   return (
-    <section id="faqs" className="py-20 lg:py-20 bg-[#000] relative overflow-hidden">
+    <section id="faqs" className={`py-20 lg:py-20 ${bgClass} relative overflow-hidden`}>
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
         
         {/* Top Heading: H2, 40px bold, white, centered */}

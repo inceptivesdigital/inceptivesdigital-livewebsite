@@ -101,7 +101,7 @@ export default function ProductLaunchHero() {
           <div className="lg:col-span-6 xl:col-span-5 flex justify-center lg:justify-end items-center">
             <div className="w-full max-w-[500px] sm:max-w-[560px] lg:max-w-[580px] xl:max-w-[640px]">
               <img
-                src="/assets/product-launch/product-launch.png"
+                src="/assets/product-launch/product-launch.webp"
                 alt="Product Launch Strategy & Consulting Services"
                 className="w-full h-auto object-contain block select-none"
                 loading="eager"

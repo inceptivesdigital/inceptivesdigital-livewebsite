@@ -52,7 +52,7 @@ export default function FoundersHero() {
               {/* Soft ambient green backlight */}
               <div className="absolute inset-0 rounded-full bg-[#00CE44]/25 blur-3xl scale-95" />
               <img
-                src="/assets/founders-letter/hanna-founder.png"
+                src="/assets/founders-letter/hanna-founder.webp"
                 alt="Hannan Shahnoor — Founder, Inceptives Digital"
                 className="relative z-10 w-[290px] sm:w-[380px] md:w-[440px] lg:w-[480px] h-auto object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.85)] select-none"
                 loading="eager"

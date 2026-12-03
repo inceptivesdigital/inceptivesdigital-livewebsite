@@ -38,7 +38,7 @@ const INDUSTRIES = [
   },
   {
     title: 'Logistics Software Development',
-    image: '/assets/industries-hub/logistics.jpg',
+    image: '/assets/industries-hub/logistics.webp',
     desc: 'We build real-time GPS-enabled dispatch systems, route optimization engines, and last-mile delivery platforms built to handle enterprise-scale fleet operations. Our logistics software has reduced delivery costs across 50+ delivery zones.',
   },
   {

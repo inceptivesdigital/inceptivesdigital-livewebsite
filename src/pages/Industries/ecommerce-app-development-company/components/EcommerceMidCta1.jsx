@@ -11,7 +11,7 @@ export default function EcommerceMidCta1() {
       }
       description="Get your application requirements reviewed by our eCommerce developers and identify the right engineering approach for your business model."
       ctaText="Book a Free Consultation"
-      img="/assets/ecommerce/ecommerces-section.png"
+      img="/assets/ecommerce/ecommerces-section.webp"
       imgAlt="Planning a Custom eCommerce App"
     />
   )

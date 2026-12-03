@@ -34,7 +34,7 @@ export default function AustinStartupsNationwide() {
 
               <div className="relative z-10 overflow-hidden rounded-[24px] sm:rounded-[28px] border border-white/10 bg-[#12141a] shadow-2xl">
                 <img
-                  src="/assets/locations/austin/austin-nationwide-launch.jpg"
+                  src="/assets/locations/austin/austin-nationwide-launch.webp"
                   alt="From Austin Startups to Nationwide Mobile App Launches"
                   className="w-full h-auto object-cover select-none transition-transform duration-500 hover:scale-[1.02]"
                   loading="lazy"

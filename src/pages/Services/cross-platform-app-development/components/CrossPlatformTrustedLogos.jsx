@@ -44,7 +44,7 @@ export default function CrossPlatformTrustedLogos() {
         {/* Section Heading: H2, 40px, bold, centered */}
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold text-white tracking-tight leading-tight text-center">
-            Rated 4.7 on Clutch for{' '}
+            Rated 4.8 on Clutch for{' '}
             <span className="text-[#00CE44]">Cross-Platform Application</span> Development
           </h2>
         </div>

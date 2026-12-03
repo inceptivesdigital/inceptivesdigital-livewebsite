@@ -23,7 +23,7 @@ const STATS = [
     icon: '/assets/product-strategy-consulting/active-developer.svg',
   },
   {
-    value: '4.7',
+    value: '4.8',
     label: 'Clutch Rating',
     icon: '/assets/product-strategy-consulting/rating.svg',
   },
@@ -260,17 +260,17 @@ export default function ProductStrategyConsulting() {
                 src="/assets/product-strategy-consulting/clutch.png"
                 alt="Clutch Reviews"
                 className="h-9 sm:h-11 w-auto object-contain select-none"
-              />
+               loading="lazy" decoding="async"/>
               <img
                 src="/assets/product-strategy-consulting/bark.png"
                 alt="Bark Reviews"
                 className="h-9 sm:h-11 w-auto object-contain select-none"
-              />
+               loading="lazy" decoding="async"/>
               <img
                 src="/assets/product-strategy-consulting/trustpilot.png"
                 alt="Trustpilot Reviews"
                 className="h-9 sm:h-11 w-auto object-contain select-none"
-              />
+               loading="lazy" decoding="async"/>
             </div>
           </div>
         </div>
@@ -295,7 +295,7 @@ export default function ProductStrategyConsulting() {
                     src={s.icon}
                     alt={s.label}
                     className="w-full h-full object-contain select-none"
-                  />
+                   loading="lazy" decoding="async"/>
                 </div>
                 <div className="text-[19px] font-bold text-[#00CE44] leading-[1.32] mb-2">
                   {s.value}

@@ -3,7 +3,7 @@ export default function CrossPlatformStatsBar() {
     { value: '70+', label: 'Products Delivered' },
     { value: '3M+', label: 'User Downloads' },
     { value: '150+', label: 'Developers' },
-    { value: '4.7', label: 'Clutch Rating' },
+    { value: '4.8', label: 'Clutch Rating' },
   ]
 
   return (

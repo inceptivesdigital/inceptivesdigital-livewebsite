@@ -16,7 +16,7 @@ export default function ProductLaunchStatsBar() {
       icon: '/assets/mobile-app/app-downloads.svg',
     },
     {
-      value: '4.7',
+      value: '4.8',
       label: 'Rating on Clutch',
       icon: '/assets/mobile-app/rating.svg',
     },

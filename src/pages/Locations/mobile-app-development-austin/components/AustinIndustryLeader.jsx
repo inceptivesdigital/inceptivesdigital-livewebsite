@@ -79,7 +79,7 @@ export default function AustinIndustryLeader() {
           <div className="lg:col-span-5 flex items-stretch">
             <div className="relative w-full h-full min-h-[380px] lg:min-h-full rounded-[24px] overflow-hidden border border-white/10 bg-[#12141a] group shadow-2xl">
               <img
-                src="/assets/locations/austin/austin-industry-leader.jpg"
+                src="/assets/locations/austin/austin-industry-leader.webp"
                 alt="Austin Mobile App Development Engineering"
                 className="w-full h-full object-cover select-none transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"

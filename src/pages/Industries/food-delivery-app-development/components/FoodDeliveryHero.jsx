@@ -86,7 +86,7 @@ export default function FoodDeliveryHero() {
           {/* Right Bottom-Flush Food App Mockup */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
             <img
-              src="/assets/food-delivery/foodbanner.png"
+              src="/assets/food-delivery/foodbanner.webp"
               alt="Food Delivery App Development Company"
               className="w-full max-w-[540px] xl:max-w-[620px] h-auto object-contain object-bottom block select-none"
             />

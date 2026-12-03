@@ -69,7 +69,7 @@ export default function ReactNativeAppDevelopmentPage() {
       {/* 5. Custom React Native App Development Services We Offer (6 Cards) */}
       <ReactNativeServicesGrid />
 
-      {/* 6. 4 Stats Counters (70+ | 150+ | 3M+ | 4.7) */}
+      {/* 6. 4 Stats Counters (70+ | 150+ | 3M+ | 4.8) */}
       <ReactNativeStatsAndCTA />
 
       {/* 7. Industries We Build React Native Apps For (9 Box Cards) */}

@@ -5,7 +5,7 @@ export default function NYComplianceSecurity() {
     {
       category: 'Healthcare & Patient Data',
       title: 'New York Healthcare Compliance',
-      image: '/assets/locations/new-york/ny-compliance-healthcare.jpg',
+      image: '/assets/locations/new-york/ny-compliance-healthcare.webp',
       items: [
         'New York State Public Health Law § 18',
         'New York SHIELD Act',
@@ -15,7 +15,7 @@ export default function NYComplianceSecurity() {
     {
       category: 'Financial Services & Fintech',
       title: 'New York Financial Cybersecurity',
-      image: '/assets/locations/new-york/ny-compliance-fintech.jpg',
+      image: '/assets/locations/new-york/ny-compliance-fintech.webp',
       items: [
         'NYDFS Cybersecurity Regulation (23 NYCRR 500)',
         'NYDFS cybersecurity risk assessments',
@@ -25,7 +25,7 @@ export default function NYComplianceSecurity() {
     {
       category: 'Consumer Data & Biometrics',
       title: 'New York Consumer Privacy Protection',
-      image: '/assets/locations/new-york/ny-compliance-privacy.jpg',
+      image: '/assets/locations/new-york/ny-compliance-privacy.webp',
       items: [
         'New York SHIELD Act',
         'NYC Biometric Identifier Law (Local Law 3)',
@@ -35,7 +35,7 @@ export default function NYComplianceSecurity() {
     {
       category: 'AI & Automated Decisions',
       title: 'NYC Artificial Intelligence Compliance',
-      image: '/assets/locations/new-york/ny-compliance-ai.jpg',
+      image: '/assets/locations/new-york/ny-compliance-ai.webp',
       items: [
         'NYC Local Law 144 (Automated Employment Decision Tools)',
         'Independent bias audit requirements',
@@ -45,7 +45,7 @@ export default function NYComplianceSecurity() {
     {
       category: 'Government & Education',
       title: 'New York Public Sector Security',
-      image: '/assets/locations/new-york/ny-compliance-gov.jpg',
+      image: '/assets/locations/new-york/ny-compliance-gov.webp',
       items: [
         'New York Education Law § 2-d',
         'NYS-P08-005 accessibility policy',

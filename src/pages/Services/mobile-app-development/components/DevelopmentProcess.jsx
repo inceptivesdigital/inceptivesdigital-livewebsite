@@ -188,7 +188,7 @@ export default function DevelopmentProcess() {
                     className={`w-7 h-7 sm:w-8 sm:h-8 object-contain transition-all duration-300 ${
                       isActive ? 'brightness-0' : ''
                     }`}
-                  />
+                   loading="lazy" decoding="async"/>
 
                   {/* Step Number Badge with 50px border-radius */}
                   <span
@@ -227,7 +227,7 @@ export default function DevelopmentProcess() {
                 src={current.tabIcon}
                 alt={current.cardTitle}
                 className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 object-contain brightness-0"
-              />
+               loading="lazy" decoding="async"/>
             </div>
 
             {/* Right: Heading H3 (25px) + Text P (16px) */}

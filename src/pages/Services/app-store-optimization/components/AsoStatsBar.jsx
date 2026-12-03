@@ -18,7 +18,7 @@ export default function AsoStatsBar() {
       icon: '/assets/mobile-app/app-downloads.svg',
     },
     {
-      value: '4.7',
+      value: '4.8',
       label: 'Clutch Rating',
       icon: '/assets/mobile-app/rating.svg',
     },

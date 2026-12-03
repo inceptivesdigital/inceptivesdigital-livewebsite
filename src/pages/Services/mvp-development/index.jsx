@@ -332,17 +332,17 @@ export default function MvpDevelopment() {
                 src="/assets/mvp-development/clutch.png"
                 alt="Clutch Reviews"
                 className="h-9 sm:h-11 w-auto object-contain select-none"
-              />
+               loading="lazy" decoding="async"/>
               <img
                 src="/assets/mvp-development/bark.png"
                 alt="Bark Reviews"
                 className="h-9 sm:h-11 w-auto object-contain select-none"
-              />
+               loading="lazy" decoding="async"/>
               <img
                 src="/assets/mvp-development/trustpilot.png"
                 alt="Trustpilot Reviews"
                 className="h-9 sm:h-11 w-auto object-contain select-none"
-              />
+               loading="lazy" decoding="async"/>
             </div>
           </div>
         </div>
@@ -472,7 +472,7 @@ export default function MvpDevelopment() {
       {/* 5. WHEN IS AN MVP THE RIGHT PRODUCT STRATEGY? (4 + 3 Centered Pills + Full-Width Bottom Banner) */}
       <section
         className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#111111] bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: 'url("/assets/mvp-development/product-strategy-bg.png")' }}
+        style={{ backgroundImage: 'url("/assets/mvp-development/product-strategy-bg.webp")' }}
       >
         <div className="absolute inset-0 bg-black/80 pointer-events-none" />
         <div className="relative z-10 w-full max-w-[1220px] mx-auto px-6 sm:px-8 space-y-10">

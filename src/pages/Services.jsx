@@ -20,7 +20,7 @@ const stats = [
   },
   {
     icon: '/assets/services-page/rating.svg',
-    value: '4.7',
+    value: '4.8',
     label: 'Rating On Clutch',
   },
 ]
@@ -118,7 +118,7 @@ export default function Services() {
             {/* Right Column: Multi-Device Mockup */}
             <div className="lg:col-span-6 flex justify-center lg:justify-end">
               <img
-                src="/assets/services-page/service-banner.png"
+                src="/assets/services-page/service-banner.webp"
                 alt="Strategy Design Engineering And AI Studio Showcase"
                 className="w-full max-w-[660px] h-auto object-contain select-none"
                 loading="eager"
@@ -224,7 +224,7 @@ export default function Services() {
             {/* Right UI Collage Image */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <img
-                src="/assets/services-page/service-lastsect.png"
+                src="/assets/services-page/service-lastsect.webp"
                 alt="Why Work With A Digital Product Studio"
                 className="w-full max-w-[540px] h-auto object-contain select-none"
                 loading="lazy"

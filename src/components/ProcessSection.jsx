@@ -164,7 +164,7 @@ export default function ProcessSection() {
                     className={`w-7 h-7 sm:w-8 sm:h-8 object-contain transition-all duration-300 ${
                       isActive ? 'brightness-0' : ''
                     }`}
-                  />
+                   loading="lazy" decoding="async"/>
 
                   {/* Step Number Badge with 50px border-radius: fully visible and never obscured */}
                   <span

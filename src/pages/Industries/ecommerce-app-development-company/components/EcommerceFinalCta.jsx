@@ -34,7 +34,7 @@ export default function EcommerceFinalCta() {
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
             <div className="sm:col-span-7 flex justify-center">
               <img
-                src="/assets/ecommerce/ecommerces-section.png"
+                src="/assets/ecommerce/ecommerces-section.webp"
                 alt="Hire eCommerce App Developers for Your Next Commerce Project"
                 className="w-full max-w-[340px] h-auto object-contain drop-shadow-[0_24px_50px_rgba(0,206,68,0.18)]"
                 loading="lazy"

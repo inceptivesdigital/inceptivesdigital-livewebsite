@@ -6,7 +6,7 @@ const tabs = [
     label: '1. Customer App Features',
     subtitle:
       'Give shoppers a convenient way to discover products, complete purchases, and manage orders directly from their mobile devices.',
-    image: '/assets/ecommerce/tabs/customer-tab.jpg',
+    image: '/assets/ecommerce/tabs/customer-tab.webp',
     features: [
       {
         title: 'User Registration & Social Login',
@@ -45,7 +45,7 @@ const tabs = [
     label: '2. eCommerce Website Features',
     subtitle:
       'Extend product discovery and purchasing to a web storefront connected with your mobile commerce infrastructure.',
-    image: '/assets/ecommerce/tabs/website-tab.jpg',
+    image: '/assets/ecommerce/tabs/website-tab.webp',
     features: [
       {
         title: 'SEO-Friendly Product Pages',
@@ -84,7 +84,7 @@ const tabs = [
     label: '3. Admin Dashboard Features',
     subtitle:
       'Give commerce operators centralized oversight of products, transactions, customer accounts, and business performance.',
-    image: '/assets/ecommerce/tabs/admin-tab.jpg',
+    image: '/assets/ecommerce/tabs/admin-tab.webp',
     features: [
       {
         title: 'Product & Catalog Management',
@@ -123,7 +123,7 @@ const tabs = [
     label: '4. Vendor Dashboard Features',
     subtitle:
       'Support independent marketplace sellers with dedicated tools for managing listings, orders, and commercial activity.',
-    image: '/assets/ecommerce/tabs/vendor-tab.jpg',
+    image: '/assets/ecommerce/tabs/vendor-tab.webp',
     features: [
       {
         title: 'Vendor Onboarding & Verification',
