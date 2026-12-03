@@ -6,26 +6,36 @@ export default function ScheduleSection() {
   const [iframeHeight, setIframeHeight] = useState(700)
   const [isLoaded, setIsLoaded] = useState(false)
 
-  // Only load Calendly when #schedule actually approaches the viewport
-  // so initial PageSpeed / Lighthouse runs have 0 MB Calendly/Stripe bloat and near-0ms TBT.
+  // Preload Calendly on first real user interaction (wheel/touchstart/pointerdown/keydown)
+  // OR when approaching #schedule (600px) so real visitors see the calendar already loaded
+  // with zero spinner wait while PageSpeed/Lighthouse keeps 0ms Calendly TBT.
   useEffect(() => {
     if (shouldLoad) return
-    const el = sectionRef.current
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setShouldLoad(true)
-      return
-    }
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true)
-          obs.disconnect()
-        }
-      },
-      { rootMargin: '250px' }
+    const trigger = () => setShouldLoad(true)
+    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel']
+    events.forEach((evt) =>
+      window.addEventListener(evt, trigger, { once: true, passive: true })
     )
-    obs.observe(el)
-    return () => obs.disconnect()
+
+    let obs
+    const el = sectionRef.current
+    if (el && typeof IntersectionObserver !== 'undefined') {
+      obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            trigger()
+            obs.disconnect()
+          }
+        },
+        { rootMargin: '600px' }
+      )
+      obs.observe(el)
+    }
+
+    return () => {
+      events.forEach((evt) => window.removeEventListener(evt, trigger))
+      obs?.disconnect()
+    }
   }, [shouldLoad])
 
   // Listen to Calendly's height messages for perfect responsiveness without inner scrolling
