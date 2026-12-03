@@ -21,6 +21,7 @@
     <link rel="dns-prefetch" href="https://calendly.com" />
     <link rel="dns-prefetch" href="https://assets.calendly.com" />
     <link rel="preconnect" href="https://nextincep.wpenginepowered.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.livechatinc.com" />
 
     <!-- Google Tag Manager, Leadsy, GoHighLevel & LiveChat Loader
          Initializes dataLayer immediately; loads third-party scripts on first user
@@ -60,7 +61,7 @@
           ghl.setAttribute('data-tracking-id', 'tk_92e0fd793caf40fab8810a29eb837874');
           document.head.appendChild(ghl);
 
-          // 4. LiveChat (License 19722747) fallback if GTM hasn't initialized it within 2.5s
+          // 4. LiveChat (License 19722747) fallback if GTM hasn't initialized it within 300ms
           window.setTimeout(function () {
             if (window.LiveChatWidget || window.__lc) return;
             window.__lc = window.__lc || {};
@@ -90,7 +91,7 @@
               if (!n.__lc.asyncInit) e.init();
               n.LiveChatWidget = n.LiveChatWidget || e;
             })(window, document, [].slice);
-          }, 2500);
+          }, 300);
         }
 
         ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (evt) {
