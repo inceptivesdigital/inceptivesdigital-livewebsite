@@ -25,7 +25,7 @@ async function fetchAllPublishedPosts() {
   const posts = []
   for (let page = 1; page <= 20; page++) {
     const res = await fetch(
-      `${WP_API_BASE}/posts?per_page=100&page=${page}&status=publish&_fields=slug,modified_gmt,date_gmt`,
+      `${WP_API_BASE}/posts?categories_exclude=53&per_page=100&page=${page}&status=publish&_fields=slug,modified_gmt,date_gmt`,
       {
         headers: { Accept: 'application/json' },
         signal: AbortSignal.timeout(WP_TIMEOUT_MS),

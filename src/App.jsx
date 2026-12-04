@@ -463,6 +463,8 @@ export default function App() {
 
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/blog" element={<Blogs />} />
+            <Route path="/blog/10-healthcare-app-startup-ideas" element={<Navigate to="/blog/healthcare-app-startup-ideas" replace />} />
+            <Route path="/blog/5-cross-platform-frameworks-for-mobile-app-development" element={<Navigate to="/blog/cross-platform-frameworks-for-mobile-app-development" replace />} />
             <Route path="/blog/:slug" element={<BlogDetail />} />
             <Route path="/blogs/:slug" element={<BlogDetail />} />
             <Route path="/category/:slug" element={<CategoryPage />} />

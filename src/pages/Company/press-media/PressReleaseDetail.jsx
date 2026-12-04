@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { Calendar } from 'lucide-react'
 import { getCachedPost, setCachedPost } from '../../../utils/wpCache'
 import './press-release-detail.css'
 
@@ -304,7 +303,7 @@ export default function PressReleaseDetail() {
 
           {post.date && (
             <div className="id-pr-published">
-              <Calendar aria-hidden="true" />
+              <span className="id-pr-published-label">Last Updated:</span>
               <time>{post.date}</time>
             </div>
           )}

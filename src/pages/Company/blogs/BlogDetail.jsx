@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, useNavigate, Link } from 'react-router-dom'
 import { getCachedPost, setCachedPost } from '../../../utils/wpCache'
 import './blog-inner-template.css'
 
@@ -175,6 +175,7 @@ function applyYoastSeoToHead(p, formatted) {
 
 export default function BlogDetailPage() {
   const { slug } = useParams()
+  const navigate = useNavigate()
   const [post, setPost] = useState(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
@@ -213,6 +214,15 @@ export default function BlogDetailPage() {
       media?.source_url ||
       ''
 
+    const rawModified = p.modified || p.modified_gmt || p.date || p.date_gmt
+    const lastUpdated = rawModified
+      ? new Date(rawModified).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        })
+      : ''
+
     return {
       id: p.id,
       slug: p.slug,
@@ -226,6 +236,8 @@ export default function BlogDetailPage() {
             day: 'numeric',
           })
         : '',
+      lastUpdated,
+      modifiedIso: p.modified_gmt ? `${p.modified_gmt}Z` : p.modified || '',
       author: {
         name: authorObj?.name || 'Inceptives Digital',
         slug: authorObj?.slug || '',
@@ -265,6 +277,10 @@ export default function BlogDetailPage() {
         }
       }
       if (cachedRaw) {
+        if (Array.isArray(cachedRaw.categories) && cachedRaw.categories.includes(53)) {
+          navigate(`/press-release/${encodeURIComponent(cachedRaw.slug || slug)}`, { replace: true })
+          return
+        }
         const instantFormatted = formatRawPost(cachedRaw)
         setPost(instantFormatted)
         setNotFound(false)
@@ -303,6 +319,10 @@ export default function BlogDetailPage() {
         }
 
         const p = data[0]
+        if (Array.isArray(p?.categories) && p.categories.includes(53)) {
+          navigate(`/press-release/${encodeURIComponent(p.slug || slug)}`, { replace: true })
+          return
+        }
         setCachedPost(slug, p)
 
         const formatted = formatRawPost(p)
@@ -688,6 +708,19 @@ export default function BlogDetailPage() {
                 </strong>
               </div>
             </div>
+
+            {post.lastUpdated && (
+              <div className="id-editorial-person id-editorial-updated">
+                <div>
+                  <small>LAST UPDATED</small>
+                  <strong>
+                    <time dateTime={post.modifiedIso || undefined}>
+                      {post.lastUpdated}
+                    </time>
+                  </strong>
+                </div>
+              </div>
+            )}
 
             {post.reviewer && (
               <div className="id-editorial-person">

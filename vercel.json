@@ -27,6 +27,26 @@
       "source": "/iot-development/",
       "destination": "/iot-app-development",
       "permanent": true
+    },
+    {
+      "source": "/blog/10-healthcare-app-startup-ideas",
+      "destination": "/blog/healthcare-app-startup-ideas",
+      "permanent": true
+    },
+    {
+      "source": "/blog/10-healthcare-app-startup-ideas/",
+      "destination": "/blog/healthcare-app-startup-ideas",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5-cross-platform-frameworks-for-mobile-app-development",
+      "destination": "/blog/cross-platform-frameworks-for-mobile-app-development",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5-cross-platform-frameworks-for-mobile-app-development/",
+      "destination": "/blog/cross-platform-frameworks-for-mobile-app-development",
+      "permanent": true
     }
   ],
   "headers": [

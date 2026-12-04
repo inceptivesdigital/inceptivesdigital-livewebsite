@@ -91,6 +91,15 @@
   color: #c1d0cb;
 }
 
+.id-pr .id-pr-published-label {
+  color: #78f5bb;
+  font-weight: 500;
+}
+
+.id-pr .id-pr-published time {
+  font-weight: 500;
+}
+
 .id-pr .id-pr-published svg {
   width: 17px;
   height: 17px;

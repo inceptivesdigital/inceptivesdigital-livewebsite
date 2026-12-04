@@ -113,6 +113,23 @@
   background: #0d2b22;
 }
 
+.id-blog .id-editorial-updated {
+  min-width: auto;
+  order: 99;
+  margin-left: auto;
+  text-align: left;
+}
+
+.id-blog .id-editorial-updated div {
+  align-items: flex-start;
+}
+
+@media (max-width: 640px) {
+  .id-blog .id-editorial-updated {
+    margin-left: 0;
+  }
+}
+
 .id-blog .id-editorial-person div {
   display: flex;
   flex-direction: column;

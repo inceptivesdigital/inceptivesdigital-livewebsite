@@ -43,6 +43,15 @@ function escapeHtmlAttr(str = '') {
 }
 
 let cachedTemplate = ''
+const postHtmlCache = new Map()
+const POST_CACHE_TTL_MS = 10 * 60 * 1000
+const POST_CACHE_MAX_ENTRIES = 200
+const EDGE_CACHE_HEADER = 'public, s-maxage=86400, stale-while-revalidate=604800'
+
+function setEdgeCacheHeaders(res) {
+  res.setHeader('Cache-Control', EDGE_CACHE_HEADER)
+  res.setHeader('CDN-Cache-Control', EDGE_CACHE_HEADER)
+}
 async function loadBaseHtml() {
   if (cachedTemplate) return cachedTemplate
   const candidates = [
@@ -211,7 +220,7 @@ export default async function handler(req, res) {
         )
 
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
-        res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400')
+        setEdgeCacheHeaders(res)
         return res.status(200).send(html)
       }
       const FEATURED_SLUGS = [
@@ -220,7 +229,7 @@ export default async function handler(req, res) {
         'app-development-timeline',
       ]
       const [postsRes, featuredRes] = await Promise.allSettled([
-        fetchWpJson('/posts?per_page=12&_fields=slug,title,excerpt,date'),
+        fetchWpJson('/posts?categories_exclude=53&per_page=12&_fields=slug,title,excerpt,date'),
         fetchWpJson(`/posts?slug=${FEATURED_SLUGS.join(',')}&per_page=3&status=publish&_embed=1`),
       ])
 
@@ -265,7 +274,7 @@ export default async function handler(req, res) {
       )
 
       res.setHeader('Content-Type', 'text/html; charset=utf-8')
-      res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400')
+      setEdgeCacheHeaders(res)
       return res.status(200).send(html)
     }
 
@@ -286,14 +295,28 @@ export default async function handler(req, res) {
       return res.status(404).send(notFoundHtml)
     }
 
+    const isJsonRequest = req.query?.format === 'json'
+    const cacheKey = `${basePath}:${slug.toLowerCase()}`
+    if (!isJsonRequest) {
+      const cachedEntry = postHtmlCache.get(cacheKey)
+      if (cachedEntry && cachedEntry.expiresAt > Date.now()) {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        setEdgeCacheHeaders(res)
+        return res.status(200).send(cachedEntry.html)
+      }
+      if (cachedEntry) {
+        postHtmlCache.delete(cacheKey)
+      }
+    }
+
     const posts = await fetchWpJson(`/posts?slug=${encodeURIComponent(slug)}&_embed=1`)
     const post = Array.isArray(posts) ? posts[0] : null
 
-    if (req.query?.format === 'json') {
+    if (isJsonRequest) {
       if (!post) {
         return res.status(404).json({ ok: false, error: 'Post not found' })
       }
-      res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400')
+      setEdgeCacheHeaders(res)
       return res.status(200).json({ ok: true, post })
     }
 
@@ -313,6 +336,12 @@ export default async function handler(req, res) {
       res.setHeader('Content-Type', 'text/html; charset=utf-8')
       res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600')
       return res.status(404).send(notFoundHtml)
+    }
+
+    if (!isPressRelease && Array.isArray(post.categories) && post.categories.includes(53)) {
+      res.setHeader('Location', `/press-release/${encodeURIComponent(slug)}`)
+      setEdgeCacheHeaders(res)
+      return res.status(301).end()
     }
 
     const yoast = post.yoast_head_json || {}
@@ -375,8 +404,19 @@ export default async function handler(req, res) {
       bodyHtml
     )
 
+    if (postHtmlCache.size >= POST_CACHE_MAX_ENTRIES) {
+      const oldestKey = postHtmlCache.keys().next().value
+      if (oldestKey !== undefined) {
+        postHtmlCache.delete(oldestKey)
+      }
+    }
+    postHtmlCache.set(cacheKey, {
+      html,
+      expiresAt: Date.now() + POST_CACHE_TTL_MS,
+    })
+
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
-    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400')
+    setEdgeCacheHeaders(res)
     return res.status(200).send(html)
   } catch {
     // Fallback to base HTML without wrong homepage canonical if WP API temporarily fails
