@@ -266,6 +266,10 @@ export default function DigitalProductDevelopment() {
               <img
                 src="/assets/digital-product-development/digital-product.webp"
                 alt="Digital Product Development Dashboard and Mobile App"
+                width={939}
+                height={687}
+                fetchPriority="high"
+                decoding="sync"
                 loading="eager"
                 className="w-full max-w-[600px] h-auto block object-contain select-none"
               />

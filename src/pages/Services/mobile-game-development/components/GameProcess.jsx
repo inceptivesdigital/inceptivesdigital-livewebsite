@@ -123,7 +123,7 @@ export default function GameProcess() {
                 onClick={(e) => handleTabClick(idx, e)}
                 className={`rounded-full shrink-0 lg:shrink min-w-[180px] lg:min-w-0 lg:w-full flex items-center justify-start gap-3 py-1.5 pl-1.5 pr-5 transition-all duration-200 cursor-pointer border-0 select-none ${
                   isActive
-                    ? 'bg-[#00CE44] text-white font-semibold'
+                    ? 'bg-[#00CE44] text-black font-semibold'
                     : 'bg-[#2c2c2c] hover:bg-[#383838] text-white/90 font-medium'
                 }`}
               >

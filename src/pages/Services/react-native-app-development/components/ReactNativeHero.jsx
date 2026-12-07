@@ -22,8 +22,19 @@ export default function ReactNativeHero() {
 
   return (
     <section
-      className="relative min-h-[640px] lg:min-h-[92vh] flex items-center pt-28 sm:pt-36 lg:pt-36 pb-0 lg:pb-24 bg-[#000000] overflow-hidden lg:bg-[url('/assets/react-native/reactnative.png')] lg:bg-no-repeat lg:bg-right lg:bg-[length:auto_100%]"
+      className="relative min-h-[640px] lg:min-h-[92vh] flex items-center pt-28 sm:pt-36 lg:pt-36 pb-0 lg:pb-24 bg-[#000000] overflow-hidden"
     >
+      <img
+        src="/assets/react-native/reactnative.png"
+        alt=""
+        aria-hidden="true"
+        width={1448}
+        height={1031}
+        fetchPriority="high"
+        decoding="sync"
+        loading="eager"
+        className="hidden lg:block absolute right-0 top-0 h-full w-auto object-contain pointer-events-none select-none"
+      />
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px] relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column */}
@@ -69,6 +80,8 @@ export default function ReactNativeHero() {
                   <img
                     src={badge.src}
                     alt={badge.alt}
+                    width={120}
+                    height={44}
                     className="h-9 sm:h-11 w-auto object-contain"
                   />
                 </a>
@@ -81,6 +94,10 @@ export default function ReactNativeHero() {
             <img
               src="/assets/react-native/reactnative.png"
               alt="React Native App Development Company"
+              width={1448}
+              height={1031}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full max-w-[520px] h-auto object-cover select-none"
               loading="eager"
             />

@@ -351,6 +351,10 @@ export default function MvpDevelopment() {
         <img
           src="/assets/mvp-development/product-mvp-banner.webp"
           alt="MVP Development Product Showcase"
+          width={938}
+          height={701}
+          fetchPriority="high"
+          decoding="sync"
           loading="eager"
           className="relative z-0 mx-auto mt-6 mb-10 w-full max-w-[620px] h-auto block object-contain select-none pointer-events-none lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:my-0 lg:w-[48%] xl:w-[50%] lg:max-w-[820px]"
         />

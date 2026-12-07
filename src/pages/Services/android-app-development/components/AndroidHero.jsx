@@ -84,6 +84,10 @@ export default function AndroidHero() {
               <img
                 src="/assets/android-app/banner-android.webp"
                 alt="Custom Android App Development Preview"
+                width={740}
+                height={880}
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full h-auto object-contain object-bottom block select-none"
                 loading="eager"
               />

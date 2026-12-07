@@ -207,8 +207,22 @@ export default function AuthorPage() {
   const { slug } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
 
-  const rawPage = parseInt(searchParams.get('id_author_page') || '1', 10)
-  const currentPage = Number.isNaN(rawPage) || rawPage < 1 ? 1 : rawPage
+  const [currentPage, setCurrentPage] = useState(() => {
+    const rawPage = parseInt(searchParams.get('id_author_page') || '1', 10)
+    return Number.isNaN(rawPage) || rawPage < 1 ? 1 : rawPage
+  })
+
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [slug])
+
+  useEffect(() => {
+    if (searchParams.has('id_author_page')) {
+      const next = new URLSearchParams(searchParams)
+      next.delete('id_author_page')
+      setSearchParams(next, { replace: true })
+    }
+  }, [searchParams, setSearchParams])
 
   const [author, setAuthor] = useState(null)
   const [posts, setPosts] = useState([])
@@ -294,9 +308,7 @@ export default function AuthorPage() {
         })
 
         if (postsRes.status === 400 && currentPage > 1) {
-          const next = new URLSearchParams(searchParams)
-          next.delete('id_author_page')
-          setSearchParams(next)
+          setCurrentPage(1)
           return
         }
 
@@ -333,7 +345,7 @@ export default function AuthorPage() {
         if (!controller.signal.aborted && !silent) setLoading(false)
       }
     },
-    [slug, currentPage, searchParams, setSearchParams]
+    [slug, currentPage]
   )
 
   useEffect(() => {
@@ -368,10 +380,7 @@ export default function AuthorPage() {
   }, [fetchAuthorAndPosts])
 
   const handlePageChange = (pageNum) => {
-    const next = new URLSearchParams(searchParams)
-    if (pageNum <= 1) next.delete('id_author_page')
-    else next.set('id_author_page', String(pageNum))
-    setSearchParams(next)
+    setCurrentPage(Math.max(1, Number(pageNum) || 1))
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 

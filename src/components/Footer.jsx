@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
 // =========================================================================
@@ -38,6 +39,25 @@ const getRel = (badgeRel) => {
 }
 
 export default function Footer() {
+  const [loadFooterVideo, setLoadFooterVideo] = useState(false)
+
+  useEffect(() => {
+    if (loadFooterVideo) return
+    const trigger = () => setLoadFooterVideo(true)
+    const onScroll = () => {
+      if (window.scrollY > 150) trigger()
+    }
+    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel']
+    events.forEach((evt) =>
+      window.addEventListener(evt, trigger, { once: true, passive: true })
+    )
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      events.forEach((evt) => window.removeEventListener(evt, trigger))
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [loadFooterVideo])
+
   const row1Locations = [
     {
       name: 'New York, USA',
@@ -284,6 +304,8 @@ export default function Footer() {
                 <img
                   src={badge.src}
                   alt={badge.alt}
+                  width={120}
+                  height={44}
                   className="h-10 sm:h-11 w-auto object-contain"
                  loading="lazy" decoding="async"/>
               </a>
@@ -426,17 +448,19 @@ export default function Footer() {
       </div>
 
       {/* Section 5: Full-Width Video Below Copyright */}
-      <div className="w-full overflow-hidden leading-none select-none pointer-events-none mt-2">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          className="w-full h-auto block object-cover"
-        >
-          <source src="/assets/footer.mp4" type="video/mp4" />
-        </video>
+      <div className="w-full overflow-hidden leading-none select-none pointer-events-none mt-2 min-h-[120px] sm:min-h-[180px]">
+        {loadFooterVideo && (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            className="w-full h-auto block object-cover"
+          >
+            <source src="/assets/footer.mp4" type="video/mp4" />
+          </video>
+        )}
       </div>
     </footer>
   )

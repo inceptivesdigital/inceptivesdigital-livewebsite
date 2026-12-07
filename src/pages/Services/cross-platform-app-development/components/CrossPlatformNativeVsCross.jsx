@@ -36,7 +36,7 @@ export default function CrossPlatformNativeVsCross() {
         {/* Comparison Showcase Container */}
         <div className="bg-[#18191e] rounded-[24px] p-6 sm:p-10 lg:p-12 border border-white/10 shadow-2xl">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#00CE44]/15 text-[#00CE44] text-xs font-bold uppercase tracking-wider mb-3">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#00CE44]/15 text-[#4ade80] text-xs font-bold uppercase tracking-wider mb-3">
               Strategic Guide
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug mb-3">

@@ -21,7 +21,18 @@ export default function KmpHero() {
   ]
 
   return (
-    <section className="relative min-h-[640px] lg:min-h-[90vh] flex items-center pt-28 sm:pt-36 lg:pt-36 pb-0 lg:pb-24 bg-black overflow-hidden lg:bg-[url('/assets/kmp-app/com-kotlin-banner.webp')] lg:bg-no-repeat lg:bg-right-bottom lg:bg-[length:48%_auto]">
+    <section className="relative min-h-[640px] lg:min-h-[90vh] flex items-center pt-28 sm:pt-36 lg:pt-36 pb-0 lg:pb-24 bg-black overflow-hidden">
+      <img
+        src="/assets/kmp-app/com-kotlin-banner.webp"
+        alt=""
+        aria-hidden="true"
+        width={885}
+        height={828}
+        fetchPriority="high"
+        decoding="sync"
+        loading="eager"
+        className="hidden lg:block absolute right-0 bottom-0 w-[48%] h-auto pointer-events-none select-none"
+      />
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px] relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column */}
@@ -68,6 +79,8 @@ export default function KmpHero() {
                   <img
                     src={badge.src}
                     alt={badge.alt}
+                    width={120}
+                    height={44}
                     className="h-9 sm:h-11 w-auto object-contain"
                   />
                 </a>
@@ -80,6 +93,10 @@ export default function KmpHero() {
             <img
               src="/assets/kmp-app/com-kotlin-banner.webp"
               alt="Kotlin Multiplatform App Development Services"
+              width={885}
+              height={828}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full max-w-[460px] h-auto object-contain block select-none"
               loading="eager"
             />

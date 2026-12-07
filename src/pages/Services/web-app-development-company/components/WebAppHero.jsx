@@ -80,6 +80,8 @@ export default function WebAppHero() {
               <img
                 src="/assets/web-app/webapp-banner.png"
                 alt="Web App Development Company Banner"
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full h-auto object-contain block select-none"
                 loading="eager"
               />

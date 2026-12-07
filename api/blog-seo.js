@@ -3,7 +3,7 @@ import path from 'node:path'
 
 const SITE_URL = 'https://inceptivesdigital.com'
 const WP_API_BASE = 'https://nextincep.wpenginepowered.com/wp-json/wp/v2'
-const WP_TIMEOUT_MS = 5000
+const WP_TIMEOUT_MS = 8000
 
 const HTML_ENTITIES = {
   '&amp;': '&',
@@ -181,10 +181,119 @@ function applySeoAndBody(baseHtml, seo, bodyHtml) {
 export default async function handler(req, res) {
   try {
     const baseHtml = await loadBaseHtml()
+    const isAuthor = req.query?.type === 'author'
     const isPressRelease = req.query?.type === 'press-release'
-    const basePath = isPressRelease ? 'press-release' : 'blog'
+    const basePath = isAuthor ? 'author' : isPressRelease ? 'press-release' : 'blog'
     const rawSlug = typeof req.query?.slug === 'string' ? req.query.slug : ''
     const slug = rawSlug.trim().replace(/^\/+|\/+$/g, '')
+
+    // Author archive: /author/:slug
+    if (isAuthor) {
+      if (!slug || !/^[a-z0-9_-]+$/i.test(slug)) {
+        const notFoundHtml = applySeoAndBody(
+          baseHtml,
+          {
+            title: 'Author Not Found | Inceptives Digital',
+            description: 'The requested author profile could not be found.',
+            canonical: `${SITE_URL}/author`,
+            robots: 'noindex, nofollow',
+          },
+          '<main><h1>Author Not Found</h1><p><a href="/blog">Browse all articles</a></p></main>'
+        )
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        return res.status(404).send(notFoundHtml)
+      }
+
+      const authorCacheKey = `author:${slug.toLowerCase()}`
+      const cachedAuthor = postHtmlCache.get(authorCacheKey)
+      if (cachedAuthor && cachedAuthor.expiresAt > Date.now()) {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        setEdgeCacheHeaders(res)
+        return res.status(200).send(cachedAuthor.html)
+      }
+      if (cachedAuthor) {
+        postHtmlCache.delete(authorCacheKey)
+      }
+
+      let users = await fetchWpJson(`/users?slug=${encodeURIComponent(slug)}`).catch(() => [])
+      let author = Array.isArray(users) ? users[0] : null
+      if (!author) {
+        const allUsers = await fetchWpJson('/users?per_page=100').catch(() => [])
+        const norm = (s = '') => String(s).toLowerCase().replace(/[^a-z0-9]/g, '')
+        const targetNorm = norm(slug)
+        author = (Array.isArray(allUsers) ? allUsers : []).find((u) => norm(u?.slug) === targetNorm) || null
+      }
+
+      if (!author) {
+        const notFoundHtml = applySeoAndBody(
+          baseHtml,
+          {
+            title: 'Author Not Found | Inceptives Digital',
+            description: 'The requested author profile could not be found.',
+            canonical: `${SITE_URL}/author/${slug}`,
+            robots: 'noindex, nofollow',
+          },
+          '<main><h1>Author Not Found</h1><p><a href="/blog">Browse all articles</a></p></main>'
+        )
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600')
+        return res.status(404).send(notFoundHtml)
+      }
+
+      const authorPosts = await fetchWpJson(
+        `/posts?author=${encodeURIComponent(author.id)}&per_page=12&status=publish&_fields=slug,title,excerpt,date`
+      ).catch(() => [])
+
+      const authorName = stripTags(author.name || slug)
+      const authorBio = stripTags(author.description || '') || `${authorName} — Editorial contributor at Inceptives Digital.`
+      const authorCanonical = `${SITE_URL}/author/${author.slug || slug}`
+      const listItems = (Array.isArray(authorPosts) ? authorPosts : [])
+        .map((p) => {
+          const postTitle = escapeHtmlText(stripTags(p?.title?.rendered || p?.slug || ''))
+          const postExcerpt = escapeHtmlText(stripTags(p?.excerpt?.rendered || '').slice(0, 220))
+          const postSlug = encodeURIComponent(String(p?.slug || ''))
+          return `<li><a href="/blog/${postSlug}">${postTitle}</a><p>${postExcerpt}</p></li>`
+        })
+        .join('')
+
+      const bodyHtml = `<main class="seo-ssr-blog"><h1>${escapeHtmlText(authorName)}</h1><p>${escapeHtmlText(authorBio)}</p><ul>${listItems}</ul></main>`
+      const yoast = author.yoast_head_json || {}
+      const html = applySeoAndBody(
+        baseHtml,
+        {
+          title: decodeHtml(yoast.title || `${authorName} — Author | Inceptives Digital`),
+          description: decodeHtml(yoast.description || authorBio).slice(0, 320),
+          canonical: authorCanonical,
+          robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+          ogType: 'profile',
+          image: author.avatar_urls?.['96'] || `${SITE_URL}/assets/ID-logo.jpg`,
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'ProfilePage',
+            mainEntity: {
+              '@type': 'Person',
+              name: authorName,
+              description: authorBio,
+              url: authorCanonical,
+            },
+          },
+        },
+        bodyHtml
+      )
+
+      if (postHtmlCache.size >= POST_CACHE_MAX_ENTRIES) {
+        const oldestKey = postHtmlCache.keys().next().value
+        if (oldestKey !== undefined) postHtmlCache.delete(oldestKey)
+      }
+      postHtmlCache.set(authorCacheKey, {
+        html,
+        expiresAt: Date.now() + POST_CACHE_TTL_MS,
+      })
+
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
+      setEdgeCacheHeaders(res)
+      return res.status(200).send(html)
+    }
 
     // Index: /press-release or /blog
     if (!slug) {

@@ -285,8 +285,10 @@ export default function StaffTeamBuilder() {
 
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <label className="block text-[11px] font-medium text-white/80 mb-1.5">Duration</label>
+                              <label htmlFor={`duration-${item.role}`} className="block text-[11px] font-medium text-white/80 mb-1.5">Duration</label>
                               <select
+                                id={`duration-${item.role}`}
+                                aria-label={`${item.role} Duration`}
                                 value={item.duration}
                                 onChange={(e) => updateRoleField(item.role, 'duration', e.target.value)}
                                 className="w-full h-10 px-3 rounded-lg bg-[#242424] border border-white/10 text-white text-xs focus:outline-none focus:border-white/30 cursor-pointer"
@@ -297,8 +299,10 @@ export default function StaffTeamBuilder() {
                               </select>
                             </div>
                             <div>
-                              <label className="block text-[11px] font-medium text-white/80 mb-1.5">Number of Specialists</label>
+                              <label htmlFor={`count-${item.role}`} className="block text-[11px] font-medium text-white/80 mb-1.5">Number of Specialists</label>
                               <select
+                                id={`count-${item.role}`}
+                                aria-label={`${item.role} Number of Specialists`}
                                 value={item.count}
                                 onChange={(e) => updateRoleField(item.role, 'count', e.target.value)}
                                 className="w-full h-10 px-3 rounded-lg bg-[#242424] border border-white/10 text-white text-xs focus:outline-none focus:border-white/30 cursor-pointer"
@@ -310,8 +314,10 @@ export default function StaffTeamBuilder() {
                             </div>
                             {extras.map((ex) => (
                               <div key={ex.label}>
-                                <label className="block text-[11px] font-medium text-white/80 mb-1.5">{ex.label}</label>
+                                <label htmlFor={`extra-${item.role}-${ex.label}`} className="block text-[11px] font-medium text-white/80 mb-1.5">{ex.label}</label>
                                 <select
+                                  id={`extra-${item.role}-${ex.label}`}
+                                  aria-label={`${item.role} ${ex.label}`}
                                   value={item.extra[ex.label] || ''}
                                   onChange={(e) => updateRoleExtra(item.role, ex.label, e.target.value)}
                                   className="w-full h-10 px-3 rounded-lg bg-[#242424] border border-white/10 text-white text-xs focus:outline-none focus:border-white/30 cursor-pointer"

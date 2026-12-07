@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import BlogsHero from './components/BlogsHero'
 import FeaturedGuides from './components/FeaturedGuides'
@@ -9,8 +9,18 @@ const ALLOWED_SLUGS = new Set(BLOG_CATEGORIES.map((c) => c.slug))
 export default function BlogsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
 
-  const rawPage = parseInt(searchParams.get('pagination_page') || '1', 10)
-  const currentPage = Number.isNaN(rawPage) || rawPage < 1 ? 1 : rawPage
+  const [currentPage, setCurrentPage] = useState(() => {
+    const rawPage = parseInt(searchParams.get('pagination_page') || '1', 10)
+    return Number.isNaN(rawPage) || rawPage < 1 ? 1 : rawPage
+  })
+
+  useEffect(() => {
+    if (searchParams.has('pagination_page')) {
+      const next = new URLSearchParams(searchParams)
+      next.delete('pagination_page')
+      setSearchParams(next, { replace: true })
+    }
+  }, [searchParams, setSearchParams])
 
   const rawCat = (searchParams.get('blog_cat') || 'all').toLowerCase().trim()
   const activeCategory = ALLOWED_SLUGS.has(rawCat) ? rawCat : 'all'
@@ -139,7 +149,8 @@ export default function BlogsPage() {
 
   const handleCategoryChange = useCallback(
     (slug) => {
-      updateParams({ blog_cat: slug, blog_search: '', pagination_page: 1 })
+      setCurrentPage(1)
+      updateParams({ blog_cat: slug, blog_search: '' })
     },
     [updateParams]
   )
@@ -147,23 +158,22 @@ export default function BlogsPage() {
   const handleSearchSubmit = useCallback(
     (q) => {
       // Matches PHP snippet: global search clears selected category and resets to page 1
-      updateParams({ blog_search: q, blog_cat: 'all', pagination_page: 1 })
+      setCurrentPage(1)
+      updateParams({ blog_search: q, blog_cat: 'all' })
     },
     [updateParams]
   )
 
-  const handlePageChange = useCallback(
-    (pageNum) => {
-      updateParams({ pagination_page: pageNum })
-      const target = document.getElementById('latest-blogs')
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-      }
-    },
-    [updateParams]
-  )
+  const handlePageChange = useCallback((pageNum) => {
+    const nextPage = Math.max(1, Number(pageNum) || 1)
+    setCurrentPage(nextPage)
+    const target = document.getElementById('latest-blogs')
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }, [])
 
   return (
     <div className="bg-[#E9FCEF] text-[#111111] selection:bg-[#00CE44] selection:text-black">

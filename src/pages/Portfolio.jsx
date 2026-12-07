@@ -467,7 +467,7 @@ export default function Portfolio() {
                   <p className="pf-desc">{item.description}</p>
 
                   <Link to={item.slug} className="pf-cta">
-                    <span>Learn More</span>
+                    <span>Learn More<span className="sr-only"> about {item.title}</span></span>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
                     </svg>

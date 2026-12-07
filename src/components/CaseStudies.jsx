@@ -408,8 +408,11 @@ export default function CaseStudies({
                   <img
                     src={slide.mockup}
                     alt={slide.mockupAlt || slide.alt}
+                    width={864}
+                    height={694}
                     className="w-auto h-auto max-h-[290px] sm:max-h-[350px] md:max-h-[390px] lg:max-h-[440px] xl:max-h-[490px] 2xl:max-h-[530px] max-w-full object-contain object-bottom lg:object-right-bottom select-none translate-y-1 sm:translate-y-2"
-                    loading={index === 0 ? 'eager' : 'lazy'}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
 

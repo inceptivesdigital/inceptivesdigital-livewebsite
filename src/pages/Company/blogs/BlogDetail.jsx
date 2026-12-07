@@ -538,7 +538,7 @@ export default function BlogDetailPage() {
     const desktop = desktopTocRef.current
     if (!desktop || !activeHeadingId) return
     if (!window.matchMedia('(min-width: 1025px)').matches) return
-    const activeEl = desktop.querySelector(`a[data-toc-id="${activeHeadingId}"]`)
+    const activeEl = desktop.querySelector(`[data-toc-id="${activeHeadingId}"]`)
     if (!activeEl) return
     const outer = desktop.getBoundingClientRect()
     const inner = activeEl.getBoundingClientRect()
@@ -553,7 +553,10 @@ export default function BlogDetailPage() {
 
   const aiPlatforms = useMemo(() => {
     if (!post) return []
-    const liveUrl = typeof window !== 'undefined' ? window.location.href : post.wpUrl
+    const liveUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}${window.location.pathname}`
+        : post.wpUrl
     const prompt = `Summarize the blog post titled "${post.title}" available at this URL: ${liveUrl}. Write a summary in two or three sentences, then list its key takeaways as concise bullet points. Use only facts explicitly stated in the blog. Keep all numbers and claims accurate. If you cannot access the blog content, say so instead of guessing.`
     const q = encodeURIComponent(prompt)
     return [
@@ -575,7 +578,9 @@ export default function BlogDetailPage() {
   }
 
   const shareUrl = encodeURIComponent(
-    typeof window !== 'undefined' ? window.location.href : post?.wpUrl || ''
+    typeof window !== 'undefined'
+      ? `${window.location.origin}${window.location.pathname}`
+      : post?.wpUrl || ''
   )
   const shareTitle = encodeURIComponent(post?.title || '')
 
@@ -766,9 +771,9 @@ export default function BlogDetailPage() {
                   aria-label="Table of contents"
                 >
                   {tocItems.map((item) => (
-                    <a
+                    <button
                       key={item.id}
-                      href={`#${item.id}`}
+                      type="button"
                       data-toc-id={item.id}
                       onClick={(e) => handleTocClick(e, item.id)}
                       className={`${item.isSub ? 'id-subheading' : ''} ${
@@ -776,7 +781,7 @@ export default function BlogDetailPage() {
                       }`}
                     >
                       {item.text}
-                    </a>
+                    </button>
                   ))}
                 </nav>
 
@@ -947,16 +952,16 @@ export default function BlogDetailPage() {
               <strong>On This Page</strong>
               <nav className="id-mobile-toc-links" aria-label="Mobile table of contents">
                 {tocItems.map((item) => (
-                  <a
+                  <button
                     key={item.id}
-                    href={`#${item.id}`}
+                    type="button"
                     onClick={(e) => handleTocClick(e, item.id)}
                     className={`${item.isSub ? 'id-subheading' : ''} ${
                       activeHeadingId === item.id ? 'active' : ''
                     }`}
                   >
                     {item.text}
-                  </a>
+                  </button>
                 ))}
               </nav>
             </div>

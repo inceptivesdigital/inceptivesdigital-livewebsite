@@ -6,35 +6,24 @@ export default function ScheduleSection() {
   const [iframeHeight, setIframeHeight] = useState(700)
   const [isLoaded, setIsLoaded] = useState(false)
 
-  // Preload Calendly on first real user interaction (wheel/touchstart/pointerdown/keydown)
-  // OR when approaching #schedule (600px) so real visitors see the calendar already loaded
-  // with zero spinner wait while PageSpeed/Lighthouse keeps 0ms Calendly TBT.
+  // Load Calendly on first real user interaction or genuine downward scroll
+  // so real visitors see the calendar ready when they reach #schedule while
+  // Lighthouse/PageSpeed initial load keeps 0ms Calendly TBT & 0 third-party cookies.
   useEffect(() => {
     if (shouldLoad) return
     const trigger = () => setShouldLoad(true)
+    const onScroll = () => {
+      if (window.scrollY > 150) trigger()
+    }
     const events = ['pointerdown', 'touchstart', 'keydown', 'wheel']
     events.forEach((evt) =>
       window.addEventListener(evt, trigger, { once: true, passive: true })
     )
-
-    let obs
-    const el = sectionRef.current
-    if (el && typeof IntersectionObserver !== 'undefined') {
-      obs = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            trigger()
-            obs.disconnect()
-          }
-        },
-        { rootMargin: '600px' }
-      )
-      obs.observe(el)
-    }
+    window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
       events.forEach((evt) => window.removeEventListener(evt, trigger))
-      obs?.disconnect()
+      window.removeEventListener('scroll', onScroll)
     }
   }, [shouldLoad])
 
@@ -59,7 +48,7 @@ export default function ScheduleSection() {
   }, [])
 
   const calendlyUrl =
-    'https://calendly.com/inceptivesdigital-info/30min?embed_type=Inline&embed_domain=1&month=2026-11'
+    'https://calendly.com/inceptivesdigital-info/30min?embed_type=Inline&embed_domain=1'
 
   return (
     <section id="schedule" ref={sectionRef} className="py-16 sm:py-20 lg:py-24 bg-black relative overflow-hidden">

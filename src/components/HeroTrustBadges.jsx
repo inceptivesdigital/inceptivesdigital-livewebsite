@@ -36,6 +36,8 @@ export default function HeroTrustBadges({ className = '' }) {
           <img
             src={badge.src}
             alt={badge.alt}
+            width={120}
+            height={44}
             className="h-9 sm:h-10 md:h-11 w-auto object-contain select-none"
             loading="eager"
           />

@@ -246,6 +246,10 @@ export default function InteractivePrototyping() {
               <img
                 src="/assets/interactive-prototyping/product-interactive.webp"
                 alt="Interactive Prototyping Laptop Wireframe Mockup"
+                width={1854}
+                height={1216}
+                fetchPriority="high"
+                decoding="sync"
                 loading="eager"
                 className="w-full max-w-[600px] h-auto block object-contain select-none"
               />

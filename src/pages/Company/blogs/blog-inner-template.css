@@ -233,21 +233,33 @@
 }
 
 .id-blog .id-toc-links a,
-.id-blog .id-mobile-toc-links a {
+.id-blog .id-toc-links button,
+.id-blog .id-mobile-toc-links a,
+.id-blog .id-mobile-toc-links button {
   display: block;
+  width: 100%;
   padding: 8px 11px;
   color: #455650;
+  background: transparent;
+  border: none;
+  border-left: 2px solid transparent;
+  text-align: left;
   text-decoration: none;
+  font-family: inherit;
   font-size: 12.5px;
   line-height: 1.5;
   border-radius: 8px;
-  border-left: 2px solid transparent;
+  cursor: pointer;
   transition: 0.2s ease;
 }
 
 .id-blog .id-toc-links a:hover,
 .id-blog .id-toc-links a.active,
-.id-blog .id-mobile-toc-links a.active {
+.id-blog .id-toc-links button:hover,
+.id-blog .id-toc-links button.active,
+.id-blog .id-mobile-toc-links a.active,
+.id-blog .id-mobile-toc-links button:hover,
+.id-blog .id-mobile-toc-links button.active {
   background: #e6f9ef;
   color: #008f53;
   border-left-color: var(--id-green);
@@ -255,7 +267,9 @@
 }
 
 .id-blog .id-toc-links a.id-subheading,
-.id-blog .id-mobile-toc-links a.id-subheading {
+.id-blog .id-toc-links button.id-subheading,
+.id-blog .id-mobile-toc-links a.id-subheading,
+.id-blog .id-mobile-toc-links button.id-subheading {
   padding-left: 22px;
   font-size: 11.5px;
 }

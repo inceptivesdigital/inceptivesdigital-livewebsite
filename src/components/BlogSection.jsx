@@ -178,7 +178,7 @@ export default function BlogSection() {
                     to={post.link}
                     className="inline-flex items-center gap-3 text-[#00CE44] hover:text-[#00e84d] font-medium text-[16px] transition-colors group/link"
                   >
-                    <span>Read More</span>
+                    <span>Read More<span className="sr-only"> about {post.title}</span></span>
                     <svg
                       className="w-4 h-4 transition-transform group-hover/link:translate-x-1"
                       viewBox="0 0 32 32"

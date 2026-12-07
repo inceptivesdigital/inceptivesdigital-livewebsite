@@ -126,8 +126,22 @@ export default function CategoryPage() {
   const { slug } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
 
-  const rawPage = parseInt(searchParams.get('pagination_page') || '1', 10)
-  const currentPage = Number.isNaN(rawPage) || rawPage < 1 ? 1 : rawPage
+  const [currentPage, setCurrentPage] = useState(() => {
+    const rawPage = parseInt(searchParams.get('pagination_page') || '1', 10)
+    return Number.isNaN(rawPage) || rawPage < 1 ? 1 : rawPage
+  })
+
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [slug])
+
+  useEffect(() => {
+    if (searchParams.has('pagination_page')) {
+      const next = new URLSearchParams(searchParams)
+      next.delete('pagination_page')
+      setSearchParams(next, { replace: true })
+    }
+  }, [searchParams, setSearchParams])
 
   const [category, setCategory] = useState(null)
   const [posts, setPosts] = useState([])
@@ -206,9 +220,7 @@ export default function CategoryPage() {
         })
 
         if (postsRes.status === 400 && currentPage > 1) {
-          const next = new URLSearchParams(searchParams)
-          next.delete('pagination_page')
-          setSearchParams(next)
+          setCurrentPage(1)
           return
         }
 
@@ -240,7 +252,7 @@ export default function CategoryPage() {
         if (!controller.signal.aborted && !silent) setLoading(false)
       }
     },
-    [slug, currentPage, perPage, searchParams, setSearchParams]
+    [slug, currentPage, perPage]
   )
 
   useEffect(() => {
@@ -267,10 +279,7 @@ export default function CategoryPage() {
   }, [fetchCategoryAndPosts])
 
   const handlePageChange = (pageNum) => {
-    const next = new URLSearchParams(searchParams)
-    if (pageNum <= 1) next.delete('pagination_page')
-    else next.set('pagination_page', String(pageNum))
-    setSearchParams(next)
+    setCurrentPage(Math.max(1, Number(pageNum) || 1))
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 

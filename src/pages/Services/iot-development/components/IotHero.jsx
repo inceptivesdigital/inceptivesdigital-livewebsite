@@ -46,6 +46,10 @@ export default function IotHero() {
               <img
                 src="/assets/iot-app/ios-banner-img.webp"
                 alt="IoT Development Company"
+                width={713}
+                height={836}
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full max-w-[520px] h-auto object-contain select-none"
                 loading="eager"
               />

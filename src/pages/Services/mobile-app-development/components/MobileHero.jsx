@@ -71,6 +71,8 @@ export default function MobileHero() {
                   <img
                     src={badge.src}
                     alt={badge.alt}
+                    width={120}
+                    height={44}
                     className="h-9 sm:h-11 w-auto object-contain"
                   />
                 </a>
@@ -84,6 +86,10 @@ export default function MobileHero() {
               <img
                 src="/assets/mobile-app/mobile-app_compressed.webp"
                 alt="Custom Mobile App Development Preview"
+                width={951}
+                height={944}
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full h-auto object-contain"
                 loading="eager"
               />

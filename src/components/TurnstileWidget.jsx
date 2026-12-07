@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const TURNSTILE_SCRIPT_SRC =
   'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
@@ -55,11 +55,41 @@ export default function TurnstileWidget({
 }) {
   const containerRef = useRef(null)
   const widgetIdRef = useRef(null)
+  const [shouldLoad, setShouldLoad] = useState(false)
   const callbacksRef = useRef({ onVerify, onExpire, onError })
   callbacksRef.current = { onVerify, onExpire, onError }
 
+  // Defer 1.7MB Cloudflare Turnstile download for below-the-fold footer forms
+  // until first real user interaction or scroll, so hero LCP images load uncontested.
   useEffect(() => {
-    if (!TURNSTILE_SITE_KEY || !containerRef.current) return
+    if (!TURNSTILE_SITE_KEY || shouldLoad) return
+    const el = containerRef.current
+    if (el) {
+      const rect = el.getBoundingClientRect()
+      if (rect.top < window.innerHeight + 100 && rect.bottom > 0) {
+        setShouldLoad(true)
+        return
+      }
+    }
+
+    const trigger = () => setShouldLoad(true)
+    const onScroll = () => {
+      if (window.scrollY > 120) trigger()
+    }
+    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'focusin']
+    events.forEach((evt) =>
+      window.addEventListener(evt, trigger, { once: true, passive: true })
+    )
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      events.forEach((evt) => window.removeEventListener(evt, trigger))
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [shouldLoad])
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !shouldLoad || !containerRef.current) return
 
     let cancelled = false
 
@@ -99,7 +129,7 @@ export default function TurnstileWidget({
         widgetIdRef.current = null
       }
     }
-  }, [theme, size])
+  }, [shouldLoad, theme, size])
 
   useEffect(() => {
     if (resetKey > 0 && widgetIdRef.current !== null && window.turnstile) {

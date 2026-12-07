@@ -47,6 +47,10 @@ export default function VrHero() {
               <img
                 src="/assets/vr-app/ios-banner-img.webp"
                 alt="Virtual Reality Development Services"
+                width={713}
+                height={836}
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full max-w-[520px] h-auto object-contain select-none"
                 loading="eager"
               />

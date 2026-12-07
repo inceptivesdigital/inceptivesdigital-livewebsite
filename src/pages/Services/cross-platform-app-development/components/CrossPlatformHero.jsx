@@ -25,10 +25,16 @@ export default function CrossPlatformHero() {
   return (
     <section className="relative min-h-screen flex items-center pt-28 sm:pt-32 pb-12 lg:pb-16 bg-[#000000] overflow-hidden">
       {/* Desktop Right-Bottom Flush Banner Image (Slightly Larger) */}
-      <div
-        className="hidden lg:block absolute right-0 bottom-0 lg:w-[46%] xl:w-[46%] max-w-[760px] lg:h-[84%] xl:h-[90%] max-h-[860px] bg-contain bg-right-bottom bg-no-repeat pointer-events-none select-none z-[1]"
-        style={{ backgroundImage: 'url("/assets/cross-platform/crossnew-banner.png")' }}
+      <img
+        src="/assets/cross-platform/crossnew-banner.png"
+        alt=""
         aria-hidden="true"
+        width={891}
+        height={882}
+        fetchPriority="high"
+        decoding="sync"
+        loading="eager"
+        className="hidden lg:block absolute right-0 bottom-0 lg:w-[46%] xl:w-[46%] max-w-[760px] lg:h-[84%] xl:h-[90%] max-h-[860px] object-contain object-right-bottom pointer-events-none select-none z-[1]"
       />
 
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px] relative z-10">
@@ -97,6 +103,8 @@ export default function CrossPlatformHero() {
                   <img
                     src={badge.src}
                     alt={badge.alt}
+                    width={120}
+                    height={44}
                     className="h-9 sm:h-11 w-auto object-contain"
                   />
                 </a>
@@ -109,6 +117,10 @@ export default function CrossPlatformHero() {
             <img
               src="/assets/cross-platform/crossnew-banner.png"
               alt="Cross-Platform App Development Company Preview"
+              width={891}
+              height={882}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full max-w-[440px] sm:max-w-[500px] h-auto object-contain object-right-bottom select-none"
               loading="eager"
             />

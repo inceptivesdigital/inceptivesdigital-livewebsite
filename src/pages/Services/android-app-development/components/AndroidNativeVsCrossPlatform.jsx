@@ -28,7 +28,7 @@ export default function AndroidNativeVsCrossPlatform() {
           {/* Card 1: Native Kotlin + Android SDK */}
           <div className="p-8 sm:p-10 rounded-[20px] bg-[#1e1e1e] border-t-4 border-[#00CE44] text-left flex flex-col justify-between">
             <div>
-              <span className="inline-block px-3.5 py-1 bg-[#00CE44]/15 text-[#00CE44] text-xs font-bold uppercase tracking-wider mb-4">
+              <span className="inline-block px-3.5 py-1 bg-[#00CE44]/15 text-[#4ade80] text-xs font-bold uppercase tracking-wider mb-4">
                 Best for performance-critical builds
               </span>
 
@@ -80,7 +80,7 @@ export default function AndroidNativeVsCrossPlatform() {
           {/* Card 2: Cross-Platform (Flutter / React Native / KMP) */}
           <div className="p-8 sm:p-10 rounded-[20px] bg-[#1e1e1e] border-t-4 border-[#00CE44] text-left flex flex-col justify-between">
             <div>
-              <span className="inline-block px-3.5 py-1 bg-[#00CE44]/15 text-[#00CE44] text-xs font-bold uppercase tracking-wider mb-4">
+              <span className="inline-block px-3.5 py-1 bg-[#00CE44]/15 text-[#4ade80] text-xs font-bold uppercase tracking-wider mb-4">
                 Best for shared iOS + Android launches
               </span>
 

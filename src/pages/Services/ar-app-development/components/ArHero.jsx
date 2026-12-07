@@ -54,6 +54,10 @@ export default function ArHero() {
               <img
                 src="/assets/ar-app/ios-banner-img.webp"
                 alt="AR App Development Company"
+                width={713}
+                height={836}
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full max-w-[520px] h-auto object-contain select-none"
                 loading="eager"
               />

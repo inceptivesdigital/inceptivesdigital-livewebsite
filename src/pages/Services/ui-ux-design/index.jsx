@@ -238,10 +238,16 @@ export default function UiUxDesign() {
         />
 
         {/* Desktop Right-Bottom Contain Banner Image */}
-        <div
-          className="hidden lg:block absolute right-0 bottom-0 lg:w-[44%] xl:w-[43%] max-w-[640px] lg:h-[82%] xl:h-[88%] max-h-[840px] bg-contain bg-right-bottom bg-no-repeat pointer-events-none select-none z-[1]"
-          style={{ backgroundImage: 'url("/assets/ui-ux-design/ui-banner.png")' }}
+        <img
+          src="/assets/ui-ux-design/ui-banner.png"
+          alt=""
           aria-hidden="true"
+          width={642}
+          height={905}
+          fetchPriority="high"
+          decoding="sync"
+          loading="eager"
+          className="hidden lg:block absolute right-0 bottom-0 lg:w-[44%] xl:w-[43%] max-w-[640px] lg:h-[82%] xl:h-[88%] max-h-[840px] object-contain object-right-bottom pointer-events-none select-none z-[1]"
         />
 
         <div className="relative z-10 w-full max-w-[1220px] mx-auto px-6 sm:px-8">
@@ -302,10 +308,15 @@ export default function UiUxDesign() {
 
             {/* Mobile Banner Image (Contain, Right-Bottom) */}
             <div className="lg:hidden w-full flex justify-end pt-4 -mb-12">
-              <div
-                className="w-full max-w-[380px] aspect-[642/905] bg-contain bg-right-bottom bg-no-repeat select-none"
-                style={{ backgroundImage: 'url("/assets/ui-ux-design/ui-banner.png")' }}
-                aria-hidden="true"
+              <img
+                src="/assets/ui-ux-design/ui-banner.png"
+                alt="UI UX Design Services Showcase"
+                width={642}
+                height={905}
+                fetchPriority="high"
+                decoding="sync"
+                loading="eager"
+                className="w-full max-w-[380px] h-auto object-contain object-right-bottom select-none"
               />
             </div>
           </div>

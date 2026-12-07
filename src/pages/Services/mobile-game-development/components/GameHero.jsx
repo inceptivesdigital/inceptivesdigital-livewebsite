@@ -4,13 +4,16 @@ export default function GameHero() {
   return (
     <section
       className="relative w-full min-h-[82vh] sm:min-h-[90vh] lg:min-h-screen flex flex-col items-center justify-start bg-[#1a1a1c] text-white pt-28 sm:pt-36 lg:pt-40 pb-[240px] sm:pb-[340px] lg:pb-[460px] xl:pb-[520px] overflow-hidden"
-      style={{
-        backgroundImage: 'url("/assets/mobile-game/mobile-game-banner-bg.webp")',
-        backgroundPosition: 'center bottom',
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: 'cover',
-      }}
     >
+      <img
+        src="/assets/mobile-game/mobile-game-banner-bg.webp"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        decoding="sync"
+        loading="eager"
+        className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
+      />
       {/* Subtle top-only scrim so text is crisp while keeping the 5 warriors & starry sky 100% vibrant */}
       <div className="absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-black/35 via-black/15 to-transparent pointer-events-none" />
 

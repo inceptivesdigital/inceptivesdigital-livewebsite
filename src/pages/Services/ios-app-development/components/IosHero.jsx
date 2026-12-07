@@ -84,6 +84,10 @@ export default function IosHero() {
               <img
                 src="/assets/ios-app/newios-banner.png"
                 alt="Custom iPhone and iPad App Development Preview"
+                width={713}
+                height={836}
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full h-auto object-contain max-h-[580px] lg:max-h-[660px] select-none"
                 loading="eager"
               />

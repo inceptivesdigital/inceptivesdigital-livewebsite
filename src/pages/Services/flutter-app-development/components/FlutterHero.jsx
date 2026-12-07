@@ -82,6 +82,10 @@ export default function FlutterHero() {
               <img
                 src="/assets/flutter-app/comflutter-banner.webp"
                 alt="Flutter App Development Services"
+                width={1363}
+                height={1590}
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full h-auto object-contain block select-none"
                 loading="eager"
               />

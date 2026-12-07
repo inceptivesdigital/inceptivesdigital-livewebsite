@@ -34,12 +34,14 @@ export default function GameMidCta() {
               alt="Mobile Game Characters"
               className="w-[220px] sm:w-[270px] lg:w-[300px] xl:w-[340px] h-auto object-contain select-none lg:-mt-16 z-20"
               loading="lazy"
+              decoding="async"
             />
             <img
               src="/assets/mobile-game/mobile-game-sec6-right-img2.webp"
               alt="Fire Elemental Character"
               className="w-[100px] sm:w-[130px] lg:w-[150px] xl:w-[175px] h-auto object-contain select-none mb-4 sm:mb-8 z-20"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

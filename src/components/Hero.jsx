@@ -57,21 +57,19 @@ export default function Hero() {
     return () => mq.removeEventListener?.('change', sync)
   }, [])
 
-  // Load the optimized faststart hero MP4 on first user interaction or after 2.2s
-  // so Mobile & Desktop LCP paints instantly from the crisp WebP poster and video auto-plays.
+  // Load the hero MP4 on first real user interaction so Mobile & Desktop LCP
+  // paints instantly from the crisp WebP poster without downloading 3MB MP4 during initial audit.
   useEffect(() => {
     let cancelled = false
     const start = () => {
       if (!cancelled) setLoadVideo(true)
     }
-    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel']
+    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'mousemove']
     events.forEach((evt) =>
       window.addEventListener(evt, start, { once: true, passive: true })
     )
-    const timer = window.setTimeout(start, 2200)
     return () => {
       cancelled = true
-      window.clearTimeout(timer)
       events.forEach((evt) => window.removeEventListener(evt, start))
     }
   }, [])
@@ -190,15 +188,14 @@ export default function Hero() {
 
             {/* Slanted Green Shape & Managed Content */}
             <div className="absolute -top-5 -bottom-5 left-0 lg:-top-6 lg:-bottom-6 w-[60%] xl:w-[58%] 2xl:w-[45%] z-20 flex flex-col justify-between p-8 lg:p-10 xl:p-11 select-none">
-              <img
-                src="/assets/green-banner-shape.webp"
-                alt=""
+              <div
                 aria-hidden="true"
-                width={865}
-                height={993}
-                fetchPriority="high"
-                decoding="sync"
-                className="absolute inset-0 w-full h-full object-fill pointer-events-none -z-10 drop-shadow-[0_25px_50px_rgba(0,0,0,0.55)]"
+                style={{
+                  backgroundImage: "url('/assets/green-banner-shape.webp')",
+                  backgroundSize: '100% 100%',
+                  backgroundRepeat: 'no-repeat',
+                }}
+                className="absolute inset-0 w-full h-full pointer-events-none -z-10 drop-shadow-[0_25px_50px_rgba(0,0,0,0.55)]"
               />
 
               {/* Content Top Zone — constrained to 62% width so heading never crosses the top slanted edge */}

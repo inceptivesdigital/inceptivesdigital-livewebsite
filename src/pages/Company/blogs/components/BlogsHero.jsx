@@ -23,7 +23,7 @@ export default function BlogsHero({ searchValue = '', onSearchSubmit }) {
       <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h1 className="text-[36px] sm:text-[46px] lg:text-[54px] font-medium leading-[1.15] tracking-tight text-[#111111]">
           Insights That
-          <span className="block text-[#00CE44] font-bold mt-1">
+          <span className="block text-[#00802e] font-bold mt-1">
             Shape the Future
           </span>
         </h1>

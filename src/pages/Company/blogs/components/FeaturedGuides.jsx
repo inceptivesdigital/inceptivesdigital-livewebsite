@@ -72,7 +72,7 @@ a.id-featured-three__media {
 }
 .id-featured-three {
   --id-blue: #2458ed;
-  --id-green: #00b945;
+  --id-green: #00802e;
   --id-ink: #071c38;
   --id-muted: #55647b;
   width: 100%;
@@ -359,7 +359,7 @@ function FeaturedCard({ post, hero = false }) {
           to={href}
           aria-label={`Read more: ${post.title}`}
         >
-          Read More
+          Read More<span className="sr-only"> about {post.title}</span>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M5 12h14m-6-6 6 6-6 6"

@@ -367,6 +367,10 @@ export default function ProductRescueScaling() {
         <img
           src="/assets/product-rescue-scaling/products-rescure-banner.webp"
           alt="Product Rescue and Scaling Dashboard"
+          width={887}
+          height={693}
+          fetchPriority="high"
+          decoding="sync"
           loading="eager"
           className="relative z-0 ml-auto mt-4 w-full max-w-[680px] h-auto block object-contain object-right-bottom select-none pointer-events-none lg:absolute lg:right-0 lg:bottom-0 lg:mt-0 lg:w-[50%] xl:w-[52%] lg:max-w-[880px]"
         />

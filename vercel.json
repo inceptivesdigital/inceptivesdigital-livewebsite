@@ -1417,6 +1417,14 @@
       "destination": "/api/blog-seo?type=press-release&slug=:slug"
     },
     {
+      "source": "/author/:slug",
+      "destination": "/api/blog-seo?type=author&slug=:slug"
+    },
+    {
+      "source": "/author/:slug/",
+      "destination": "/api/blog-seo?type=author&slug=:slug"
+    },
+    {
       "source": "/((?!api/|cdn-cgi/|assets/|images/|fonts/|custom-mobile-application-development/|reviews/|email-signature/|robots\\.txt|sitemap_index\\.xml|(?:page-|post-|author-|press-release-)?sitemap\\.xml).*)",
       "destination": "/index.html"
     }

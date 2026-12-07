@@ -120,6 +120,8 @@ export default function Services() {
               <img
                 src="/assets/services-page/service-banner.webp"
                 alt="Strategy Design Engineering And AI Studio Showcase"
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full max-w-[660px] h-auto object-contain select-none"
                 loading="eager"
               />
