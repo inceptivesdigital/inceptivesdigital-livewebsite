@@ -3,7 +3,7 @@
   background: #ffffff;
   color: #101828;
   min-height: 75vh;
-  padding-top: 108px;
+  padding-top: 0;
 }
 
 .idap-wrap {
@@ -16,7 +16,7 @@
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 24px clamp(18px, 3vw, 48px) 72px;
+  padding: 10px clamp(18px, 3vw, 48px) 72px;
   color: var(--id-ink);
   font-family: 'Manrope', sans-serif;
   min-width: 0;
@@ -436,13 +436,13 @@ html body main .idap-wrap h1.idap-avatar-name,
 
 @media (max-width: 767px) {
   .idap-page {
-    padding-top: 92px;
+    padding-top: 0;
   }
 }
 
 @media (max-width: 540px) {
   .idap-wrap {
-    padding: 16px 16px 45px;
+    padding: 8px 16px 45px;
   }
   .idap-hero {
     grid-template-columns: 1fr;

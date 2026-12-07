@@ -62,7 +62,10 @@ function resolveAuthorAvatar(user) {
   const url = user?.avatar_urls?.['96'] || user?.avatar_urls?.['48'] || user?.avatar_urls?.['24'] || ''
   if (!url) return '/assets/ID-logo.jpg'
   if (/gravatar\.com/i.test(url)) {
-    return url.replace(/([?&])s=\d+/i, '$1s=320')
+    return url.replace(/([?&])s=\d+/i, '$1s=420')
+  }
+  if (/\/wp-content\/uploads\//i.test(url)) {
+    return url.replace(/-\d+x\d+(?=\.[a-z0-9]+(?:\?|$))/i, '')
   }
   return url
 }
@@ -461,6 +464,12 @@ export default function AuthorPage() {
                       height="210"
                       loading="eager"
                       decoding="async"
+                      onError={(e) => {
+                        const fallback = author?.avatar_urls?.['96'] || '/assets/ID-logo.jpg'
+                        if (e.currentTarget.src !== fallback) {
+                          e.currentTarget.src = fallback
+                        }
+                      }}
                     />
                   </div>
                   {linkedInUrl && (
