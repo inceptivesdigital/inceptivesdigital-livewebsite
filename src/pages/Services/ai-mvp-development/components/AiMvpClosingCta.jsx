@@ -15,7 +15,6 @@ export default function AiMvpClosingCta() {
           >
             Start Your MVP <span className="ml-2" aria-hidden="true">→</span>
           </a>
-          <p className="text-white/65 text-sm mt-3">30 minutes. Concept validated.</p>
         </div>
         <div className="w-full flex items-center justify-center lg:justify-end">
           <img

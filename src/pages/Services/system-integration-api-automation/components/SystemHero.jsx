@@ -10,6 +10,8 @@ export default function SystemHero() {
         aria-hidden="true"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-[58%_center]"
         fetchPriority="high"
+        loading="eager"
+        decoding="sync"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/80 to-black/10" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/50 via-transparent to-black/15" />
@@ -41,7 +43,6 @@ export default function SystemHero() {
                 Schedule A Call
               </a>
             </div>
-          <p className="mb-8 text-sm text-white/75">Connect once. Sync forever.</p>
           <HeroTrustBadges className="gap-5 sm:gap-8" />
         </div>
       </div>

@@ -2,10 +2,18 @@ export default function LifeHero() {
   return (
     <section className="compact-hero-50dvh relative flex items-center pt-28 sm:pt-32 pb-12 bg-[#07110a] overflow-hidden">
       {/* Background with Ambient Green Glow and Team Cover Image */}
+      <img
+        src="/assets/life-at-inceptives/life-incep-banner.png"
+        alt=""
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 z-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      />
       <div
-        className="absolute inset-0 z-0 bg-no-repeat bg-cover bg-center"
+        className="absolute inset-0 z-0 pointer-events-none"
         style={{
-          backgroundImage: `linear-gradient(90deg, rgba(6,10,8,0.96) 0%, rgba(7,22,12,0.88) 42%, rgba(8,46,20,0.58) 76%, rgba(6,18,10,0.65) 100%), url("/assets/life-at-inceptives/life-incep-banner.png")`,
+          backgroundImage:
+            'linear-gradient(90deg, rgba(6,10,8,0.96) 0%, rgba(7,22,12,0.88) 42%, rgba(8,46,20,0.58) 76%, rgba(6,18,10,0.65) 100%)',
         }}
       />
 

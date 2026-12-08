@@ -1,11 +1,13 @@
 export default function LeadershipHero() {
   return (
-    <section
-      className="relative min-h-[540px] sm:min-h-[600px] lg:min-h-[680px] flex items-center pt-28 sm:pt-32 pb-16 sm:pb-20 bg-black bg-cover bg-center bg-no-repeat text-white overflow-hidden"
-      style={{
-        backgroundImage: "url('/assets/leadership/live/hero-bg.webp')",
-      }}
-    >
+    <section className="relative min-h-[540px] sm:min-h-[600px] lg:min-h-[680px] flex items-center pt-28 sm:pt-32 pb-16 sm:pb-20 bg-black text-white overflow-hidden">
+      <img
+        src="/assets/leadership/live/hero-bg.webp"
+        alt=""
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      />
       {/* Left-to-right dark gradient overlay so text stays crisp over background photo */}
       <div
         className="absolute inset-0 pointer-events-none"

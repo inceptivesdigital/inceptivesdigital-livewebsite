@@ -18,6 +18,10 @@ export default function StartupHero() {
         <img
           src="/assets/cross-platform/crossnew-banner.png"
           alt="Startup App Development Company Showcase"
+          width={820}
+          height={680}
+          fetchPriority="high"
+          decoding="sync"
           className="w-full max-w-[820px] xl:max-w-[920px] max-h-[84vh] xl:max-h-[88vh] object-contain object-right-bottom"
           loading="eager"
         />
@@ -60,6 +64,10 @@ export default function StartupHero() {
             <img
               src="/assets/cross-platform/crossnew-banner.png"
               alt="Startup App Development Company Showcase"
+              width={520}
+              height={430}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full max-w-[520px] h-auto object-contain"
               loading="eager"
             />

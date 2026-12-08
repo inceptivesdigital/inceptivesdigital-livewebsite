@@ -1,6 +1,6 @@
 export default function SingaporeValueProp() {
   return (
-    <section className="py-16 sm:py-24 bg-black text-white relative border-b border-white/5">
+    <section className="py-16 sm:py-24 bg-[#151515] text-white relative border-b border-white/5">
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px]">
         {/* Exact 2-Column Layout matching Screenshot */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">

@@ -59,7 +59,7 @@ export default function LondonCostSection() {
   ]
 
   return (
-    <section className="py-20 lg:py-28 bg-[#07080a] text-white relative overflow-hidden">
+    <section className="py-20 lg:py-28 bg-[#151515] text-white relative overflow-hidden">
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px]">
         {/* Section Heading */}
         <div className="text-center max-w-4xl mx-auto mb-14 sm:mb-18">
@@ -125,10 +125,10 @@ export default function LondonCostSection() {
         {/* What Changes Mobile App Development Cost? Table */}
         <div className="w-full">
           <div className="text-center max-w-4xl mx-auto mb-10">
-            <h3 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-white tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-white tracking-tight leading-[1.18]">
               What Changes Mobile App{' '}
               <span className="text-[#00CE44]">Development Cost?</span>
-            </h3>
+            </h2>
           </div>
 
           <div className="w-full overflow-x-auto no-scrollbar pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">

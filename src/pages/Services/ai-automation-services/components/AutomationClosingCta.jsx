@@ -23,7 +23,6 @@ export default function AutomationClosingCta() {
           >
             Schedule Your Automation Strategy Session <span className="ml-2" aria-hidden="true">→</span>
           </a>
-          <p className="mt-3 text-sm text-white/70">Show us the process. Get it automated.</p>
         </div>
       </div>
     </section>

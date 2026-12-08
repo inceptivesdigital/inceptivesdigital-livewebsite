@@ -23,7 +23,7 @@ export default function SingaporeStatsBar() {
   ]
 
   return (
-    <section className="py-14 sm:py-18 bg-[#000000] border-y border-white/5">
+    <section className="py-14 sm:py-18 bg-[#202020] border-y border-white/5">
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px]">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 text-center">
           {stats.map((s) => (

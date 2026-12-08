@@ -46,7 +46,9 @@ export default function MachineHero() {
         src="/assets/ai-development/machine-banner.webp"
         alt="Machine learning engineer working with an industrial robot"
         className="relative z-0 mx-auto mt-8 w-full max-w-[560px] object-contain select-none xl:absolute xl:right-[-6%] xl:bottom-0 xl:mt-0 xl:h-[95%] xl:w-auto xl:max-w-none 2xl:right-[-10%] 2xl:bottom-[-5%] 2xl:h-[105%]"
+        fetchPriority="high"
         loading="eager"
+        decoding="sync"
       />
     </section>
   )

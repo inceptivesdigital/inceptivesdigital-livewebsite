@@ -1,4 +1,5 @@
 import StandardTechStack from '../../components/StandardTechStack'
+import { TECH_LOGOS } from '../../utils/techLogoSvg'
 import toolPlatform1 from './assets/tool-platform-1.webp'
 import toolPlatform2 from './assets/tool-platform-2.webp'
 import toolPlatform3 from './assets/tool-platform-3.webp'
@@ -9,17 +10,8 @@ import toolPlatform7 from './assets/tool-platform-7.webp'
 import toolGcp from './assets/tool-gcp.webp'
 import toolPlatform9 from './assets/tool-platform-9.webp'
 import toolAws from './assets/tool-aws.webp'
-import toolPlatform11 from './assets/tool-platform-11.webp'
 import toolRails from './assets/tool-rails.webp'
-import toolKotlin from './assets/tool-kotlin.webp'
 import toolPlatform14 from './assets/tool-platform-14.webp'
-
-import techJava from './assets/tech-java.webp'
-import techSwift from './assets/tech-swift.webp'
-import techGolang from './assets/tech-golang.webp'
-import techCpp from './assets/tech-cpp.webp'
-import techDotnet from './assets/tech-dotnet.webp'
-import techNode from './assets/tech-node.webp'
 import techFirebase from './assets/tech-firebase.webp'
 
 const CATEGORIES = [
@@ -36,25 +28,25 @@ const CATEGORIES = [
       { name: 'Google Cloud', img: toolGcp },
       { name: 'Kubernetes', img: toolPlatform9 },
       { name: 'AWS', img: toolAws },
-      { name: 'Node.js', img: toolPlatform11 },
+      { name: 'Node.js', img: TECH_LOGOS.nodejs },
       { name: 'Ruby on Rails', img: toolRails },
-      { name: 'Kotlin', img: toolKotlin },
+      { name: 'Kotlin', img: TECH_LOGOS.kotlin },
       { name: 'GitHub', img: toolPlatform14 },
     ],
   },
   {
     name: 'Programming Language',
     items: [
-      { name: 'JavaScript', img: '/assets/mobile-app/javascript.png' },
-      { name: 'TypeScript', img: '/assets/mobile-app/typescript.jpg' },
-      { name: 'Python', img: '/assets/mobile-app/python.jpg' },
-      { name: 'Java', img: techJava },
-      { name: 'Swift', img: techSwift },
-      { name: 'Kotlin', img: toolKotlin },
-      { name: 'Golang', img: techGolang },
-      { name: 'C++', img: techCpp },
-      { name: '.NET', img: techDotnet },
-      { name: 'Node.js', img: techNode },
+      { name: 'JavaScript', img: TECH_LOGOS.javascript },
+      { name: 'TypeScript', img: TECH_LOGOS.typescript },
+      { name: 'Python', img: TECH_LOGOS.python },
+      { name: 'Java', img: TECH_LOGOS.java },
+      { name: 'Swift', img: TECH_LOGOS.swift },
+      { name: 'Kotlin', img: TECH_LOGOS.kotlin },
+      { name: 'Golang', img: TECH_LOGOS.golang },
+      { name: 'C++', img: TECH_LOGOS.cpp },
+      { name: '.NET', img: TECH_LOGOS.dotnet },
+      { name: 'Node.js', img: TECH_LOGOS.nodejs },
     ],
   },
   {

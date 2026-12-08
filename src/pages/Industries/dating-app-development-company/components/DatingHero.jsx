@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
 
 const reviewBadges = [
   {
@@ -27,9 +26,14 @@ export default function DatingHero() {
   return (
     <section className="relative w-full min-h-screen bg-[#000000] text-white flex items-center overflow-hidden pt-28 pb-16 lg:py-24">
       {/* Desktop Right-Aligned Background Cutout matching WordPress */}
-      <div
-        className="hidden lg:block absolute inset-y-0 right-0 w-[48%] bg-right bg-contain bg-no-repeat pointer-events-none select-none z-0"
-        style={{ backgroundImage: "url('/assets/dating/dating-banner.png')" }}
+      <img
+        src="/assets/dating/dating-banner.png"
+        alt=""
+        width={720}
+        height={720}
+        fetchPriority="high"
+        decoding="sync"
+        className="hidden lg:block absolute inset-y-0 right-0 w-[48%] h-full object-contain object-right pointer-events-none select-none z-0"
         aria-hidden="true"
       />
 
@@ -37,27 +41,6 @@ export default function DatingHero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Content Column */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            {/* Breadcrumbs */}
-            <nav
-              aria-label="Breadcrumb"
-              className="flex flex-wrap items-center gap-2 text-[13px] sm:text-[14px] text-white/70 mb-5"
-            >
-              <Link to="/" className="hover:text-[#00CE44] transition-colors underline underline-offset-4">
-                Home
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-white/40" />
-              <Link to="/services" className="hover:text-[#00CE44] transition-colors underline underline-offset-4">
-                Services
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-white/40" />
-              <Link
-                to="/mobile-app-development"
-                className="text-[#00CE44] font-medium underline underline-offset-4"
-              >
-                Mobile App Development
-              </Link>
-            </nav>
-
             <h1 className="text-[#00CE44] text-[16px] md:text-[18px] font-semibold tracking-wide mb-3">
               Dating App Development Company
             </h1>
@@ -84,24 +67,24 @@ export default function DatingHero() {
               >
                 Schedule A Call
               </a>
+            </div>
 
-              <div className="flex items-center gap-5 sm:gap-7 flex-wrap">
-                {reviewBadges.map((badge) => (
-                  <a
-                    key={badge.name}
-                    href={badge.href}
-                    target="_blank"
-                    rel="nofollow noopener noreferrer"
-                    className="transition-transform duration-200 hover:scale-105"
-                  >
-                    <img
-                      src={badge.src}
-                      alt={badge.alt}
-                      className="h-10 sm:h-12 w-auto object-contain select-none"
-                    />
-                  </a>
-                ))}
-              </div>
+            <div className="mt-8 flex items-center gap-5 sm:gap-7 flex-wrap">
+              {reviewBadges.map((badge) => (
+                <a
+                  key={badge.name}
+                  href={badge.href}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  className="transition-transform duration-200 hover:scale-105"
+                >
+                  <img
+                    src={badge.src}
+                    alt={badge.alt}
+                    className="h-10 sm:h-12 w-auto object-contain select-none"
+                  />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -110,6 +93,10 @@ export default function DatingHero() {
             <img
               src="/assets/dating/dating-banner.png"
               alt="Dating App Development Company"
+              width={460}
+              height={460}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full max-w-[460px] h-auto object-contain select-none"
             />
           </div>

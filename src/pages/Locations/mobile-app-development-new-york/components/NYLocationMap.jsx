@@ -27,7 +27,7 @@ export default function NYLocationMap() {
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 mb-7">
-                  {['8+ Years', '70+ Apps', '4.9 ★ Clutch'].map((badge) => (
+                  {['8+ Years', '70+ Apps', '4.8 ★ Clutch'].map((badge) => (
                     <span
                       key={badge}
                       className="px-4 py-2 rounded-lg bg-[#181a20] border border-white/10 text-xs sm:text-sm font-semibold text-[#00CE44]"

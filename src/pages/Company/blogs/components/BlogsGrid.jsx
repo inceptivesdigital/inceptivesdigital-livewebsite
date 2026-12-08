@@ -295,7 +295,7 @@ export default function BlogsGrid({
                 key={idx}
                 className="bg-white border border-[#e5e5e5] rounded-[16px] overflow-hidden animate-pulse"
               >
-                <div className="w-full h-[220px] sm:h-[240px] bg-[#e8f0eb]" />
+                <div className="w-full h-[230px] bg-[#e8f0eb]" />
                 <div className="p-5 sm:p-6 space-y-3">
                   <div className="h-3.5 w-28 bg-[#e8f0eb] rounded" />
                   <div className="h-5 w-full bg-[#e8f0eb] rounded" />
@@ -331,13 +331,13 @@ export default function BlogsGrid({
                       src={post.image}
                       alt={post.imageAlt || post.title}
                       loading="lazy"
-                      className="block w-full h-[170px] object-cover object-center transition-transform duration-300 hover:scale-[1.03]"
+                      className="block w-full h-[230px] object-cover object-center transition-transform duration-300 hover:scale-[1.03]"
                     />
                   </Link>
                 ) : (
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="flex items-center justify-center w-full h-[170px] bg-[#111418] text-[#00CE44] font-bold text-lg px-6 text-center"
+                    className="flex items-center justify-center w-full h-[230px] bg-[#111418] text-[#00CE44] font-bold text-lg px-6 text-center"
                   >
                     Inceptives Digital
                   </Link>

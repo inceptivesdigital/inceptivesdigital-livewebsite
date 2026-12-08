@@ -15,7 +15,6 @@ export default function NlpClosingCta() {
           >
             Schedule Your Strategy Session <span className="ml-2" aria-hidden="true">→</span>
           </a>
-          <p className="text-white/65 text-sm mt-3">Show the problem. Get the solution.</p>
         </div>
         <div className="w-full flex items-center justify-center lg:justify-end">
           <img

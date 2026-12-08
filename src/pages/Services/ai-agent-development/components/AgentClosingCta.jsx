@@ -21,7 +21,6 @@ export default function AgentClosingCta() {
           >
             Discuss Your AI Agent Project →
           </a>
-          <p className="text-white/70 text-sm mt-4">Half an hour. Focused insight. No fluff.</p>
         </div>
       </div>
     </section>

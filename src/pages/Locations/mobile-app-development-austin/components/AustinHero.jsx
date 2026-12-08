@@ -25,14 +25,13 @@ export default function AustinHero() {
   return (
     <section className="relative min-h-screen flex items-center pt-28 sm:pt-36 lg:pt-40 pb-16 lg:pb-24 bg-[#050608] overflow-hidden">
       {/* Austin City Skyline Banner Background (User Provided Daylight Skyline) */}
-      <div 
-        className="absolute inset-0 z-0 select-none pointer-events-none"
-        style={{
-          backgroundImage: `url('/assets/locations/austin/austin-skyline-daylight.jpg')`,
-          backgroundPosition: 'right center',
-          backgroundSize: 'cover',
-          backgroundRepeat: 'no-repeat',
-        }}
+      <img
+        src="/assets/locations/austin/austin-skyline-daylight.jpg"
+        alt=""
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 z-0 w-full h-full object-cover object-right select-none pointer-events-none"
+        aria-hidden="true"
       />
       {/* Clean gradient blends to ensure 100% contrast behind text on left while showing city on right */}
       <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#050608] via-[#050608]/85 md:via-[#050608]/55 to-transparent pointer-events-none" />

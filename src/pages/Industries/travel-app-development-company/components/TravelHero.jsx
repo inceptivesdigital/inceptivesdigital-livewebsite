@@ -25,9 +25,14 @@ export default function TravelHero() {
   return (
     <section className="relative w-full min-h-screen bg-[#000000] text-white flex items-center overflow-hidden pt-28 pb-16 lg:py-24">
       {/* Desktop Right-Aligned Large Travel Scene matching WordPress (55% width) */}
-      <div
-        className="hidden lg:block absolute inset-y-0 right-0 w-[54%] xl:w-[56%] bg-right bg-contain bg-no-repeat pointer-events-none select-none z-0"
-        style={{ backgroundImage: "url('/assets/travel/travel-banner.png')" }}
+      <img
+        src="/assets/travel/travel-banner.png"
+        alt=""
+        width={900}
+        height={750}
+        fetchPriority="high"
+        decoding="sync"
+        className="hidden lg:block absolute inset-y-0 right-0 w-[54%] xl:w-[56%] h-full object-contain object-right pointer-events-none select-none z-0"
         aria-hidden="true"
       />
 
@@ -87,6 +92,10 @@ export default function TravelHero() {
             <img
               src="/assets/travel/travel-banner.png"
               alt="Travel App Development Company"
+              width={600}
+              height={500}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full max-w-[600px] h-auto object-contain select-none"
             />
           </div>

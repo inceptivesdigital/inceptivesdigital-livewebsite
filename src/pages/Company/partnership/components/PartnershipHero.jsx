@@ -2,11 +2,18 @@ export default function PartnershipHero() {
   return (
     <section className="relative min-h-[560px] sm:min-h-[620px] lg:min-h-[720px] flex items-center pt-32 sm:pt-40 pb-20 sm:pb-28 overflow-hidden bg-black">
       {/* Background Handshake Image with Left Dark Gradient Overlay */}
+      <img
+        src="/assets/partnership/partner-bner.png"
+        alt=""
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 z-0 w-full h-full object-cover object-right pointer-events-none select-none"
+      />
       <div
-        className="absolute inset-0 z-0 bg-no-repeat bg-right lg:bg-center-right bg-cover"
+        className="absolute inset-0 z-0 pointer-events-none"
         style={{
-          backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.82) 40%, rgba(0,0,0,0.45) 70%, rgba(0,0,0,0.2) 100%), url("/assets/partnership/partner-bner.png")`,
-          backgroundPosition: 'right 30% center',
+          backgroundImage:
+            'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.82) 40%, rgba(0,0,0,0.45) 70%, rgba(0,0,0,0.2) 100%)',
         }}
       />
 

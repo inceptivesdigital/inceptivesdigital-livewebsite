@@ -16,13 +16,16 @@ export default function AiHero() {
   return (
     <section
       className="relative w-full min-h-screen min-h-[100dvh] lg:h-screen flex items-center justify-center pt-24 sm:pt-28 lg:pt-24 pb-12 sm:pb-14 lg:pb-10 bg-[#1E1E1E] overflow-hidden"
-      style={{
-        backgroundImage: `url("${heroBg}")`,
-        backgroundPosition: 'right center',
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: 'cover',
-      }}
     >
+      <img
+        src={heroBg}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        loading="eager"
+        decoding="sync"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover object-right"
+      />
       <div className="relative z-10 w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px] flex items-center my-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
           {/* Left Column: Category + Title + Subtitle + CTA + Review Badges */}

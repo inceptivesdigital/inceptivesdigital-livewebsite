@@ -4,6 +4,7 @@ export default function IndustriesSection({
   heading = 'Digital Products Designed Around Industry Realities',
   subtitle = null,
   showDesc = true,
+  variant = 'default',
 } = {}) {
   const industries = [
     {
@@ -95,6 +96,29 @@ export default function IndustriesSection({
         </div>
 
         {/* 10-Cards 5-Column Grid: Equal Heights & Clean Borders */}
+        {variant === 'cards' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 auto-rows-fr">
+            {industries.map((ind) => (
+              <Link
+                key={ind.title}
+                to={ind.link}
+                className="group bg-[#333333] hover:bg-[#00CE44] rounded-[14px] px-5 py-7 sm:py-8 flex flex-col items-center justify-center text-center transition-all duration-300 cursor-pointer h-full select-none min-h-[145px]"
+              >
+                <div className="w-9 h-9 mb-4 flex items-center justify-center shrink-0">
+                  <img
+                    src={ind.icon}
+                    alt={ind.alt}
+                    className="w-8 h-8 object-contain transition-all duration-300 group-hover:brightness-0"
+                    loading="lazy"
+                  />
+                </div>
+                <h3 className="text-[16px] sm:text-[17px] font-bold text-white group-hover:text-black transition-colors duration-300 leading-snug">
+                  {ind.title}
+                </h3>
+              </Link>
+            ))}
+          </div>
+        ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 items-stretch gap-px bg-[#26282d] border border-[#26282d] rounded-none overflow-hidden shadow-2xl auto-rows-fr">
           {industries.map((ind) => (
             <Link
@@ -128,6 +152,7 @@ export default function IndustriesSection({
             </Link>
           ))}
         </div>
+        )}
 
       </div>
     </section>

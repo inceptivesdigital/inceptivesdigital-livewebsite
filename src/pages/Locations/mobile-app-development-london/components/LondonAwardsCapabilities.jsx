@@ -79,70 +79,66 @@ export default function LondonAwardsCapabilities() {
           </p>
         </div>
 
-        {/* 2-Column Split: Awards Left & Development Capabilities Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Side: Awards & Recognition */}
-          <div className="lg:col-span-6 bg-[#14151a] rounded-[24px] p-7 sm:p-10 border-0 shadow-none text-left flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <AwardBadgeFill className="w-8 h-8 shrink-0" />
-                <h3 className="text-xl sm:text-2xl font-bold text-white">
-                  Awards &amp; Recognition
-                </h3>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
-                {awards.map((a) => (
-                  <div
-                    key={a.title}
-                    className="h-20 sm:h-24 flex items-center justify-center transition-transform duration-300 hover:scale-105"
-                  >
-                    <img
-                      src={a.logo}
-                      alt={a.title}
-                      className="max-h-full max-w-[130px] w-auto h-auto object-contain select-none"
-                      loading="lazy"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
+        {/* Top: Awards & Recognition (3-Column Equal-Height Cards) */}
+        <div className="mb-10 sm:mb-12">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <AwardBadgeFill className="w-7 h-7 shrink-0" />
+            <h3 className="text-xl sm:text-2xl font-bold text-white">
+              Awards &amp; Recognition
+            </h3>
           </div>
 
-          {/* Right Side: Development Capabilities */}
-          <div className="lg:col-span-6 bg-[#14151a] rounded-[24px] p-7 sm:p-10 border-0 shadow-none text-left flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <CodeCapFill className="w-8 h-8 shrink-0" />
-                <h3 className="text-xl sm:text-2xl font-bold text-white">
-                  Development Capabilities
-                </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+            {awards.map((a) => (
+              <div
+                key={a.title}
+                className="bg-[#14151a] border border-white/10 hover:border-[#00CE44]/50 rounded-2xl p-6 sm:p-7 flex flex-col items-center justify-center text-center transition-all duration-300 hover:-translate-y-1 h-full"
+              >
+                <div className="w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
+                  <img
+                    src={a.logo}
+                    alt={a.title}
+                    className="max-h-full max-w-full w-auto h-auto object-contain select-none"
+                    loading="lazy"
+                  />
+                </div>
+                <h4 className="text-sm sm:text-[15px] font-semibold text-white/90 leading-snug max-w-[260px]">
+                  {a.title}
+                </h4>
               </div>
+            ))}
+          </div>
+        </div>
 
-              <div className="space-y-4">
-                {capabilities.map((cap) => {
-                  const Icon = cap.icon
-                  return (
-                    <div
-                      key={cap.title}
-                      className="flex items-start gap-4 p-4 sm:p-5 rounded-2xl bg-[#1b1c22] border-0 shadow-none"
-                    >
-                      <div className="shrink-0 mt-0.5">
-                        <Icon className="w-7 h-7" />
-                      </div>
-                      <div>
-                        <h4 className="text-base sm:text-lg font-bold text-white mb-1">
-                          {cap.title}
-                        </h4>
-                        <p className="text-white/75 text-xs sm:text-sm leading-relaxed font-normal">
-                          {cap.desc}
-                        </p>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
+        {/* Bottom: Development Capabilities (3-Column Equal-Height Cards) */}
+        <div>
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <CodeCapFill className="w-7 h-7 shrink-0" />
+            <h3 className="text-xl sm:text-2xl font-bold text-white">
+              Development Capabilities
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+            {capabilities.map((cap) => {
+              const Icon = cap.icon
+              return (
+                <div
+                  key={cap.title}
+                  className="bg-[#14151a] border border-white/10 hover:border-[#00CE44]/50 rounded-2xl p-6 sm:p-7 flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-1 h-full"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-[#00CE44]/10 border border-[#00CE44]/25 flex items-center justify-center mb-4 shrink-0">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h4 className="text-base sm:text-lg font-bold text-white mb-2">
+                    {cap.title}
+                  </h4>
+                  <p className="text-white/75 text-sm leading-relaxed font-normal">
+                    {cap.desc}
+                  </p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </div>

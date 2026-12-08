@@ -23,12 +23,15 @@ export default function FintechHero() {
   ]
 
   return (
-    <section
-      className="relative min-h-screen flex items-center overflow-hidden bg-[#000000] text-white pt-28 pb-16 lg:pt-32 lg:pb-20 bg-cover bg-right-bottom bg-no-repeat"
-      style={{
-        backgroundImage: `url('/assets/fintech/banner-fintech.png')`,
-      }}
-    >
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#000000] text-white pt-28 pb-16 lg:pt-32 lg:pb-20">
+      <img
+        src="/assets/fintech/banner-fintech.png"
+        alt=""
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 w-full h-full object-cover object-right-bottom pointer-events-none select-none"
+        aria-hidden="true"
+      />
       <div
         className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/15 pointer-events-none"
         aria-hidden="true"
@@ -77,7 +80,6 @@ export default function FintechHero() {
                   src={badge.src}
                   alt={badge.alt}
                   className="h-10 sm:h-13 w-auto object-contain select-none"
-                  loading="lazy"
                 />
               </a>
             ))}

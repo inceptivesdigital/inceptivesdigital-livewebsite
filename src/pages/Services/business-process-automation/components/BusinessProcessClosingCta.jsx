@@ -23,7 +23,6 @@ export default function BusinessProcessClosingCta() {
           >
             Build System <span className="ml-2" aria-hidden="true">→</span>
           </a>
-          <p className="mt-3 text-sm text-white/70">Structure first. Execution next.</p>
         </div>
       </div>
     </section>

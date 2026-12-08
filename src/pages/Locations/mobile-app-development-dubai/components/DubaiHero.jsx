@@ -5,11 +5,13 @@ export default function DubaiHero() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-[#050608] text-white pt-28 pb-16 lg:pt-36 lg:pb-24">
       {/* Background Dubai Skyline & Phone Banner from WordPress */}
-      <div
-        className="absolute inset-0 z-0 select-none pointer-events-none bg-no-repeat bg-right lg:bg-center bg-cover opacity-85"
-        style={{
-          backgroundImage: `url('/assets/locations/dubai/banner-dubai.webp')`,
-        }}
+      <img
+        src="/assets/locations/dubai/banner-dubai.webp"
+        alt=""
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 z-0 w-full h-full object-cover object-right lg:object-center opacity-85 select-none pointer-events-none"
+        aria-hidden="true"
       />
       {/* Dark gradient blend on left for high-contrast typography */}
       <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#050608] via-[#050608]/90 md:via-[#050608]/75 to-transparent pointer-events-none" />

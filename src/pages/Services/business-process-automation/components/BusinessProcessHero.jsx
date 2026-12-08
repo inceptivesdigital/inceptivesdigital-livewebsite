@@ -8,8 +8,12 @@ export default function BusinessProcessHero() {
         src="/assets/ai-development/business-process-banner.svg"
         alt=""
         aria-hidden="true"
+        width={866}
+        height={856}
         className="pointer-events-none select-none absolute right-0 bottom-0 -z-10 h-[72%] w-full object-contain object-right opacity-45 md:top-1/2 md:bottom-auto md:h-[94%] lg:h-[98%] md:w-[58%] lg:w-[56%] md:-translate-y-1/2 md:opacity-100"
         fetchPriority="high"
+        loading="eager"
+        decoding="sync"
       />
       <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#101010] via-[#101010]/90 to-transparent md:via-[#101010]/60" />
       <div className="mx-auto w-full max-w-[1440px] px-6 py-8 sm:px-10 sm:py-10 md:px-16 lg:px-20">
@@ -44,7 +48,6 @@ export default function BusinessProcessHero() {
                 Schedule A Call
               </a>
             </div>
-          <p className="mb-8 text-sm text-white/75">Define once. Automate precisely.</p>
           <HeroTrustBadges className="gap-5 sm:gap-8" />
         </div>
       </div>

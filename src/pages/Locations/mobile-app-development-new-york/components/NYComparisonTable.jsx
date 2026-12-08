@@ -104,7 +104,7 @@ export default function NYComparisonTable() {
         </div>
 
         {/* Comparison Table Container with Card Rows & Hidden Scrollbar */}
-        <div className="w-full overflow-x-auto no-scrollbar pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div className="max-w-5xl mx-auto overflow-x-auto no-scrollbar pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           <table className="w-full text-left border-separate border-spacing-y-2.5 min-w-[640px]">
             {/* Table Head: Solid Green Background (#00CE44) with Black Text */}
             <thead>
@@ -124,7 +124,7 @@ export default function NYComparisonTable() {
               </tr>
             </thead>
 
-            {/* Table Body: Smooth Lift, Cursor Pointer, Zero Border (Matching San Francisco) */}
+            {/* Table Body: Smooth Lift, Cursor Pointer, Border Removed on Hover (Matching Austin) */}
             <tbody>
               {rows.map((row) => (
                 <tr
@@ -132,22 +132,22 @@ export default function NYComparisonTable() {
                   className="bg-[#121318] hover:bg-[#181922] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_rgba(0,0,0,0.6)] group relative z-0 hover:z-10 cursor-pointer select-none"
                 >
                   {/* Factor */}
-                  <td className="py-4 px-6 text-sm sm:text-[15px] font-medium text-white/90 rounded-l-xl border-0 group-hover:text-white transition-all duration-300 ease-out">
+                  <td className="py-4 px-6 text-sm font-normal text-white/90 rounded-l-xl border-l border-y border-white/5 group-hover:border-transparent group-hover:text-white transition-all duration-300 ease-out">
                     {row.factor}
                   </td>
 
                   {/* Inceptives Digital */}
-                  <td className="py-4 px-6 text-xs sm:text-sm text-[#00CE44] font-normal leading-relaxed text-center border-0 transition-all duration-300 ease-out">
+                  <td className="py-4 px-6 text-xs sm:text-sm text-[#00CE44] font-normal leading-relaxed text-center border-y border-white/5 bg-[#00CE44]/5 group-hover:border-transparent transition-all duration-300 ease-out">
                     {row.inceptives}
                   </td>
 
                   {/* AI App Builder */}
-                  <td className="py-4 px-6 text-xs sm:text-sm text-white/75 font-normal leading-relaxed text-center border-0 transition-all duration-300 ease-out">
+                  <td className="py-4 px-6 text-xs sm:text-sm text-white/70 font-normal leading-relaxed text-center border-y border-white/5 group-hover:border-transparent transition-all duration-300 ease-out">
                     {row.aiBuilder}
                   </td>
 
                   {/* Freelancer */}
-                  <td className="py-4 px-6 text-xs sm:text-sm text-white/75 font-normal leading-relaxed text-center rounded-r-xl border-0 transition-all duration-300 ease-out">
+                  <td className="py-4 px-6 text-xs sm:text-sm text-white/70 font-normal leading-relaxed text-center rounded-r-xl border-r border-y border-white/5 group-hover:border-transparent transition-all duration-300 ease-out">
                     {row.freelancer}
                   </td>
                 </tr>

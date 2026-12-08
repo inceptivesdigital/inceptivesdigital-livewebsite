@@ -11,8 +11,35 @@ const KNOWN_REVIEWERS = {
   10: { id: 10, name: 'Soha Shakeel', slug: 'soha_shakeel' }
 };
 
+const PRESS_RELEASE_CAT_ID = 53
+
+function isNotPressRelease(post) {
+  if (!post) return false
+  if (Array.isArray(post.categories)) {
+    const hasPressCat = post.categories.some(
+      (cat) =>
+        cat === PRESS_RELEASE_CAT_ID ||
+        cat?.id === PRESS_RELEASE_CAT_ID ||
+        String(cat?.slug || '').toLowerCase() === 'press-release'
+    )
+    if (hasPressCat) return false
+  }
+  const embeddedTerms = post._embedded?.['wp:term']?.[0]
+  if (Array.isArray(embeddedTerms)) {
+    const hasPressTerm = embeddedTerms.some(
+      (term) =>
+        term?.id === PRESS_RELEASE_CAT_ID ||
+        String(term?.slug || '').toLowerCase() === 'press-release'
+    )
+    if (hasPressTerm) return false
+  }
+  return true
+}
+
 export default function BlogSection() {
-  const [posts, setPosts] = useState(initialPosts);
+  const [posts, setPosts] = useState(() =>
+    Array.isArray(initialPosts) ? initialPosts.filter(isNotPressRelease) : []
+  );
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -21,16 +48,17 @@ export default function BlogSection() {
     async function fetchLivePosts() {
       try {
         setLoading(true);
-        // Fetch posts with embedded authors, featured media, and categories
-        const res = await fetch('https://nextincep.wpenginepowered.com/wp-json/wp/v2/posts?_embed&per_page=10');
+        // Fetch posts excluding Press Releases (category 53), with embedded authors, media, and categories
+        const res = await fetch('https://nextincep.wpenginepowered.com/wp-json/wp/v2/posts?categories_exclude=53&_embed&per_page=10');
         if (!res.ok) return;
 
         const liveData = await res.json();
         if (!Array.isArray(liveData) || liveData.length === 0) return;
 
-        seedCachedPosts(liveData);
+        const blogOnlyPosts = liveData.filter(isNotPressRelease);
+        seedCachedPosts(blogOnlyPosts);
 
-        const formatted = liveData.map(p => {
+        const formatted = blogOnlyPosts.map(p => {
           const reviewerId = p.meta?._flow_reviewer_id || null;
           const reviewer = reviewerId && KNOWN_REVIEWERS[reviewerId] 
             ? KNOWN_REVIEWERS[reviewerId] 

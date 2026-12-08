@@ -222,11 +222,6 @@ export default function LeadershipFounders() {
               )
             })}
           </div>
-
-          <p className="relative z-10 mt-5 text-white/45 text-[12px]">
-            Hover over any leadership card (or tap on mobile) to view their
-            primary focus and operating belief.
-          </p>
         </div>
       </div>
     </section>

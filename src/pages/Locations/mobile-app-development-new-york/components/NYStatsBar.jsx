@@ -2,7 +2,7 @@ export default function NYStatsBar() {
   const stats = [
     { value: '70+', label: 'Apps Shipped', icon: '/assets/mobile-app/apps-launch.svg' },
     { value: '8+', label: 'Years Building Products', icon: '/assets/mobile-app/active-developer.svg' },
-    { value: '4.9', label: 'on Clutch', icon: '/assets/mobile-app/rating.svg' },
+    { value: '4.8', label: 'on Clutch', icon: '/assets/mobile-app/rating.svg' },
     { value: '100%', label: 'Client Success Rate', icon: '/assets/mobile-app/app-downloads.svg' },
   ]
 

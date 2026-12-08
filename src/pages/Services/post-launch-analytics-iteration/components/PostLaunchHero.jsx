@@ -89,7 +89,12 @@ export default function PostLaunchHero() {
               <img
                 src="/assets/post-launch-analytics/product-analytics.png"
                 alt="Post-Launch Analytics & Iteration Services"
+                width={738}
+                height={632}
                 className="w-full h-auto object-contain block select-none"
+                fetchPriority="high"
+                loading="eager"
+                decoding="sync"
               />
             </div>
           </div>

@@ -74,7 +74,6 @@ export default function HealthcareHero() {
                     src={badge.src}
                     alt={badge.alt}
                     className="h-10 sm:h-13 w-auto object-contain select-none"
-                    loading="lazy"
                   />
                 </a>
               ))}
@@ -86,6 +85,10 @@ export default function HealthcareHero() {
             <img
               src="/assets/healthcare/healthcare-bg.webp"
               alt="Custom Healthcare Mobile Application"
+              width={620}
+              height={620}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full max-w-[560px] xl:max-w-[620px] h-auto object-contain object-bottom block select-none"
             />
           </div>

@@ -5,11 +5,13 @@ export default function RpaHero() {
   return (
     <section className="relative isolate flex min-h-screen min-h-[100dvh] items-center overflow-hidden bg-[#05070c] pb-12 text-white">
       <img
-        src="/assets/ai-development/rpa-banner.png"
+        src="/assets/ai-development/rpa-banner.jpg"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 z-0 h-full w-full object-cover object-center"
         fetchPriority="high"
+        loading="eager"
+        decoding="sync"
       />
       <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#05070c] via-[#05070c]/85 to-[#05070c]/15" />
       <div className="relative z-20 mx-auto w-full max-w-[1100px] px-6 py-8 sm:px-10 sm:py-10">
@@ -46,7 +48,6 @@ export default function RpaHero() {
                 Schedule A Call
               </a>
             </div>
-          <p className="mb-8 text-sm text-white/80">Show the process. We automate execution.</p>
           <HeroTrustBadges className="gap-5 sm:gap-8" />
         </div>
       </div>

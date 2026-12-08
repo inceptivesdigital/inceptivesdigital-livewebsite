@@ -6,9 +6,9 @@ export default function DubaiAwards() {
       logoSrc: '/assets/awards-images/award-rightfirms.png',
     },
     {
-      title: 'Top Mobile App Development, 2026',
-      org: 'RightFirms',
-      logoSrc: '/assets/ios-app/rf-badge-top-mobile-app-development-2026-982x1024.png',
+      title: 'Top Mobile App Development Companies',
+      org: 'DesignRush',
+      logoSrc: '/assets/awards-images/award-designrush.webp',
     },
     {
       title: 'Top Mobile App Development Company, 2025',
@@ -21,17 +21,17 @@ export default function DubaiAwards() {
       logoSrc: '/assets/ai-development/top-rated-logo.png',
     },
     {
-      title: 'Customer Choice, 2026',
-      org: 'SoftwareWorld',
-      logoSrc: '/assets/ios-app/top-rated-logo-1024x1024.png',
+      title: 'Top Mobile App Developers, 2025',
+      org: 'TopDevelopers',
+      logoSrc: '/assets/awards-images/award-top-developers.png',
     },
   ]
 
   return (
-    <section className="py-20 lg:py-28 bg-[#0c0d10] text-white relative overflow-hidden">
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px]">
+    <section className="py-16 sm:py-20 lg:py-24 bg-[#181818] text-white relative overflow-hidden border-t border-white/[0.06]">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
         {/* Section Heading */}
-        <div className="text-center max-w-4xl mx-auto mb-14 sm:mb-18">
+        <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
           <span className="text-[#00CE44] text-xs sm:text-sm font-semibold uppercase tracking-widest block mb-3">
             Awards &amp; Recognition
           </span>
@@ -44,27 +44,20 @@ export default function DubaiAwards() {
           </p>
         </div>
 
-        {/* 5 Centered Dark Award Cards */}
-        <div className="flex flex-wrap justify-center gap-6">
+        {/* Static Row: All 5 Awards at Equal Uniform Size (Matching Homepage AwardsSection) */}
+        <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 md:gap-14 lg:gap-18 xl:gap-20">
           {awards.map((item) => (
             <div
               key={item.title + item.org}
-              className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-[#14151a] border border-white/10 hover:border-[#00CE44]/40 rounded-[20px] p-7 text-left transition-all duration-300 flex flex-col items-start"
+              className="h-24 sm:h-28 lg:h-32 w-auto max-w-[130px] sm:max-w-[150px] lg:max-w-[170px] flex items-center justify-center transition-transform duration-200 hover:scale-105"
+              title={`${item.org} - ${item.title}`}
             >
-              <div className="h-20 w-auto flex items-center justify-start mb-5">
-                <img
-                  src={item.logoSrc}
-                  alt={`${item.org} - ${item.title}`}
-                  className="h-20 w-auto object-contain select-none"
-                  loading="lazy"
-                />
-              </div>
-              <span className="text-xs font-bold uppercase tracking-wider text-white/60 mb-1">
-                {item.org}
-              </span>
-              <h3 className="text-lg sm:text-xl font-bold text-[#00CE44] leading-snug">
-                {item.title}
-              </h3>
+              <img
+                src={item.logoSrc}
+                alt={`${item.org} - ${item.title}`}
+                className="max-h-full max-w-full w-auto h-auto object-contain select-none brightness-100"
+                loading="lazy"
+              />
             </div>
           ))}
         </div>

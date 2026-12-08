@@ -44,6 +44,10 @@ export default function RealEstateHero() {
             <img
               src="/assets/real-estate/realbanner.png"
               alt="Real Estate App Development Company"
+              width={520}
+              height={520}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full max-w-[460px] xl:max-w-[520px] h-auto object-contain"
             />
           </div>

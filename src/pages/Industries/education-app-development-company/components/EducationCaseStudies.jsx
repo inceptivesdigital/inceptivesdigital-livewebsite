@@ -72,7 +72,7 @@ export default function EducationCaseStudies() {
   }
 
   return (
-    <section id="case-studies" className="py-16 sm:py-24 lg:py-28 bg-black relative overflow-hidden">
+    <section id="case-studies" className="py-16 sm:py-24 lg:py-28 bg-[#151515] relative overflow-hidden">
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1440px]">
         {/* Top Header Row: Exact Homepage CaseStudies Layout */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10 sm:mb-14">

@@ -18,6 +18,10 @@ export default function EcommerceHero() {
         <img
           src="/assets/ecommerce/ecommerces-section.webp"
           alt="eCommerce App Development Company Showcase"
+          width={760}
+          height={650}
+          fetchPriority="high"
+          decoding="sync"
           className="w-full max-w-[760px] max-h-[650px] object-contain object-bottom drop-shadow-[0_24px_60px_rgba(0,206,68,0.18)]"
           loading="eager"
         />
@@ -60,6 +64,10 @@ export default function EcommerceHero() {
             <img
               src="/assets/ecommerce/ecommerces-section.webp"
               alt="eCommerce App Development Company Showcase"
+              width={520}
+              height={445}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full max-w-[520px] h-auto object-contain"
               loading="eager"
             />

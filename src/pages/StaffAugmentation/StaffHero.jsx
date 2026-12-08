@@ -35,7 +35,7 @@ const TRUST_BADGES = [
 export default function StaffHero() {
   return (
     <section
-      className="relative min-h-[100vh] lg:h-[100vh] w-full bg-white bg-cover bg-bottom bg-no-repeat flex flex-col justify-center pt-28 sm:pt-32 lg:pt-28 pb-32 sm:pb-40 lg:pb-24 overflow-hidden"
+      className="relative min-h-[100vh] lg:h-[100vh] w-full bg-white bg-cover bg-bottom bg-no-repeat flex flex-col justify-start pt-24 sm:pt-28 lg:pt-28 pb-24 sm:pb-32 lg:pb-24 overflow-hidden"
       style={{ backgroundImage: `url(${heroBannerImg})` }}
     >
       {/* Subtle light scrim for readable dark typography over background photo */}

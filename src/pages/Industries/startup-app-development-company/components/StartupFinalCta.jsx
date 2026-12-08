@@ -2,7 +2,7 @@ import React from 'react'
 
 export default function StartupFinalCta() {
   return (
-    <section className="w-full bg-[#000000] text-white py-20 md:py-28">
+    <section className="w-full bg-[#151515] text-white py-20 md:py-28">
       <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 md:px-16 lg:px-20 text-center flex flex-col items-center">
         <p className="text-white/90 text-[18px] sm:text-[22px] font-semibold tracking-tight mb-3">
           Ready to Launch Your Startup App?

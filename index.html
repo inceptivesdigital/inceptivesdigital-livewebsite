@@ -9,10 +9,47 @@
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.webp?v=2" />
     <meta name="msapplication-TileImage" content="/assets/favicon-270x270.webp?v=2" />
     
-    <!-- Preload Critical LCP Hero Assets (media-scoped so mobile never preloads desktop-only assets) -->
-    <link rel="preload" as="image" href="/assets/hero-banner-mobile.webp" fetchpriority="high" media="(max-width: 1023px)" />
-    <link rel="preload" as="image" href="/assets/hero-banner-full.webp" fetchpriority="high" media="(min-width: 1024px)" />
-    <link rel="preload" as="image" href="/assets/green-banner-shape.webp" fetchpriority="high" media="(min-width: 1024px)" />
+    <!-- Route-aware Preload for Critical LCP Hero Assets (prevents preloading homepage assets on service routes) -->
+    <script>
+      (function () {
+        var p = window.location.pathname.replace(/\/+$/, '') || '/';
+        function addPreload(href, media) {
+          var l = document.createElement('link');
+          l.rel = 'preload';
+          l.as = 'image';
+          l.href = href;
+          l.setAttribute('fetchpriority', 'high');
+          if (media) l.media = media;
+          document.head.appendChild(l);
+        }
+        var routeHero = {
+          '/ai-automation-services': '/assets/ai-development/ai-automationbanner-scaled.jpg',
+          '/system-integration-api-automation': '/assets/ai-development/system-banner-scaled.jpg',
+          '/rpa-development-services': '/assets/ai-development/rpa-banner.jpg',
+          '/business-process-automation': '/assets/ai-development/business-process-banner.svg',
+          '/ai-development': '/assets/ai-development/ai-banner-dev.png',
+          '/ai-app-development-services': '/assets/ai-development/ai-banner-dev.png',
+          '/ai-agent-development': '/assets/ai-development/ai-banner-dev.png',
+          '/ai-chatbot-development-services': '/assets/ai-chatbot/chatbot-banner.png',
+          '/generative-ai-development-company': '/assets/ai-development/generative-ai-banner.png',
+          '/machine-learning-development-services': '/assets/ai-development/machine-banner.webp',
+          '/nlp-development-services': '/assets/ai-development/nlp-banner.png',
+          '/ai-mvp-development': '/assets/ai-development/mvp-banner.png',
+          '/blockchain-development': '/assets/blockchain-v2/banner-bg.webp',
+          '/backend-api-development': '/assets/backend-api/backendapi.webp',
+          '/product-launch-strategy': '/assets/product-launch/product-launch.webp',
+          '/app-store-optimization': '/assets/app-store-optimization/aos-banner.png',
+          '/post-launch-analytics-iteration': '/assets/post-launch-analytics/product-analytics.png'
+        };
+        if (p === '/') {
+          addPreload('/assets/hero-banner-mobile.webp', '(max-width: 1023px)');
+          addPreload('/assets/hero-banner-full.webp', '(min-width: 1024px)');
+          addPreload('/assets/green-banner-shape.webp', '(min-width: 1024px)');
+        } else if (routeHero[p]) {
+          addPreload(routeHero[p]);
+        }
+      })();
+    </script>
 
     <!-- Calendly, WordPress & Third-Party Analytics DNS-Prefetch -->
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />

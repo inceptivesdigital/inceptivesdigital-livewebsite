@@ -2,12 +2,15 @@ import { Link } from 'react-router-dom'
 
 export default function EducationHero() {
   return (
-    <section
-      className="relative min-h-screen flex flex-col items-center justify-start overflow-hidden bg-[#000000] text-white pt-28 sm:pt-32 lg:pt-36 pb-16 bg-cover bg-bottom bg-no-repeat"
-      style={{
-        backgroundImage: `url('/assets/education/education-banner.png')`,
-      }}
-    >
+    <section className="relative min-h-screen flex flex-col items-center justify-start overflow-hidden bg-[#000000] text-white pt-28 sm:pt-32 lg:pt-36 pb-16">
+      <img
+        src="/assets/education/education-banner.png"
+        alt=""
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
+        aria-hidden="true"
+      />
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px] relative z-10 text-center">
         <div className="max-w-5xl mx-auto flex flex-col items-center">
           {/* Centered Green Eyebrow H1 */}

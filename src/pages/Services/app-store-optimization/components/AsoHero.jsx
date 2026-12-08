@@ -23,7 +23,16 @@ export default function AsoHero() {
   ]
 
   return (
-    <section className="relative min-h-[640px] lg:min-h-[88vh] flex items-center pt-28 sm:pt-36 lg:pt-36 pb-0 lg:pb-20 bg-black overflow-hidden lg:bg-[url('/assets/app-store-optimization/aos-banner.png')] lg:bg-no-repeat lg:bg-right-bottom lg:bg-[length:auto_88%] xl:bg-[length:auto_96%] 2xl:bg-[length:auto_100%]">
+    <section className="relative min-h-[640px] lg:min-h-[88vh] flex items-center pt-28 sm:pt-36 lg:pt-36 pb-0 lg:pb-20 bg-black overflow-hidden">
+      <img
+        src="/assets/app-store-optimization/aos-banner.png"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        loading="eager"
+        decoding="sync"
+        className="hidden lg:block pointer-events-none absolute right-0 bottom-0 h-[88%] xl:h-[96%] 2xl:h-full w-auto object-contain"
+      />
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px] relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column */}
@@ -88,8 +97,12 @@ export default function AsoHero() {
             <img
               src="/assets/app-store-optimization/aos-banner.png"
               alt="App Store Optimization Services"
+              width={1258}
+              height={899}
               className="w-full max-w-[520px] h-auto object-cover object-right-bottom block select-none"
+              fetchPriority="high"
               loading="eager"
+              decoding="sync"
             />
           </div>
         </div>

@@ -104,7 +104,9 @@ export default function ProductLaunchHero() {
                 src="/assets/product-launch/product-launch.webp"
                 alt="Product Launch Strategy & Consulting Services"
                 className="w-full h-auto object-contain block select-none"
+                fetchPriority="high"
                 loading="eager"
+                decoding="sync"
               />
             </div>
           </div>

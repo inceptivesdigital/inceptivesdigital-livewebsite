@@ -54,6 +54,10 @@ export default function FoundersHero() {
               <img
                 src="/assets/founders-letter/hanna-founder.webp"
                 alt="Hannan Shahnoor — Founder, Inceptives Digital"
+                width={480}
+                height={480}
+                fetchPriority="high"
+                decoding="sync"
                 className="relative z-10 w-[290px] sm:w-[380px] md:w-[440px] lg:w-[480px] h-auto object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.85)] select-none"
                 loading="eager"
               />

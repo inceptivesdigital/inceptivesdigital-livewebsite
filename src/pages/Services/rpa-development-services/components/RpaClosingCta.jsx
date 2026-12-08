@@ -23,7 +23,6 @@ export default function RpaClosingCta() {
           >
             Build RPA Workflow <span className="ml-2" aria-hidden="true">→</span>
           </a>
-          <p className="mt-3 text-sm text-white/70">Process mapped. Automation deployed.</p>
         </div>
       </div>
     </section>

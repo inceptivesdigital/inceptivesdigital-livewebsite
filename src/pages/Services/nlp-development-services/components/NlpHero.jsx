@@ -36,7 +36,6 @@ export default function NlpHero() {
                 Schedule A Call
               </a>
             </div>
-          <p className="text-white/70 text-sm mb-8">Show the problem. Get the solution.</p>
           <HeroTrustBadges />
         </div>
       </div>
@@ -44,7 +43,9 @@ export default function NlpHero() {
         src="/assets/ai-development/nlp-banner.png"
         alt="Natural language processing experience shown across mobile apps"
         className="relative z-0 mx-auto mt-8 w-full max-w-[620px] object-contain select-none xl:absolute xl:right-[-10%] xl:bottom-0 xl:mt-0 xl:h-[90%] xl:w-auto xl:max-w-none"
+        fetchPriority="high"
         loading="eager"
+        decoding="sync"
       />
     </section>
   )

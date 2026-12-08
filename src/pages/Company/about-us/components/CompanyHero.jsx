@@ -1,14 +1,33 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function CompanyHero() {
   const videoRef = useRef(null)
+  const [loadVideo, setLoadVideo] = useState(false)
 
   useEffect(() => {
-    if (videoRef.current) {
+    let cancelled = false
+    const activate = () => {
+      if (!cancelled) setLoadVideo(true)
+    }
+    window.addEventListener('pointerdown', activate, { once: true, passive: true })
+    window.addEventListener('scroll', activate, { once: true, passive: true })
+    window.addEventListener('keydown', activate, { once: true, passive: true })
+    const timer = setTimeout(activate, 4500)
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+      window.removeEventListener('pointerdown', activate)
+      window.removeEventListener('scroll', activate)
+      window.removeEventListener('keydown', activate)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (loadVideo && videoRef.current) {
       videoRef.current.muted = true
       videoRef.current.play().catch(() => {})
     }
-  }, [])
+  }, [loadVideo])
 
   const stats = [
     { value: '70+', label: 'Apps Shipped' },
@@ -52,42 +71,47 @@ export default function CompanyHero() {
     {
       name: 'AWS',
       logo: (
-        <img
-          src="/assets/ios-app/awsas-icon.png"
-          alt="AWS"
-          className="h-5 sm:h-6 w-auto object-contain select-none"
-          loading="eager"
-        />
+        <svg className="h-6 w-auto shrink-0" viewBox="0 0 80 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AWS">
+          <text x="40" y="19" textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="800" fontSize="18" fill="#FFFFFF" letterSpacing="0.5">aws</text>
+          <path d="M16 24.5C28 31 50 31 63 23.5" stroke="#FF9900" strokeWidth="2.5" strokeLinecap="round"/>
+          <path d="M58 22.5L64.5 23L62 28.5" stroke="#FF9900" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
       ),
     },
     {
       name: 'Stripe',
       logo: (
-        <img
-          src="/assets/ios-app/strip-png.png"
-          alt="Stripe"
-          className="h-5 sm:h-6 w-auto object-contain select-none"
-          loading="eager"
-        />
+        <svg className="h-6 w-auto shrink-0" viewBox="0 0 84 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Stripe">
+          <text x="42" y="21" textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="800" fontSize="21" fill="#635BFF" letterSpacing="-0.5">stripe</text>
+        </svg>
       ),
     },
   ]
 
   return (
     <section className="relative min-h-[90vh] lg:min-h-screen flex items-center pt-32 sm:pt-40 pb-20 bg-black overflow-hidden">
-      {/* Background Video with Ambient Muted Overlay */}
+      {/* Background Poster + Deferred Video for Fast LCP */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/assets/about-us/image13.webp"
-          className="w-full h-full object-cover opacity-30 scale-105"
-        >
-          <source src="/assets/comp-bannerhero.mp4" type="video/mp4" />
-        </video>
+        <img
+          src="/assets/about-us/image13.webp"
+          alt=""
+          fetchPriority="high"
+          decoding="sync"
+          className="w-full h-full object-cover opacity-30 scale-105 select-none pointer-events-none"
+        />
+        {loadVideo && (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            className="absolute inset-0 w-full h-full object-cover opacity-30 scale-105"
+          >
+            <source src="/assets/comp-bannerhero.mp4" type="video/mp4" />
+          </video>
+        )}
         {/* Cinematic Gradient Overlays */}
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/50" />
         <div className="absolute inset-0 bg-radial-at-c from-transparent via-black/40 to-black" />

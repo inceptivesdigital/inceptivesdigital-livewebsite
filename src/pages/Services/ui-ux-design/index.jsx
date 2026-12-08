@@ -282,9 +282,6 @@ export default function UiUxDesign() {
                 Schedule A Call
               </a>
               </div>
-              <p className="text-white/60 text-[13px] font-medium tracking-wide">
-                Show us the product. We will tell you what it needs to work.
-              </p>
 
               {/* Trust / Review Badges Below CTA */}
               <div className="flex flex-wrap items-center gap-7 sm:gap-9 pt-4">
@@ -396,6 +393,7 @@ export default function UiUxDesign() {
       <IndustriesSection
         heading="OUR WORK ACROSS INDUSTRIES"
         showDesc={false}
+        variant="cards"
       />
 
       {/* 7. UI/UX DESIGN PROBLEMS WE HELP BUSINESSES SOLVE */}

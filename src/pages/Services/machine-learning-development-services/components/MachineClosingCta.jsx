@@ -16,7 +16,6 @@ export default function MachineClosingCta() {
           >
             Schedule Your ML Strategy Session →
           </a>
-          <p className="text-white/70 text-sm mt-4">Short session. Big impact</p>
         </div>
       </div>
     </section>

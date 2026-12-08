@@ -24,11 +24,11 @@ const reviewBadges = [
 
 export default function FoodDeliveryHero() {
   return (
-    <section className="relative w-full min-h-screen bg-[#000000] text-white flex items-end overflow-hidden pt-28 pb-0 lg:pt-32">
+    <section className="relative w-full min-h-screen bg-[#000000] text-white flex items-center overflow-hidden pt-28 pb-16 lg:py-24">
       <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 md:px-16 lg:px-20 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Content Column */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left pb-10 lg:pb-20 xl:pb-24">
+          <div className="lg:col-span-7 flex flex-col items-start text-left">
             <h1 className="text-[#00CE44] text-[16px] md:text-[18px] font-semibold tracking-wide mb-3">
               Food Delivery App Development Company
             </h1>
@@ -62,32 +62,36 @@ export default function FoodDeliveryHero() {
               >
                 Schedule A Call
               </a>
+            </div>
 
-              <div className="flex items-center gap-5 sm:gap-7 flex-wrap">
-                {reviewBadges.map((badge) => (
-                  <a
-                    key={badge.name}
-                    href={badge.href}
-                    target="_blank"
-                    rel="nofollow noopener noreferrer"
-                    className="transition-transform duration-200 hover:scale-105"
-                  >
-                    <img
-                      src={badge.src}
-                      alt={badge.alt}
-                      className="h-10 sm:h-12 w-auto object-contain select-none"
-                    />
-                  </a>
-                ))}
-              </div>
+            <div className="mt-8 flex items-center gap-5 sm:gap-7 flex-wrap">
+              {reviewBadges.map((badge) => (
+                <a
+                  key={badge.name}
+                  href={badge.href}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  className="transition-transform duration-200 hover:scale-105"
+                >
+                  <img
+                    src={badge.src}
+                    alt={badge.alt}
+                    className="h-10 sm:h-12 w-auto object-contain select-none"
+                  />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Right Bottom-Flush Food App Mockup */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
+          {/* Right Food App Mockup */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <img
               src="/assets/food-delivery/foodbanner.webp"
               alt="Food Delivery App Development Company"
+              width={620}
+              height={620}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full max-w-[540px] xl:max-w-[620px] h-auto object-contain object-bottom block select-none"
             />
           </div>

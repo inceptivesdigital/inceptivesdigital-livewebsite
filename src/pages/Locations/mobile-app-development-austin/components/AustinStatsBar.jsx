@@ -11,7 +11,7 @@ export default function AustinStatsBar() {
       icon: '/assets/mobile-app/active-developer.svg',
     },
     {
-      value: '4.9',
+      value: '4.8',
       label: 'on Clutch',
       icon: '/assets/mobile-app/rating.svg',
     },

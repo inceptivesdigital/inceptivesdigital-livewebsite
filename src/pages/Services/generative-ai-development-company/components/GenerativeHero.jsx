@@ -45,7 +45,9 @@ export default function GenerativeHero() {
             src="/assets/ai-development/generative-ai-banner.png"
             alt="Generative AI image creation app displayed on mobile devices"
             className="w-full max-w-[780px] max-h-[74vh] object-contain"
+            fetchPriority="high"
             loading="eager"
+            decoding="sync"
           />
         </div>
       </div>

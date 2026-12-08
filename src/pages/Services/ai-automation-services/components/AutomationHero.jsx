@@ -10,6 +10,8 @@ export default function AutomationHero() {
         aria-hidden="true"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-[58%_center]"
         fetchPriority="high"
+        loading="eager"
+        decoding="sync"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/90 to-black/10" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/50 via-transparent to-black/15" />
@@ -44,7 +46,6 @@ export default function AutomationHero() {
                 Schedule A Call
               </a>
             </div>
-          <p className="mb-8 text-sm text-white/75">Show us the process. We will automate it.</p>
           <HeroTrustBadges className="gap-5 sm:gap-8" />
         </div>
       </div>

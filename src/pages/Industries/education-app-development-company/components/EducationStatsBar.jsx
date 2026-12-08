@@ -25,8 +25,9 @@ export default function EducationStatsBar() {
   return (
     <section className="bg-[#202020] py-12 sm:py-14 relative z-20 border-y border-white/10">
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px]">
-        <h2 className="text-center text-xl sm:text-2xl lg:text-[28px] font-bold text-white mb-10 max-w-3xl mx-auto">
-          Education App Development Company{' '}
+        <h2 className="text-center text-xl sm:text-2xl lg:text-[28px] font-bold text-white mb-10 max-w-4xl mx-auto">
+          Education App Development Company
+          <br className="hidden sm:block" />{' '}
           <span className="text-[#00CE44]">Trusted by Leading EdTech Innovators</span>
         </h2>
 

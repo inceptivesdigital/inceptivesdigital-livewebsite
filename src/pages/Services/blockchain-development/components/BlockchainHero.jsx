@@ -29,11 +29,17 @@ export default function BlockchainHero() {
     <>
       {/* Hero Banner */}
       <section
-        className="relative w-full flex flex-col justify-start bg-black text-white overflow-hidden pt-32 pb-44 sm:pt-40 sm:pb-56 lg:pt-44 lg:pb-64 bg-cover bg-bottom bg-no-repeat"
-        style={{
-          backgroundImage: "url('/assets/blockchain-v2/banner-bg.webp')",
-        }}
+        className="relative w-full flex flex-col justify-start bg-black text-white overflow-hidden pt-32 pb-44 sm:pt-40 sm:pb-56 lg:pt-44 lg:pb-64"
       >
+        <img
+          src="/assets/blockchain-v2/banner-bg.webp"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          loading="eager"
+          decoding="sync"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom"
+        />
         <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 sm:px-10 md:px-16 lg:px-20">
           <div className="max-w-[980px] mx-auto text-center flex flex-col items-center">
             <h1 className="text-[36px] sm:text-[48px] md:text-[56px] lg:text-[64px] font-bold leading-[1.12] tracking-tight text-white mb-6">

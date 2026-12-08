@@ -6,11 +6,13 @@ export default function LondonHero() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-[#050608] text-white pt-28 pb-16 lg:pt-36 lg:pb-24">
       {/* Background London Skyline Banner from WordPress Link */}
-      <div
-        className="absolute inset-0 z-0 select-none pointer-events-none bg-no-repeat bg-right lg:bg-center bg-cover opacity-60"
-        style={{
-          backgroundImage: `url('/assets/locations/london/banner-london.webp')`,
-        }}
+      <img
+        src="/assets/locations/london/banner-london.webp"
+        alt=""
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 z-0 w-full h-full object-cover object-right lg:object-center opacity-60 select-none pointer-events-none"
+        aria-hidden="true"
       />
       {/* Dark gradient blend on left for high-contrast typography */}
       <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#050608] via-[#050608]/90 to-transparent pointer-events-none" />

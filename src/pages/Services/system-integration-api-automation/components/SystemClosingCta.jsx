@@ -23,7 +23,6 @@ export default function SystemClosingCta() {
           >
             Unify Systems <span className="ml-2" aria-hidden="true">→</span>
           </a>
-          <p className="mt-3 text-sm text-white/70">Systems linked. Data synced.</p>
         </div>
       </div>
     </section>

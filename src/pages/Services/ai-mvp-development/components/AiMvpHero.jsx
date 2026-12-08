@@ -33,7 +33,6 @@ export default function AiMvpHero() {
                 Schedule A Call
               </a>
             </div>
-          <p className="text-white/70 text-sm mb-8">Bring the idea. Know if it&apos;s feasible.</p>
           <HeroTrustBadges />
         </div>
       </div>
@@ -41,7 +40,9 @@ export default function AiMvpHero() {
         src="/assets/ai-development/mvp-banner.png"
         alt="AI analytics dashboard prototype displayed on a desktop monitor"
         className="relative z-0 mx-auto mt-4 w-full max-w-[620px] object-contain select-none xl:absolute xl:right-[-6%] xl:bottom-0 xl:mt-0 xl:h-[78%] xl:w-auto xl:max-w-none"
+        fetchPriority="high"
         loading="eager"
+        decoding="sync"
       />
     </section>
   )

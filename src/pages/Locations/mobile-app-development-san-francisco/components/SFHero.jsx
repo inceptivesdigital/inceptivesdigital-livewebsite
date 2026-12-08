@@ -25,14 +25,13 @@ export default function SFHero() {
   return (
     <section className="relative min-h-screen flex items-center pt-28 sm:pt-36 lg:pt-40 pb-16 lg:pb-24 bg-[#050608] overflow-hidden">
       {/* Background Hero Banner Image with Clear Visibility */}
-      <div 
-        className="absolute inset-0 z-0 select-none pointer-events-none opacity-90"
-        style={{
-          backgroundImage: `url('/assets/locations/sf-hero-banner.webp')`,
-          backgroundPosition: 'right center',
-          backgroundSize: 'cover',
-          backgroundRepeat: 'no-repeat',
-        }}
+      <img
+        src="/assets/locations/sf-hero-banner.webp"
+        alt=""
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 z-0 w-full h-full object-cover object-right opacity-90 select-none pointer-events-none"
+        aria-hidden="true"
       />
       {/* Subtle blend gradients to ensure 100% solid contrast behind left text */}
       <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#050608] via-[#050608]/70 md:via-[#050608]/40 to-transparent pointer-events-none" />

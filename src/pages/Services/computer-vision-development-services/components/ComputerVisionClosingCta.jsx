@@ -16,7 +16,6 @@ export default function ComputerVisionClosingCta() {
           >
             Schedule Your ML Strategy Session →
           </a>
-          <p className="text-white/70 text-sm mt-4">30 minutes. From Pixels to Insights</p>
         </div>
       </div>
     </section>

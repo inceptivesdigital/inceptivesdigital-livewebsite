@@ -1,30 +1,42 @@
-import React from 'react'
-import { BlockchainSolidIcon } from './BlockchainSolidIcons'
+import {
+  HeartPulse,
+  Dumbbell,
+  GraduationCap,
+  Building2,
+  Car,
+  Plane,
+  Landmark,
+  Truck,
+  ShoppingCart,
+} from 'lucide-react'
 
 const row1 = [
-  { title: 'Healthcare Blockchain Solutions', icon: 'healthcare' },
-  { title: 'Fitness Blockchain Solutions', icon: 'fitness' },
-  { title: 'eLearning Blockchain Solutions', icon: 'elearning' },
+  { title: 'Healthcare Blockchain Solutions', Icon: HeartPulse },
+  { title: 'Fitness Blockchain Solutions', Icon: Dumbbell },
+  { title: 'eLearning Blockchain Solutions', Icon: GraduationCap },
 ]
 
 const row2 = [
-  { title: 'Real Estate Blockchain Solutions', icon: 'realestate' },
-  { title: 'Automotive Blockchain Solutions', icon: 'automotive' },
-  { title: 'Travel Blockchain Solutions', icon: 'travel' },
-  { title: 'Fintech Blockchain Solutions', icon: 'fintech' },
+  { title: 'Real Estate Blockchain Solutions', Icon: Building2 },
+  { title: 'Automotive Blockchain Solutions', Icon: Car },
+  { title: 'Travel Blockchain Solutions', Icon: Plane },
+  { title: 'Fintech Blockchain Solutions', Icon: Landmark },
 ]
 
 const row3 = [
-  { title: 'Logistics Blockchain Solutions', icon: 'gaming' },
-  { title: 'eCommerce Blockchain Solutions', icon: 'ecommerce' },
+  { title: 'Logistics Blockchain Solutions', Icon: Truck },
+  { title: 'eCommerce Blockchain Solutions', Icon: ShoppingCart },
 ]
 
 function IndustryCard({ item }) {
+  const { Icon } = item
   return (
     <div className="w-[150px] h-[150px] sm:w-[160px] sm:h-[160px] xl:w-[172px] xl:h-[172px] bg-[#0D0D0D]/95 border border-[#00CE44] rounded-[12px] px-3.5 py-4 flex flex-col items-center justify-center text-center transition-transform duration-200 hover:-translate-y-1 shrink-0">
-      <BlockchainSolidIcon
-        name={item.icon}
-        className="w-11 h-11 text-[#00CE44] mb-3.5"
+      <Icon
+        className="w-10 h-10 text-[#00CE44] mb-3.5"
+        style={{ fill: 'none' }}
+        strokeWidth={1.75}
+        aria-hidden="true"
       />
       <span className="text-white !font-normal text-[11px] sm:text-[12px] leading-snug">
         {item.title}

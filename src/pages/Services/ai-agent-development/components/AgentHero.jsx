@@ -4,13 +4,16 @@ export default function AgentHero() {
   return (
     <section
       className="relative w-full min-h-[100dvh] lg:min-h-[760px] flex items-center pt-28 sm:pt-32 lg:pt-28 pb-16 sm:pb-20 bg-[#0a0b0d] text-white overflow-hidden"
-      style={{
-        backgroundImage: 'url("/assets/ai-development/ai-banner-dev.png")',
-        backgroundPosition: 'right center',
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: 'cover',
-      }}
     >
+      <img
+        src="/assets/ai-development/ai-banner-dev.png"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        loading="eager"
+        decoding="sync"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover object-right"
+      />
       <div
         className="pointer-events-none absolute inset-0"
         style={{

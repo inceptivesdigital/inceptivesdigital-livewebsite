@@ -59,9 +59,6 @@ export default function StartupIndustriesGrid() {
 
         {/* Bottom Inline CTA */}
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-white/85 text-[16px] sm:text-[17px] leading-relaxed mb-6">
-            Tell us your sector and use case. We will show you how we have solved it before.
-          </p>
           <a
             href="#contact"
             className="inline-flex items-center justify-center bg-[#00CE44] hover:bg-[#00b83d] text-black font-medium text-[15px] md:text-[16px] px-8 py-4 rounded-none transition-colors duration-200"

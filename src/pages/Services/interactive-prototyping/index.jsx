@@ -217,9 +217,6 @@ export default function InteractivePrototyping() {
                 Schedule A Call
               </a>
               </div>
-              <p className="text-white/60 text-[13px] font-medium tracking-wide">
-                Test first. Build once.
-              </p>
 
               {/* Trust / Review Badges Below CTA */}
               <div className="flex flex-wrap items-center gap-7 sm:gap-9 pt-4">

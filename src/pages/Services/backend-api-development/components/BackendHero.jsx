@@ -23,7 +23,16 @@ export default function BackendHero() {
   ]
 
   return (
-    <section className="relative min-h-[640px] lg:min-h-[90vh] flex items-center pt-28 sm:pt-36 lg:pt-36 pb-0 lg:pb-24 bg-[#191919] overflow-hidden lg:bg-[url('/assets/backend-api/backendapi.webp')] lg:bg-no-repeat lg:bg-right lg:bg-cover">
+    <section className="relative min-h-[640px] lg:min-h-[90vh] flex items-center pt-28 sm:pt-36 lg:pt-36 pb-0 lg:pb-24 bg-[#191919] overflow-hidden">
+      <img
+        src="/assets/backend-api/backendapi.webp"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        loading="eager"
+        decoding="sync"
+        className="hidden lg:block pointer-events-none absolute inset-0 w-full h-full object-cover object-right"
+      />
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px] relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column */}
@@ -90,7 +99,9 @@ export default function BackendHero() {
               src="/assets/backend-api/backendapi.webp"
               alt="Backend & API Development Services"
               className="w-full max-w-[460px] h-auto object-contain block select-none"
+              fetchPriority="high"
               loading="eager"
+              decoding="sync"
             />
           </div>
         </div>

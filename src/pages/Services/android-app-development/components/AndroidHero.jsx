@@ -23,7 +23,7 @@ export default function AndroidHero() {
   ]
 
   return (
-    <section className="relative pt-28 sm:pt-36 lg:pt-40 pb-0 bg-[#000000] overflow-hidden">
+    <section className="relative min-h-[100dvh] flex flex-col justify-end pt-28 sm:pt-36 lg:pt-40 pb-0 bg-[#000000] overflow-hidden">
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
           
@@ -79,8 +79,8 @@ export default function AndroidHero() {
           </div>
 
           {/* Right Column: Android App Preview anchored flush to bottom */}
-          <div className="lg:col-span-6 xl:col-span-5 flex justify-center lg:justify-end items-end self-end">
-            <div className="w-full max-w-[520px] lg:max-w-[580px] flex items-end">
+          <div className="lg:col-span-6 xl:col-span-5 flex justify-center lg:justify-end items-end self-end leading-none">
+            <div className="w-full max-w-[520px] lg:max-w-[580px] flex items-end lg:-mb-px">
               <img
                 src="/assets/android-app/banner-android.webp"
                 alt="Custom Android App Development Preview"

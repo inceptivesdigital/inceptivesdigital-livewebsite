@@ -52,7 +52,9 @@ export default function ChatbotHero() {
               src="/assets/ai-chatbot/chatbot-banner.png"
               alt="AI Chatbot Development Services"
               className="w-full max-w-[380px] sm:max-w-[460px] lg:max-w-[520px] xl:max-w-[560px] h-auto object-contain select-none"
+              fetchPriority="high"
               loading="eager"
+              decoding="sync"
             />
           </div>
         </div>
