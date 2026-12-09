@@ -13,26 +13,26 @@ const KNOWN_REVIEWERS = {
     bio: 'Editorial reviewer at Inceptives Digital.',
     avatar: '/assets/ID-logo.jpg',
   },
-  14: {
-    id: 14,
-    name: 'Atif Zaidy',
-    slug: 'atif_zaidy',
-    bio: 'Editorial reviewer at Inceptives Digital.',
-    avatar: '/assets/ID-logo.jpg',
-  },
   7: {
     id: 7,
     name: 'Noshaba Noor',
     slug: 'noshaba_noor',
     bio: 'Editorial reviewer at Inceptives Digital.',
-    avatar: '/assets/ID-logo.jpg',
+    avatar: 'https://nextincep.wpenginepowered.com/wp-content/uploads/2026/09/cropped-noshaba-1-96x96.jpg',
   },
   10: {
     id: 10,
     name: 'Soha Shakeel',
     slug: 'soha_shakeel',
     bio: 'Editorial reviewer at Inceptives Digital.',
-    avatar: '/assets/ID-logo.jpg',
+    avatar: 'https://nextincep.wpenginepowered.com/wp-content/uploads/2026/09/soha-96x96.jpg',
+  },
+  14: {
+    id: 14,
+    name: 'Atif Zaidy',
+    slug: 'atif_zaidy',
+    bio: 'Editorial reviewer at Inceptives Digital.',
+    avatar: 'https://nextincep.wpenginepowered.com/wp-content/uploads/2026/10/cropped-Atif-96x96.png',
   },
 }
 
@@ -96,8 +96,11 @@ function formatAuthorBioHtml(raw = '') {
 
 function normalizeArticleHtml(raw = '') {
   if (!raw) return ''
-  return raw.replace(
-    /<a\b([^>]*?)\bhref=(["'])https?:\/\/(?:www\.)?(?:inceptivesdigital\.com|nextincep\.wpenginepowered\.com)((?:\/[^"']*)?)\2([^>]*)>/gi,
+  return raw
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(
+      /<a\b([^>]*?)\bhref=(["'])https?:\/\/(?:www\.)?(?:inceptivesdigital\.com|nextincep\.wpenginepowered\.com)((?:\/[^"']*)?)\2([^>]*)>/gi,
     (full, before = '', quote, rawPath = '', after = '') => {
       const path = rawPath || '/'
       if (/^\/(?:wp-content|wp-json)\//i.test(path)) return full
@@ -340,7 +343,7 @@ export default function BlogDetailPage() {
                 const fullReviewer = {
                   id: revData.id,
                   name: decodeHtml(revData.name),
-                  slug: revData.slug || fallbackReviewer?.slug || '',
+                  slug: revData.slug || formatted.reviewer?.slug || '',
                   bio: revData.description || 'Editorial reviewer at Inceptives Digital.',
                   avatar:
                     revData.avatar_urls?.['96'] ||
@@ -602,14 +605,14 @@ export default function BlogDetailPage() {
           </div>
         </header>
         <div className="id-blog-wrap id-article-layout animate-pulse">
-          <div className="h-72 bg-[#f1f6f3] rounded-[14px]" />
-          <div className="space-y-4">
-            <div className="h-80 bg-[#f1f6f3] rounded-[16px]" />
+          <div className="id-left-sidebar h-72 bg-[#f1f6f3] rounded-[14px]" />
+          <div className="id-article-main space-y-4">
+            <div className="w-full aspect-[1024/474] bg-[#f1f6f3] rounded-[16px]" />
             <div className="h-4 w-full bg-[#f1f6f3] rounded" />
             <div className="h-4 w-11/12 bg-[#f1f6f3] rounded" />
             <div className="h-4 w-4/5 bg-[#f1f6f3] rounded" />
           </div>
-          <div className="h-64 bg-[#f1f6f3] rounded-[16px]" />
+          <div className="id-right-sidebar h-64 bg-[#f1f6f3] rounded-[16px]" />
         </div>
       </div>
     )

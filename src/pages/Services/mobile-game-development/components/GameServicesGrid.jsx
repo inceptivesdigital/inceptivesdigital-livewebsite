@@ -33,23 +33,23 @@ const SERVICES = [
 
 const STATS = [
   {
-    value: '150+',
-    label: 'Developers',
-    icon: '/assets/mobile-app/active-developer.svg',
-  },
-  {
-    value: '08+',
-    label: 'Years Experience',
+    value: '70+',
+    label: 'Apps Launched',
     icon: '/assets/mobile-app/apps-launch.svg',
   },
   {
-    value: '70+',
-    label: 'Clients Entertained',
+    value: '150+',
+    label: 'Active Developers',
+    icon: '/assets/mobile-app/active-developer.svg',
+  },
+  {
+    value: '3M+',
+    label: 'App Downloads',
     icon: '/assets/mobile-app/app-downloads.svg',
   },
   {
     value: '5.0',
-    label: 'Clutch Rating',
+    label: 'Rating On Clutch',
     icon: '/assets/mobile-app/rating.svg',
   },
 ]
@@ -57,14 +57,13 @@ const STATS = [
 export default function GameServicesGrid() {
   return (
     <>
-      <section className="py-16 sm:py-24 bg-[#0b0c0f] text-white">
+      <section className="py-16 sm:py-24 bg-[#0a0a0a] text-white">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
-          <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
-            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white tracking-tight leading-[1.2] mb-4">
-              Diverse Mobile Game Development{' '}
-              <span className="text-[#00CE44]">Services We Offer</span>
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 lg:gap-12 mb-12 sm:mb-16">
+            <h2 className="lg:w-[44%] text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white tracking-tight leading-[1.16] text-left">
+              Diverse Mobile Game Development Services We Offer
             </h2>
-            <p className="text-white/85 text-[15px] sm:text-[16px] leading-relaxed font-normal">
+            <p className="lg:w-[52%] text-white/85 text-[15px] sm:text-[16px] leading-relaxed font-normal text-left">
               We offer mobile game development services that are designed to support you at every stage of the process. We start with game prototyping while closely collaborating with you to make sure it aligns with your vision, then we advance to the full-scale development phase. From immersive AR/VR environments to 3D high-graphic games and simple 2D games for both iOS and Android, our team makes sure the game is secure, scalable, and most importantly, it performs up to the mark.
             </p>
           </div>
@@ -73,7 +72,7 @@ export default function GameServicesGrid() {
             {SERVICES.map((svc) => (
               <div
                 key={svc.title}
-                className="group p-7 sm:p-8 rounded-[20px] bg-[#16181d] border border-white/10 hover:border-[#00CE44]/60 transition-all duration-300 flex flex-col justify-start text-left h-full"
+                className="group p-7 sm:p-8 rounded-[16px] bg-[#1c1c1e] border border-transparent hover:border-[#00CE44]/60 transition-all duration-300 flex flex-col justify-start text-left h-full"
               >
                 <div className="w-14 h-14 mb-6 flex items-center justify-start shrink-0">
                   <img
@@ -95,8 +94,8 @@ export default function GameServicesGrid() {
         </div>
       </section>
 
-      {/* 4-Column Stats Bar (Same exact style as other Service pages) */}
-      <section className="py-14 sm:py-16 bg-[#18191d] border-y border-white/10">
+      {/* 4-Column Stats Bar */}
+      <section className="py-12 sm:py-14 bg-[#1c1c1e]">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 text-center">
             {STATS.map((s) => (

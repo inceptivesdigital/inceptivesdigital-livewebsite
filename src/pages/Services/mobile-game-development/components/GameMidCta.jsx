@@ -32,7 +32,7 @@ export default function GameMidCta() {
             <img
               src="/assets/mobile-game/mobile-game-sec6-right-img.webp"
               alt="Mobile Game Characters"
-              className="w-[220px] sm:w-[270px] lg:w-[300px] xl:w-[340px] h-auto object-contain select-none lg:-mt-16 z-20"
+              className="w-[220px] sm:w-[270px] lg:w-[300px] xl:w-[410px] h-auto object-contain select-none lg:-mt-16 z-20"
               loading="lazy"
               decoding="async"
             />

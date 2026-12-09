@@ -2,42 +2,34 @@ export default function FintechServicesGrid() {
   const services = [
     {
       title: 'Digital Banking App Development',
-      icon: '/assets/healthcare/Al-Chatbots-And-Virtual-Assistant-Apps.svg',
       desc: 'Custom digital banking platforms with secure transactions, user-friendly dashboards, and real-time data insights. Built for financial institutions that need reliable, compliant, and scalable digital banking infrastructure.',
     },
     {
       title: 'Mobile Payment App Development',
-      icon: '/assets/healthcare/mHealth-App-Development.svg',
       desc: 'Payment applications for peer-to-peer transfers, digital wallets, and QR-based payments. PCI DSS compliant, multi-currency capable, and built to handle high transaction volumes without performance degradation.',
     },
     {
       title: 'Lending and Credit Platforms',
-      icon: '/assets/healthcare/Electronic-Health-Record-Software.svg',
       desc: 'AI-powered credit scoring and automated loan approval systems that reduce manual processing and deliver faster, data-validated lending experiences. Built for banks and fintech startups modernising their lending operations.',
     },
     {
       title: 'Investment and Wealth Management Apps',
-      icon: '/assets/healthcare/Telemedicine-App-Development.svg',
       desc: 'Investment platforms with personalised dashboards, real-time market data, and automated portfolio insights. Built for users who need clarity and control over their financial decisions.',
     },
     {
       title: 'Insurtech App Development',
-      icon: '/assets/healthcare/Laboratory-Information-Management-Systems.svg',
       desc: 'Insurance applications that simplify policy management, claims processing, and renewals. Built for speed, transparency, and a smoother customer journey from application to settlement.',
     },
     {
       title: 'Blockchain-Based Fintech Solutions',
-      icon: '/assets/healthcare/Pharmacy-Management-App.svg',
       desc: 'Blockchain infrastructure for DeFi, international money transfers, and smart contract integration. Built for financial use cases where transparency, speed, and immutable transaction records are non-negotiable.',
     },
     {
       title: 'RegTech App Development',
-      icon: '/assets/healthcare/serivces6.svg',
       desc: 'Compliance and regulatory reporting solutions that monitor transactions, detect anomalies, and ensure ongoing regulatory alignment. Built for financial institutions managing complex and evolving compliance requirements.',
     },
     {
       title: 'Wealth Management App Development',
-      icon: '/assets/healthcare/Wearable-Health-Tech-Integration.svg',
       desc: 'Mobile wealth management applications with portfolio monitoring, market analysis, and AI-powered investment suggestions. Built for users who need intelligent, accessible financial guidance.',
     },
   ]
@@ -62,15 +54,6 @@ export default function FintechServicesGrid() {
               key={idx}
               className="bg-[#202020] rounded-[20px] p-7 flex flex-col justify-start border border-[#2B2B2B] hover:border-[#00CE44]/60 transition-all duration-300 text-left"
             >
-              <div className="w-12 h-12 flex items-center justify-start mb-5">
-                <img
-                  src={srv.icon}
-                  alt={srv.title}
-                  className="max-h-12 max-w-12 object-contain select-none"
-                  loading="lazy"
-                />
-              </div>
-
               <h3 className="text-xl font-bold text-[#00CE44] tracking-tight leading-snug mb-3">
                 {srv.title}
               </h3>

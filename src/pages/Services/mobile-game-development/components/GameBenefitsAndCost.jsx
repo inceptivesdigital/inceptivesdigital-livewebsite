@@ -103,8 +103,8 @@ export default function GameBenefitsAndCost() {
       <section className="py-16 sm:py-24 bg-[#000000] text-white">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
           <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
-            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white tracking-tight leading-[1.2] mb-4">
-              How Much Does <span className="text-[#00CE44]">Game Development Cost?</span>
+            <h2 className="text-2xl sm:text-3xl lg:text-[42px] font-extrabold text-white tracking-tight leading-[1.2] mb-4">
+              How Much Does Game Development Cost?
             </h2>
             <p className="text-white/90 text-[15px] sm:text-[16px] leading-relaxed font-normal max-w-3xl mx-auto">
               Our mobile game development services can cost between $50,000 and $200,000, depending on various factors, including game complexity, timeline, and team location. For an exact quote, you may need to contact our experts, who are available to assist you in this matter.
@@ -169,8 +169,9 @@ export default function GameBenefitsAndCost() {
 
       {/* Quote CTA Banner (Full-Width Vibrant Space Scene, Left-Aligned Copy) */}
       <section
-        className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#071574] text-white overflow-hidden"
+        className="relative w-full py-16 sm:py-20 lg:py-24 bg-black text-white overflow-hidden"
         style={{
+          backgroundColor: '#000000',
           backgroundImage: 'url("/assets/mobile-game/mobile-game-sec17-bg.webp")',
           backgroundPosition: 'right center',
           backgroundRepeat: 'no-repeat',
@@ -227,7 +228,7 @@ export default function GameBenefitsAndCost() {
       </section>
 
       {/* Team Up With The Best Mobile Game Development Studio */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-[#18191b] text-white">
+      <section className="py-16 sm:py-20 lg:py-24 bg-black text-white">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 text-left">

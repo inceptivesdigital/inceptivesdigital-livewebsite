@@ -31,7 +31,7 @@ export default function CompanyHero() {
 
   const stats = [
     { value: '70+', label: 'Apps Shipped' },
-    { value: '7', label: 'Locations' },
+    { value: '9', label: 'Locations' },
     { value: '150+', label: 'Developers' },
     { value: '7+', label: 'Years in Industry' },
   ]
@@ -90,15 +90,8 @@ export default function CompanyHero() {
 
   return (
     <section className="relative min-h-[90vh] lg:min-h-screen flex items-center pt-32 sm:pt-40 pb-20 bg-black overflow-hidden">
-      {/* Background Poster + Deferred Video for Fast LCP */}
+      {/* Deferred Video Background */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <img
-          src="/assets/about-us/image13.webp"
-          alt=""
-          fetchPriority="high"
-          decoding="sync"
-          className="w-full h-full object-cover opacity-30 scale-105 select-none pointer-events-none"
-        />
         {loadVideo && (
           <video
             ref={videoRef}

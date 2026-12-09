@@ -419,7 +419,7 @@ export default function Footer() {
         {/* Section 4: Copyright & Legal */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8e929b]">
           <div>
-            © 2026 IT Core Solutions LLC DBA Inceptives Digital. All Rights Reserved.
+            © {new Date().getFullYear()} IT Core Solutions LLC DBA Inceptives Digital. All Rights Reserved.
           </div>
 
           <div className="flex items-center gap-6">

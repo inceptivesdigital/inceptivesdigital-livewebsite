@@ -47,6 +47,12 @@
           addPreload('/assets/green-banner-shape.webp', '(min-width: 1024px)');
         } else if (routeHero[p]) {
           addPreload(routeHero[p]);
+        } else if (p.indexOf('/blog') === 0) {
+          var pc = document.createElement('link');
+          pc.rel = 'preconnect';
+          pc.href = 'https://nextincep.wpenginepowered.com';
+          pc.crossOrigin = 'anonymous';
+          document.head.appendChild(pc);
         }
       })();
     </script>

@@ -1,3 +1,5 @@
+import { BrainCircuit } from 'lucide-react'
+
 export default function FintechFeaturesGrid() {
   const features = [
     {
@@ -37,7 +39,7 @@ export default function FintechFeaturesGrid() {
     },
     {
       title: 'AI-Powered Personalisation',
-      icon: '/assets/fintech/integration-1.png',
+      IconComponent: BrainCircuit,
       desc: 'Machine learning models that deliver personalised investment recommendations, spending insights, and behaviour-based financial guidance. Intelligence that improves with every user interaction.',
     },
     {
@@ -72,12 +74,16 @@ export default function FintechFeaturesGrid() {
               className="bg-[#202020] rounded-[20px] p-6 flex flex-col justify-start border border-[#2B2B2B] hover:border-[#00CE44]/60 transition-all duration-300 text-left"
             >
               <div className="w-12 h-12 rounded-xl bg-white/95 p-2 flex items-center justify-center mb-5">
-                <img
-                  src={feat.icon}
-                  alt={feat.title}
-                  className="max-h-8 max-w-8 object-contain select-none"
-                  loading="lazy"
-                />
+                {feat.IconComponent ? (
+                  <feat.IconComponent className="w-7 h-7 text-black" strokeWidth={2} />
+                ) : (
+                  <img
+                    src={feat.icon}
+                    alt={feat.title}
+                    className="max-h-8 max-w-8 object-contain select-none"
+                    loading="lazy"
+                  />
+                )}
               </div>
 
               <h3 className="text-lg font-bold text-[#00CE44] tracking-tight leading-snug mb-2.5">

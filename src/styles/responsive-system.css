@@ -52,9 +52,9 @@ header button[class*="bg-[#00CE44]"] {
   }
 }
 
-html body main > section:first-child:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh),
-html body main > div:first-child > section:first-of-type:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh),
-html body main > div:first-child > div:first-child > section:first-of-type:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh) {
+html body main > section:first-child:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not(.game-hero-1355),
+html body main > div:first-child > section:first-of-type:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not(.game-hero-1355),
+html body main > div:first-child > div:first-child > section:first-of-type:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not(.game-hero-1355) {
   box-sizing: border-box !important;
   min-height: 100vh !important;
   min-height: 100svh !important;
@@ -111,6 +111,14 @@ html body main section.compact-hero-50dvh {
     min-height: 50dvh !important;
     padding-top: 108px !important;
     padding-bottom: 36px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html body main section.game-hero-1355 {
+    box-sizing: border-box !important;
+    min-height: 1355px !important;
+    padding-top: var(--hero-header-clearance) !important;
   }
 }
 
