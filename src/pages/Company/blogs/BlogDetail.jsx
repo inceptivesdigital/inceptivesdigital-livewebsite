@@ -4,6 +4,9 @@ import { getCachedPost, setCachedPost } from '../../../utils/wpCache'
 import './blog-inner-template.css'
 
 const WP_API_BASE = 'https://nextincep.wpenginepowered.com/wp-json/wp/v2'
+const WP_SLUG_ALIASES = {
+  'how-to-hire-mobile-app-developers': 'how-to-hire-a-mobile-app-development-company',
+}
 
 const KNOWN_REVIEWERS = {
   6: {
@@ -297,12 +300,19 @@ export default function BlogDetailPage() {
 
       try {
         let data
+        const wpSlug = WP_SLUG_ALIASES[slug]
         try {
           const res = await fetch(
             `${WP_API_BASE}/posts?slug=${encodeURIComponent(slug)}&_embed=1`
           )
           if (!res.ok) throw new Error(`Status ${res.status}`)
           data = await res.json()
+          if ((!Array.isArray(data) || data.length === 0) && wpSlug) {
+            const aliasRes = await fetch(
+              `${WP_API_BASE}/posts?slug=${encodeURIComponent(wpSlug)}&_embed=1`
+            )
+            if (aliasRes.ok) data = await aliasRes.json()
+          }
         } catch {
           // Fallback to same-origin SSR JSON endpoint if WP Engine caches wrong CORS origin
           const fallbackRes = await fetch(

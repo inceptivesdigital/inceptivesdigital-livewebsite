@@ -135,7 +135,7 @@ const TECH_STACK_CATEGORIES = [
       { name: 'Next.js', icon: '/assets/web-app/next-js.jpg' },
       { name: 'TypeScript', icon: '/assets/mobile-app/typescript.jpg' },
       { name: 'JavaScript', icon: '/assets/mobile-app/javascript.png' },
-      { name: 'Flutter', icon: '/assets/mobile-app/flutter.png' },
+      { name: 'Flutter', icon: '/assets/mobile-app/tech/flutter.svg' },
     ],
   },
   {
@@ -411,7 +411,6 @@ const WEB_DEV_FAQS = [
 export default function WebDevelopmentPage() {
   const [activeStep, setActiveStep] = useState(0)
   const carouselRef = useRef(null)
-  const pricingCarouselRef = useRef(null)
 
   useEffect(() => {
     const seoTitle = 'Web Development Services | Website Design & Development'
@@ -449,15 +448,6 @@ export default function WebDevelopmentPage() {
     if (!carouselRef.current) return
     const offset = dir === 'next' ? 380 : -380
     carouselRef.current.scrollBy({ left: offset, behavior: 'smooth' })
-  }
-
-  const scrollPricing = (dir) => {
-    if (!pricingCarouselRef.current) return
-    const width = pricingCarouselRef.current.clientWidth || 1000
-    pricingCarouselRef.current.scrollBy({
-      left: dir === 'next' ? width : -width,
-      behavior: 'smooth',
-    })
   }
 
   return (
@@ -532,52 +522,71 @@ export default function WebDevelopmentPage() {
       {/* 3. Services Carousel (8 Cards) */}
       <section className="py-16 sm:py-24 bg-[#1d1d1d]">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
-            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white tracking-tight leading-[1.2] max-w-3xl">
-              Web Development Services That Help You Compete and Grow Online
-            </h2>
-            <div className="flex items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => scrollCarousel('prev')}
-                aria-label="Previous service"
-                className="w-11 h-11 rounded-full border border-white/25 bg-[#151515] hover:border-[#00CE44] hover:text-[#00CE44] flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollCarousel('next')}
-                aria-label="Next service"
-                className="w-11 h-11 rounded-full border border-white/25 bg-[#151515] hover:border-[#00CE44] hover:text-[#00CE44] flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
+          <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white text-center tracking-tight leading-[1.2] mb-10 sm:mb-14 max-w-4xl mx-auto">
+            Web Development Services That Help You Compete and Grow Online
+          </h2>
+
+          <div className="relative flex items-center gap-2 sm:gap-4">
+            <button
+              type="button"
+              onClick={() => scrollCarousel('prev')}
+              aria-label="Previous service"
+              className="hidden sm:flex w-10 h-10 shrink-0 items-center justify-center text-[#00CE44] hover:opacity-80 transition-opacity cursor-pointer"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+
+            <div
+              ref={carouselRef}
+              className="flex gap-5 sm:gap-6 overflow-x-auto pb-4 snap-x snap-mandatory flex-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {SERVICES_CAROUSEL.map((item) => (
+                <div
+                  key={item.title}
+                  className="w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start bg-[#1c1c1e] rounded-[16px] p-6 sm:p-7 flex flex-col justify-start shrink-0 text-left"
+                >
+                  <h3 className="text-xl font-bold text-[#00CE44] mb-3">{item.title}</h3>
+                  <p className="text-white/85 text-sm leading-relaxed font-normal">{item.desc}</p>
+                </div>
+              ))}
             </div>
+
+            <button
+              type="button"
+              onClick={() => scrollCarousel('next')}
+              aria-label="Next service"
+              className="hidden sm:flex w-10 h-10 shrink-0 items-center justify-center text-[#00CE44] hover:opacity-80 transition-opacity cursor-pointer"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
           </div>
 
-          <div
-            ref={carouselRef}
-            className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-none"
-          >
-            {SERVICES_CAROUSEL.map((item) => (
-              <div
-                key={item.title}
-                className="min-w-[300px] sm:min-w-[350px] max-w-[370px] snap-start bg-[#16171a] border border-white/10 rounded-[16px] p-6 sm:p-7 flex flex-col justify-start shrink-0"
-              >
-                <h3 className="text-xl font-bold text-[#00CE44] mb-3">{item.title}</h3>
-                <p className="text-white/85 text-sm leading-relaxed font-normal">{item.desc}</p>
-              </div>
-            ))}
+          <div className="flex sm:hidden items-center justify-center gap-4 mt-4">
+            <button
+              type="button"
+              onClick={() => scrollCarousel('prev')}
+              aria-label="Previous service"
+              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-[#00CE44] cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollCarousel('next')}
+              aria-label="Next service"
+              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-[#00CE44] cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
           </div>
         </div>
       </section>
 
       {/* 4. Performance & Conversions (2x2 Grid) */}
-      <section className="py-16 sm:py-24 bg-[#000000] border-t border-white/10">
+      <section className="py-16 sm:py-24 bg-[#000000]">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
           <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white tracking-tight leading-[1.2] mb-4">
+            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#00CE44] tracking-tight leading-[1.2] mb-4">
               Custom Web Development Solutions for Performance and Conversions
             </h2>
             <p className="text-white/85 text-[15px] sm:text-base leading-relaxed font-normal">
@@ -591,7 +600,7 @@ export default function WebDevelopmentPage() {
               return (
                 <div
                   key={item.title}
-                  className="bg-[#18191d] border border-white/10 rounded-[16px] p-7 sm:p-8"
+                  className="bg-[#1c1c1e] rounded-[16px] p-7 sm:p-8 text-left"
                 >
                   <Icon className="w-10 h-10 mb-5" />
                   <h3 className="text-xl font-bold text-[#00CE44] mb-3">{item.title}</h3>
@@ -618,24 +627,25 @@ export default function WebDevelopmentPage() {
         </div>
       </section>
 
-      {/* 5. Enterprise-Grade Architecture (01, 02, 03) */}
-      <section className="py-16 sm:py-24 bg-[#1E1E1E]">
+      {/* 5. Enterprise-Grade Architecture (01, 02, 03 — Clean Open Columns) */}
+      <section className="py-16 sm:py-24 bg-[#1a1a1a]">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
-          <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white text-center tracking-tight leading-[1.2] mb-12 sm:mb-16 max-w-3xl mx-auto">
-            Enterprise-Grade Architecture by Our Company Web Development
+          <h2 className="text-2xl sm:text-3xl lg:text-[42px] font-bold text-white text-center tracking-tight leading-[1.2] mb-12 sm:mb-16 max-w-3xl mx-auto">
+            <span className="text-[#00CE44] block">Enterprise-Grade</span>
+            Architecture by Our Company Web Development
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
             {ARCHITECTURE_PILLARS.map((pillar) => (
               <div
                 key={pillar.num}
-                className="bg-[#16171a] border border-white/10 rounded-[16px] p-7 sm:p-8 flex flex-col items-center text-center"
+                className="flex flex-col items-center text-center px-2"
               >
-                <div className="w-12 h-12 rounded-full border-2 border-[#00CE44] text-[#00CE44] font-bold text-base flex items-center justify-center mb-5">
+                <div className="w-14 h-14 rounded-full border border-white/25 text-white font-bold text-lg flex items-center justify-center mb-5">
                   {pillar.num}
                 </div>
-                <h3 className="text-xl font-bold text-[#00CE44] mb-3">{pillar.title}</h3>
-                <p className="text-white/85 text-sm sm:text-[15px] leading-relaxed font-normal">
+                <h3 className="text-xl font-bold text-white mb-3">{pillar.title}</h3>
+                <p className="text-white/80 text-sm sm:text-[15px] leading-relaxed font-normal max-w-sm">
                   {pillar.desc}
                 </p>
               </div>
@@ -759,7 +769,8 @@ export default function WebDevelopmentPage() {
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
           <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
             <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white tracking-tight leading-[1.2] mb-4">
-              Why Choose Inceptives Digital as Your Web Development Company?
+              Why Choose Inceptives Digital as Your{' '}
+              <span className="text-[#00CE44]">Web Development Company?</span>
             </h2>
             <p className="text-white/85 text-[15px] sm:text-base leading-relaxed font-normal">
               Selecting a web development company is a critical precursor to building a strong and future-proof online identity. At Inceptives Digital, we value the definition of &ldquo;solution.&rdquo; We build solutions with the right technical expertise, modern design, and business growth.
@@ -767,84 +778,79 @@ export default function WebDevelopmentPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {WHY_CHOOSE.map((card) => (
-              <div
-                key={card.title}
-                className="bg-[#222222] border border-white/10 rounded-[16px] p-7"
-              >
-                <h3 className="text-lg sm:text-xl font-bold text-[#00CE44] mb-3">{card.title}</h3>
-                <p className="text-white/85 text-sm leading-relaxed font-normal">{card.desc}</p>
-              </div>
-            ))}
+            {WHY_CHOOSE.map((card, idx) => {
+              const isHighlighted = idx === 4
+              return (
+                <div
+                  key={card.title}
+                  className={`rounded-[16px] p-7 text-center flex flex-col justify-center ${
+                    isHighlighted
+                      ? 'bg-[#00CE44] text-black'
+                      : 'bg-[#1c1c1e] text-white'
+                  }`}
+                >
+                  <h3
+                    className={`text-lg sm:text-xl font-bold mb-3 ${
+                      isHighlighted ? 'text-black' : 'text-[#00CE44]'
+                    }`}
+                  >
+                    {card.title}
+                  </h3>
+                  <p
+                    className={`text-sm leading-relaxed font-normal ${
+                      isHighlighted ? 'text-black/90' : 'text-white/85'
+                    }`}
+                  >
+                    {card.desc}
+                  </p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
 
-      {/* 12. Flexible Web Development Service Costs (Horizontal Slider with Arrows) */}
-      <section className="py-16 sm:py-24 bg-[#1d1d1d]">
+      {/* 12. Web Development Cost Breakdown (4 Top + 3 Centered Bottom, Responsive) */}
+      <section className="py-16 sm:py-24 bg-[#000000]">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:max-w-[1440px] 2xl:max-w-[1600px]">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
-            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white tracking-tight leading-[1.2] max-w-3xl">
-              Our Flexible <span className="text-[#00CE44]">Web Development</span> Service Costs
-            </h2>
-            <div className="flex items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => scrollPricing('prev')}
-                aria-label="Previous pricing tier"
-                className="w-11 h-11 rounded-full border border-white/25 bg-[#151515] hover:border-[#00CE44] hover:text-[#00CE44] flex items-center justify-center transition-colors cursor-pointer"
+          <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white text-center tracking-tight leading-[1.2] mb-12 sm:mb-14">
+            Our Flexible Web Development Service Costs
+          </h2>
+
+          <div className="flex flex-wrap justify-center gap-6">
+            {PRICING_TIERS.map((tier) => (
+              <div
+                key={tier.title}
+                className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] p-6 sm:p-7 rounded-[20px] bg-[#242424] border border-white/15 text-left flex flex-col justify-start"
               >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollPricing('next')}
-                aria-label="Next pricing tier"
-                className="w-11 h-11 rounded-full border border-white/25 bg-[#151515] hover:border-[#00CE44] hover:text-[#00CE44] flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
+                <h3 className="text-lg sm:text-xl font-bold text-[#00CE44] pb-4 mb-4 border-b border-white/15">
+                  {tier.title}
+                </h3>
 
-          <div
-            ref={pricingCarouselRef}
-            className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {PRICING_TIERS.map((tier) => {
-              const features = tier.included.split(/,\s*(?:and\s+)?/i)
-              return (
-                <div
-                  key={tier.title}
-                  className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] snap-start shrink-0 p-8 sm:p-9 rounded-[20px] bg-[#242424] text-left flex flex-col justify-start border-0 shadow-none"
-                >
-                  <h3 className="text-xl sm:text-2xl font-bold text-white pb-5 mb-5 border-b border-white/25">
-                    {tier.title}
-                  </h3>
-
-                  <div className="pb-5 mb-5 border-b border-white/25">
-                    <div className="text-lg sm:text-xl lg:text-[22px] font-bold text-[#00CE44] tracking-tight">
-                      {tier.cost}
-                    </div>
-                  </div>
-
-                  <div className="pb-5 mb-5 border-b border-white/25">
-                    <h4 className="text-sm sm:text-base font-bold text-white leading-snug">
-                      Best For: <span className="font-normal text-white/85">{tier.bestFor}</span>
-                    </h4>
-                  </div>
-
-                  <ul className="space-y-2.5 text-white/90 text-xs sm:text-sm leading-relaxed">
-                    {features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00CE44] mt-2 shrink-0" />
-                        <span>{feat.charAt(0).toUpperCase() + feat.slice(1)}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="pb-4 mb-4 border-b border-white/15">
+                  <div className="text-xs sm:text-sm font-bold text-white mb-1">Includes:</div>
+                  <p className="text-white/80 text-xs sm:text-sm leading-relaxed">
+                    {tier.included}
+                  </p>
                 </div>
-              )
-            })}
+
+                <div className="pb-4 mb-4 border-b border-white/15">
+                  <div className="text-xs sm:text-sm font-bold text-white mb-1">Best For:</div>
+                  <p className="text-white/80 text-xs sm:text-sm leading-relaxed">
+                    {tier.bestFor}
+                  </p>
+                </div>
+
+                <div className="mt-auto">
+                  <div className="text-xs sm:text-sm font-bold text-white mb-1">
+                    Estimated Cost (USD):
+                  </div>
+                  <div className="text-lg sm:text-xl font-bold text-[#00CE44] tracking-tight">
+                    {tier.cost}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

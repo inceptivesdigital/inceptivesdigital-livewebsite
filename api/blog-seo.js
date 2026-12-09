@@ -418,7 +418,10 @@ export default async function handler(req, res) {
       }
     }
 
-    const posts = await fetchWpJson(`/posts?slug=${encodeURIComponent(slug)}&_embed=1`)
+    let posts = await fetchWpJson(`/posts?slug=${encodeURIComponent(slug)}&_embed=1`)
+    if ((!Array.isArray(posts) || posts.length === 0) && slug === 'how-to-hire-mobile-app-developers') {
+      posts = await fetchWpJson(`/posts?slug=${encodeURIComponent('how-to-hire-a-mobile-app-development-company')}&_embed=1`)
+    }
     const post = Array.isArray(posts) ? posts[0] : null
 
     if (isJsonRequest) {
