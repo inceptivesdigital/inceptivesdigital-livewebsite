@@ -555,7 +555,7 @@
   line-height: 1.25 !important;
   color: #ffffff !important;
   margin: 0 0 12px !important;
-  font-weight: 700;
+  font-weight: 500 !important;
 }
 
 .id-blog .id-cta-card p,
@@ -578,7 +578,7 @@
   gap: 10px;
   width: 100%;
   font-size: 13px !important;
-  font-weight: 700 !important;
+  font-weight: 500 !important;
   text-decoration: none !important;
   transition: background 0.2s ease, color 0.2s ease;
 }

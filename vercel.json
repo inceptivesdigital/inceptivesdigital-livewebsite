@@ -47,6 +47,16 @@
       "source": "/blog/5-cross-platform-frameworks-for-mobile-app-development/",
       "destination": "/blog/cross-platform-frameworks-for-mobile-app-development",
       "permanent": true
+    },
+    {
+      "source": "/blog/how-to-hire-a-mobile-app-development-company",
+      "destination": "/blog/how-to-hire-mobile-app-developers",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-hire-a-mobile-app-development-company/",
+      "destination": "/blog/how-to-hire-mobile-app-developers",
+      "permanent": true
     }
   ],
   "headers": [

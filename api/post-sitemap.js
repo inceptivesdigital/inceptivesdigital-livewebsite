@@ -4,6 +4,9 @@ import path from 'node:path'
 const SITE_URL = 'https://inceptivesdigital.com'
 const WP_API_BASE = 'https://nextincep.wpenginepowered.com/wp-json/wp/v2'
 const WP_TIMEOUT_MS = 6000
+const SLUG_REDIRECTS = {
+  'how-to-hire-a-mobile-app-development-company': 'how-to-hire-mobile-app-developers',
+}
 
 function escapeXml(str = '') {
   return String(str)
@@ -67,7 +70,8 @@ export default async function handler(req, res) {
     const seen = new Set()
     const entries = []
     for (const p of posts) {
-      const slug = String(p?.slug || '').trim().replace(/^\/+|\/+$/g, '')
+      const rawSlug = String(p?.slug || '').trim().replace(/^\/+|\/+$/g, '')
+      const slug = SLUG_REDIRECTS[rawSlug] || rawSlug
       if (!slug || seen.has(slug)) continue
       seen.add(slug)
       const loc = escapeXml(`${SITE_URL}/blog/${slug}`)

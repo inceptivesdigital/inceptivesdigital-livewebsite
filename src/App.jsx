@@ -465,6 +465,7 @@ export default function App() {
             <Route path="/blog" element={<Blogs />} />
             <Route path="/blog/10-healthcare-app-startup-ideas" element={<Navigate to="/blog/healthcare-app-startup-ideas" replace />} />
             <Route path="/blog/5-cross-platform-frameworks-for-mobile-app-development" element={<Navigate to="/blog/cross-platform-frameworks-for-mobile-app-development" replace />} />
+            <Route path="/blog/how-to-hire-a-mobile-app-development-company" element={<Navigate to="/blog/how-to-hire-mobile-app-developers" replace />} />
             <Route path="/blog/:slug" element={<BlogDetail />} />
             <Route path="/blogs/:slug" element={<BlogDetail />} />
             <Route path="/category/:slug" element={<CategoryPage />} />
