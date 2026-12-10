@@ -52,9 +52,9 @@ header button[class*="bg-[#00CE44]"] {
   }
 }
 
-html body main > section:first-child:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not(.game-hero-1355),
-html body main > div:first-child > section:first-of-type:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not(.game-hero-1355),
-html body main > div:first-child > div:first-child > section:first-of-type:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not(.game-hero-1355) {
+html body main > section:first-child:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not(.game-hero-1355):not(.hero-auto-height),
+html body main > div:first-child > section:first-of-type:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not(.game-hero-1355):not(.hero-auto-height),
+html body main > div:first-child > div:first-child > section:first-of-type:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not(.game-hero-1355):not(.hero-auto-height) {
   box-sizing: border-box !important;
   min-height: 100vh !important;
   min-height: 100svh !important;
@@ -70,8 +70,8 @@ html body main > div:first-child > div:first-child > section:first-of-type:not(.
 }
 
 /* Vertically center non-flex hero sections cleanly inside the 100vh frame */
-html body main > section:first-child:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not([class*="flex"]),
-html body main > div:first-child > section:first-of-type:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not([class*="flex"]) {
+html body main > section:first-child:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not(.hero-auto-height):not([class*="flex"]),
+html body main > div:first-child > section:first-of-type:not(.idap-wrap):not(.category-archive-section):not(.compact-hero-45dvh):not(.compact-hero-50dvh):not(.hero-auto-height):not([class*="flex"]) {
   display: flex;
   flex-direction: column;
   justify-content: center;

@@ -84,19 +84,19 @@ export default function AutomationIndustries() {
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-4xl text-center sm:mb-16">
           <h2 className="mb-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[40px]">
-            Industries Where Our AI Automation Services Deliver Operational Impact
+            Industries Where Our <span className="text-[#00CE44]">AI Automation Services</span> Deliver Operational Impact
           </h2>
           <p className="text-[15px] leading-relaxed text-white/80 sm:text-[17px]">
             Every industry has unique processes, data flows, and operational bottlenecks. We build automation for the specific context.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-px overflow-hidden border border-[#26282d] bg-[#26282d] shadow-2xl sm:grid-cols-2 lg:grid-cols-3 items-stretch auto-rows-fr">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch auto-rows-fr">
           {industries.map(({ icon, alt, title, items }) => (
             <article
               key={title}
-              className="group flex h-full min-h-[300px] flex-col justify-start bg-[#18191d] p-6 transition-all duration-300 hover:bg-[#00CE44] sm:p-7 lg:min-h-[330px] xl:p-8"
+              className="group flex h-full flex-col justify-start rounded-2xl border border-white/10 bg-[#18191d] p-6 transition-all duration-300 hover:bg-[#00CE44] sm:p-7"
             >
-              <div className="mb-6 flex h-[35px] w-[35px] shrink-0 items-center justify-start sm:mb-8">
+              <div className="mb-5 flex h-[35px] w-[35px] shrink-0 items-center justify-start">
                 <img
                   src={icon}
                   alt={alt}
@@ -104,7 +104,7 @@ export default function AutomationIndustries() {
                   loading="lazy"
                 />
               </div>
-              <h3 className="mb-3 text-[22px] font-bold leading-tight text-[#00CE44] transition-colors duration-300 group-hover:text-black sm:text-[25px]">
+              <h3 className="mb-3 text-[20px] font-bold leading-tight text-[#00CE44] transition-colors duration-300 group-hover:text-black sm:text-[22px]">
                 {title}
               </h3>
               <ul className="space-y-2">

@@ -411,7 +411,7 @@ export default function Portfolio() {
 
       {/* Section 1: Hero Banner */}
       <section
-        className="relative w-full min-h-[520px] sm:min-h-[580px] lg:min-h-[625px] flex items-center justify-center pt-32 sm:pt-36 lg:pt-40 pb-16 sm:pb-20 bg-[#151515]"
+        className="hero-auto-height relative w-full min-h-[520px] sm:min-h-[580px] lg:min-h-[625px] flex items-center justify-center pt-32 sm:pt-36 lg:pt-40 pb-16 sm:pb-20 bg-[#151515]"
         style={{
           backgroundImage: 'url("/assets/portfolio/case-banner.png")',
           backgroundPosition: 'center center',

@@ -1,5 +1,3 @@
-import { useState } from 'react'
-import { Activity, Bot, GitBranch, Network, Search, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const steps = [
@@ -108,67 +106,35 @@ const steps = [
 ]
 
 export default function RpaProcess() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const activeStep = steps[activeIndex]
-  const ActiveIcon = activeStep.icon
-
   return (
-    <section className="bg-[#111214] py-16 text-white sm:py-24">
+    <section className="bg-[#0d0e11] py-16 text-white sm:py-24">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 md:px-16 lg:px-20">
         <div className="mx-auto mb-12 max-w-4xl text-center sm:mb-14">
-          <h2 className="mb-4 text-[28px] font-semibold leading-tight tracking-tight sm:text-[36px] lg:text-[40px]">
-            How Our RPA Development Company Builds and Deploys Workflow Automation Systems
+          <h2 className="mb-4 text-[28px] font-bold leading-tight tracking-tight sm:text-[36px] lg:text-[40px]">
+            How Our <span className="text-[#00CE44]">RPA Development Company</span> Builds and Deploys Workflow Automation Systems
           </h2>
           <p className="text-[15px] leading-relaxed text-white/80 sm:text-[17px]">
             Every step exists because skipping it produces an automation that breaks under real operational conditions.
           </p>
         </div>
-        <div role="tablist" aria-label="RPA development stages" className="mb-8 grid grid-cols-2 gap-6 sm:grid-cols-3 xl:grid-cols-6">
-          {steps.map(({ icon: Icon, tab }, index) => {
-            const isActive = activeIndex === index
-            return (
-              <button
-                key={tab}
-                id={`rpa-process-tab-${index}`}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-controls="rpa-process-panel"
-                onClick={() => setActiveIndex(index)}
-                className="group flex min-w-0 flex-col items-center gap-3 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00CE44]"
-              >
-                <span
-                  className={`relative flex h-16 w-16 items-center justify-center rounded-full transition-colors sm:h-[76px] sm:w-[76px] ${
-                    isActive ? 'bg-[#00CE44] text-black ring-4 ring-[#00CE44]/25' : 'bg-[#2b2c30] text-[#00CE44]'
-                  }`}
-                >
-                  <Icon className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={2} aria-hidden="true" />
-                  <span className="absolute -right-2 top-1 flex h-7 min-w-10 items-center justify-center rounded-full border border-[#00CE44] bg-black px-2 text-[11px] font-bold text-white">
-                    {String(index + 1).padStart(2, '0')}.
-                  </span>
-                </span>
-                <span className={`text-sm leading-snug sm:text-base ${isActive ? 'font-semibold text-white' : 'text-white/60 group-hover:text-white'}`}>
-                  {tab}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-        <div
-          id="rpa-process-panel"
-          role="tabpanel"
-          aria-labelledby={`rpa-process-tab-${activeIndex}`}
-          className="min-h-[205px] rounded-2xl bg-[#303033] p-7 sm:p-10 lg:flex lg:items-center lg:gap-7 lg:px-12"
-        >
-          <div className="mb-5 flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#00CE44] text-black ring-4 ring-[#00CE44]/20 lg:mb-0">
-            <ActiveIcon className="h-9 w-9" strokeWidth={2} aria-hidden="true" />
-          </div>
-          <div>
-            <h3 className="mb-3 text-xl font-bold leading-tight text-[#00CE44] sm:text-2xl">
-              {activeIndex + 1}. {activeStep.title}
-            </h3>
-            <p className="max-w-5xl text-sm leading-relaxed text-white/90 sm:text-base">{activeStep.description}</p>
-          </div>
+
+        <div className="flex flex-wrap justify-center gap-5">
+          {steps.map(({ title, description }, index) => (
+            <article
+              key={title}
+              className="w-full rounded-2xl border border-white/10 bg-[#18191d] p-6 sm:p-8 md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.835rem)]"
+            >
+              <div className="mb-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                {String(index + 1).padStart(2, '0')}.
+              </div>
+              <h3 className="mb-3 text-lg font-bold leading-snug text-[#00CE44] sm:text-xl">
+                {title}
+              </h3>
+              <p className="text-sm leading-relaxed text-white/75 sm:text-[15px]">
+                {description}
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

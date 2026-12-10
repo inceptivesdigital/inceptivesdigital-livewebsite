@@ -1,9 +1,8 @@
-import { Activity, FileText, Network, ShieldCheck, Timer, TrendingUp } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const problems = [
   {
-    icon: FileText,
+    icon: '/assets/ai-development/problems/repetitive-tasks.png',
     title: 'High-Volume Repetitive Tasks',
     description: (
       <>
@@ -19,7 +18,7 @@ const problems = [
     ),
   },
   {
-    icon: Timer,
+    icon: '/assets/ai-development/problems/slow-decision.png',
     title: 'Slow Decision-Making',
     description: (
       <>
@@ -34,13 +33,13 @@ const problems = [
     ),
   },
   {
-    icon: ShieldCheck,
+    icon: '/assets/ai-development/problems/human-error.png',
     title: 'Human Error in Critical Processes',
     description:
       'Manual processes introduce inconsistency and error into workflows where accuracy is non-negotiable. Payroll, compliance, and financial operations cannot afford mistakes.',
   },
   {
-    icon: TrendingUp,
+    icon: '/assets/ai-development/problems/scale-operations.png',
     title: 'Inability to Scale Operations',
     description: (
       <>
@@ -56,7 +55,7 @@ const problems = [
     ),
   },
   {
-    icon: Network,
+    icon: '/assets/ai-development/problems/disconnected-systems.png',
     title: 'Disconnected Systems and Data Silos',
     description: (
       <>
@@ -72,7 +71,7 @@ const problems = [
     ),
   },
   {
-    icon: Activity,
+    icon: '/assets/ai-development/problems/slow-exceptions.png',
     title: 'Slow Response to Exceptions',
     description:
       'Exceptions and edge cases that require human attention get buried in queues. AI automation identifies, routes, and escalates exceptions in real time without manual triage.',
@@ -81,21 +80,21 @@ const problems = [
 
 export default function AutomationProblems() {
   return (
-    <section className="bg-[#0d0e11] py-16 text-white sm:py-24">
+    <section className="bg-[#1d1d1d] py-16 text-white sm:py-24">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 md:px-16 lg:px-20">
         <div className="mx-auto mb-12 max-w-4xl text-center sm:mb-16">
           <h2 className="mb-4 text-[28px] font-bold leading-tight tracking-tight sm:text-[36px] lg:text-[40px]">
-            Business Problems We Solve With AI Automation
+            Business Problems We Solve With <span className="text-[#00CE44]">AI Automation</span>
           </h2>
           <p className="text-[15px] leading-relaxed text-white/80 sm:text-[17px]">
             Every problem below is a process that currently depends on manual effort to function. AI automation removes that dependency.
           </p>
         </div>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {problems.map(({ icon: Icon, title, description }) => (
-            <article key={title} className="rounded-2xl border border-white/5 bg-[#191a1e] p-6 sm:p-7">
-              <Icon className="mb-5 h-9 w-9 text-[#00CE44]" strokeWidth={1.7} aria-hidden="true" />
-              <h3 className="mb-3 text-lg font-bold leading-tight text-white sm:text-xl">{title}</h3>
+          {problems.map(({ icon, title, description }) => (
+            <article key={title} className="rounded-2xl border border-white/10 bg-[#121316] p-6 sm:p-7">
+              <img src={icon} alt="" aria-hidden="true" loading="lazy" className="mb-5 h-9 w-9 object-contain" />
+              <h3 className="mb-3 text-lg font-bold leading-tight text-[#00CE44] sm:text-xl">{title}</h3>
               <p className="text-sm leading-relaxed text-white/75 sm:text-[15px]">{description}</p>
             </article>
           ))}

@@ -157,7 +157,7 @@ export default function StateOfTheArtChiropractic() {
   return (
     <div className="case-study-page w-full bg-[#151515] text-white overflow-x-hidden">
       {/* 1. HERO SECTION */}
-      <section className="w-full bg-[#151515] pt-32 sm:pt-36 lg:pt-44 pb-0">
+      <section className="hero-auto-height w-full bg-[#151515] pt-32 sm:pt-36 lg:pt-44 pb-0">
         <div className="w-full max-w-[1220px] mx-auto px-6 sm:px-8 flex flex-col items-center text-center">
           {/* Flanked Green Title Row */}
           <div className="w-full flex items-center justify-center gap-4 sm:gap-8 mb-6 sm:mb-8">
@@ -456,7 +456,7 @@ export default function StateOfTheArtChiropractic() {
                 <div className="text-[42px] sm:text-[52px] lg:text-[60px] font-semibold text-[#00CE44] leading-none mb-3">
                   {stat.value}
                 </div>
-                <div className="text-[#6B7280] text-[13px] sm:text-[15px] tracking-wider uppercase font-normal max-w-[260px]">
+                <div className="text-white text-[13px] sm:text-[15px] tracking-wider uppercase font-normal max-w-[260px]">
                   {stat.label}
                 </div>
               </div>
@@ -475,7 +475,7 @@ export default function StateOfTheArtChiropractic() {
                 <div className="text-[42px] sm:text-[52px] lg:text-[60px] font-semibold text-[#00CE44] leading-none mb-3">
                   {stat.value}
                 </div>
-                <div className="text-[#6B7280] text-[13px] sm:text-[15px] tracking-wider uppercase font-normal max-w-[260px]">
+                <div className="text-white text-[13px] sm:text-[15px] tracking-wider uppercase font-normal max-w-[260px]">
                   {stat.label}
                 </div>
               </div>

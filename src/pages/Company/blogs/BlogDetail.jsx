@@ -117,12 +117,15 @@ function normalizeArticleHtml(raw = '') {
   )
 }
 
-function applyYoastSeoToHead(p, formatted) {
+function applyYoastSeoToHead(p, formatted, routeSlug = '') {
   const yoast = p.yoast_head_json || {}
   const seoTitle = decodeHtml(yoast.title || `${formatted.title} | Inceptives Digital`)
   const rawExcerpt = decodeHtml((p.excerpt?.rendered || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
   const seoDesc = decodeHtml(yoast.description || yoast.og_description || rawExcerpt)
-  const canonical = normalizeSiteUrl(yoast.canonical || p.link, formatted.slug)
+  const canonical =
+    routeSlug && WP_SLUG_ALIASES[routeSlug]
+      ? `https://inceptivesdigital.com/blog/${routeSlug}`
+      : normalizeSiteUrl(yoast.canonical || p.link, routeSlug || formatted.slug)
   const ogImgObj = Array.isArray(yoast.og_image) && yoast.og_image[0] ? yoast.og_image[0] : null
   const ogImage = ogImgObj?.url || formatted.image || '/assets/ID-logo.jpg'
   const ogWidth = ogImgObj?.width || '1200'
@@ -175,7 +178,14 @@ function applyYoastSeoToHead(p, formatted) {
       schemaEl.type = 'application/ld+json'
       document.head.appendChild(schemaEl)
     }
-    schemaEl.textContent = JSON.stringify(yoast.schema)
+    let schemaStr = JSON.stringify(yoast.schema).replace(
+      /https?:\/\/(?:www\.)?nextincep\.wpenginepowered\.com(?!\/wp-content\/)/gi,
+      'https://inceptivesdigital.com'
+    )
+    if (routeSlug && WP_SLUG_ALIASES[routeSlug]) {
+      schemaStr = schemaStr.split(WP_SLUG_ALIASES[routeSlug]).join(routeSlug)
+    }
+    schemaEl.textContent = schemaStr
   }
 }
 
@@ -291,7 +301,7 @@ export default function BlogDetailPage() {
         setPost(instantFormatted)
         setNotFound(false)
         setLoading(false)
-        applyYoastSeoToHead(cachedRaw, instantFormatted)
+        applyYoastSeoToHead(cachedRaw, instantFormatted, slug)
         if (fromInitialSsr && !silent) return
       } else if (!silent) {
         setLoading(true)
@@ -342,7 +352,7 @@ export default function BlogDetailPage() {
         setPost(formatted)
         setNotFound(false)
         setLoading(false)
-        applyYoastSeoToHead(p, formatted)
+        applyYoastSeoToHead(p, formatted, slug)
 
         // Fetch full reviewer bio asynchronously without blocking article render
         if (formatted.reviewerId > 0) {

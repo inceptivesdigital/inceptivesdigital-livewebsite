@@ -44,7 +44,7 @@ export default function StartupAppDevelopmentPage() {
     setMeta(
       'link[rel="canonical"]',
       'href',
-      'https://nextincep.wpenginepowered.com/startup-app-development-company/'
+      'https://inceptivesdigital.com/startup-app-development-company'
     )
 
     window.scrollTo(0, 0)

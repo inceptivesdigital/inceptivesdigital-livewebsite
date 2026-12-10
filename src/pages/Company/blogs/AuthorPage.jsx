@@ -202,7 +202,10 @@ function applyAuthorYoastSeo(user, fallbackSlug, currentPage) {
       schemaEl.type = 'application/ld+json'
       document.head.appendChild(schemaEl)
     }
-    schemaEl.textContent = JSON.stringify(yoast.schema)
+    schemaEl.textContent = JSON.stringify(yoast.schema).replace(
+      /https?:\/\/(?:www\.)?nextincep\.wpenginepowered\.com(?!\/wp-content\/)/gi,
+      'https://inceptivesdigital.com'
+    )
   }
 }
 

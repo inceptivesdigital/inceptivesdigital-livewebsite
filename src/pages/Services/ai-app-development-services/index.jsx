@@ -37,7 +37,7 @@ export default function AiAppDevelopmentServicesPage() {
     setMeta(
       'link[rel="canonical"]',
       'href',
-      'https://nextincep.wpenginepowered.com/ai-app-development-services/'
+      'https://inceptivesdigital.com/ai-app-development-services'
     )
 
     window.scrollTo(0, 0)

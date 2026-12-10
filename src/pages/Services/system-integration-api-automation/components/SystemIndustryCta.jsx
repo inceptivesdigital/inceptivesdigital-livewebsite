@@ -12,7 +12,7 @@ export default function SystemIndustryCta() {
         </div>
         <a
           href="#contact"
-          className="inline-flex shrink-0 items-center justify-center bg-[#111214] px-7 py-3.5 text-sm font-semibold text-[#00CE44] transition-colors hover:bg-black"
+          className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#18191d] px-7 py-3.5 text-sm font-semibold text-[#00CE44] transition-colors hover:bg-black"
         >
           Start System Integration <span className="ml-2" aria-hidden="true">→</span>
         </a>

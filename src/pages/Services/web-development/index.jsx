@@ -778,34 +778,19 @@ export default function WebDevelopmentPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {WHY_CHOOSE.map((card, idx) => {
-              const isHighlighted = idx === 4
-              return (
-                <div
-                  key={card.title}
-                  className={`rounded-[16px] p-7 text-center flex flex-col justify-center ${
-                    isHighlighted
-                      ? 'bg-[#00CE44] text-black'
-                      : 'bg-[#1c1c1e] text-white'
-                  }`}
-                >
-                  <h3
-                    className={`text-lg sm:text-xl font-bold mb-3 ${
-                      isHighlighted ? 'text-black' : 'text-[#00CE44]'
-                    }`}
-                  >
-                    {card.title}
-                  </h3>
-                  <p
-                    className={`text-sm leading-relaxed font-normal ${
-                      isHighlighted ? 'text-black/90' : 'text-white/85'
-                    }`}
-                  >
-                    {card.desc}
-                  </p>
-                </div>
-              )
-            })}
+            {WHY_CHOOSE.map((card) => (
+              <div
+                key={card.title}
+                className="rounded-[16px] p-7 text-center flex flex-col justify-center bg-[#1c1c1e] text-white"
+              >
+                <h3 className="text-lg sm:text-xl font-bold mb-3 text-[#00CE44]">
+                  {card.title}
+                </h3>
+                <p className="text-sm leading-relaxed font-normal text-white/85">
+                  {card.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

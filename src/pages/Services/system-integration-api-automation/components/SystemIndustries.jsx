@@ -73,13 +73,13 @@ export default function SystemIndustries() {
             Every industry depends on connected systems. We build integrations that remove manual data transfer and unify operations across platforms and tools.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-px overflow-hidden border border-[#26282d] bg-[#26282d] shadow-2xl sm:grid-cols-2 lg:grid-cols-3 items-stretch auto-rows-fr">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch auto-rows-fr">
           {industries.map(({ icon, alt, title, items }) => (
             <article
               key={title}
-              className="group flex h-full min-h-[300px] flex-col justify-start bg-[#18191d] p-6 transition-all duration-300 hover:bg-[#00CE44] sm:p-7 lg:min-h-[330px] xl:p-8"
+              className="group flex h-full flex-col justify-start rounded-2xl border border-white/10 bg-[#18191d] p-6 transition-all duration-300 hover:bg-[#00CE44] sm:p-7"
             >
-              <div className="mb-6 flex h-[35px] w-[35px] shrink-0 items-center justify-start sm:mb-8">
+              <div className="mb-5 flex h-[35px] w-[35px] shrink-0 items-center justify-start">
                 <img
                   src={icon}
                   alt={alt}
@@ -87,7 +87,7 @@ export default function SystemIndustries() {
                   loading="lazy"
                 />
               </div>
-              <h3 className="mb-3 text-[22px] font-bold leading-tight text-[#00CE44] transition-colors duration-300 group-hover:text-black sm:text-[25px]">
+              <h3 className="mb-3 text-[20px] font-bold leading-tight text-[#00CE44] transition-colors duration-300 group-hover:text-black sm:text-[22px]">
                 {title}
               </h3>
               <ul className="list-disc space-y-1.5 pl-4 text-[15px] leading-relaxed text-slate-300 transition-colors duration-300 group-hover:text-black sm:text-base">

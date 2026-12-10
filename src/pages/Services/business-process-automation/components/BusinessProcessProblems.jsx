@@ -82,11 +82,11 @@ const problems = [
 
 export default function BusinessProcessProblems() {
   return (
-    <section className="bg-[#0d0e11] py-16 text-white sm:py-24">
+    <section className="bg-[#1d1d1d] py-16 text-white sm:py-24">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 md:px-16 lg:px-20">
         <div className="mx-auto mb-12 max-w-4xl text-center sm:mb-16">
           <h2 className="mb-4 text-[28px] font-bold leading-tight tracking-tight sm:text-[36px] lg:text-[40px]">
-            Operational Bottlenecks That Break Process Execution
+            Operational Bottlenecks That Break <span className="text-[#00CE44]">Process Execution</span>
           </h2>
           <p className="text-[15px] leading-relaxed text-white/80 sm:text-[17px]">
             Most operational issues come from processes that were never designed for manual execution at scale.
@@ -94,9 +94,9 @@ export default function BusinessProcessProblems() {
         </div>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {problems.map(({ icon: Icon, title, description, impacts, outcome }) => (
-            <article key={title} className="rounded-2xl border border-white/5 bg-[#191a1e] p-6 sm:p-7">
+            <article key={title} className="rounded-2xl border border-white/10 bg-[#121316] p-6 sm:p-7">
               <Icon className="mb-5 h-9 w-9 text-[#00CE44]" strokeWidth={1.7} aria-hidden="true" />
-              <h3 className="mb-3 text-lg font-bold leading-tight text-white sm:text-xl">{title}</h3>
+              <h3 className="mb-3 text-lg font-bold leading-tight text-[#00CE44] sm:text-xl">{title}</h3>
               <p className="mb-4 text-sm leading-relaxed text-white/75">{description}</p>
               <p className="mb-2 text-sm font-semibold text-[#00CE44]">Impact</p>
               <ul className="mb-5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-white/75">

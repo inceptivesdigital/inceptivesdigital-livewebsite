@@ -2,16 +2,8 @@ import { Link } from 'react-router-dom'
 
 export default function EducationHero() {
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-start overflow-hidden bg-[#000000] text-white pt-28 sm:pt-32 lg:pt-36 pb-16">
-      <img
-        src="/assets/education/education-banner.png"
-        alt=""
-        fetchPriority="high"
-        decoding="sync"
-        className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
-        aria-hidden="true"
-      />
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px] relative z-10 text-center">
+    <section className="hero-auto-height relative flex flex-col items-center justify-start overflow-hidden bg-[#000000] text-white pt-28 sm:pt-32 lg:pt-36 pb-0">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px] relative z-20 text-center">
         <div className="max-w-5xl mx-auto flex flex-col items-center">
           {/* Centered Green Eyebrow H1 */}
           <h1 className="text-base sm:text-lg lg:text-[20px] font-bold text-[#00CE44] tracking-normal mb-3">
@@ -44,6 +36,17 @@ export default function EducationHero() {
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* Hero Showcase Image below text so it never overlaps */}
+      <div className="relative z-0 w-full -mt-8 sm:-mt-14 lg:-mt-24 pointer-events-none select-none">
+        <img
+          src="/assets/education/education-banner.png"
+          alt="Education App Development Showcase"
+          fetchPriority="high"
+          decoding="sync"
+          className="w-full h-auto object-cover object-bottom block"
+        />
       </div>
     </section>
   )

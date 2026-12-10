@@ -37,7 +37,7 @@ export default function AiChatbotDevelopmentServicesPage() {
     setMeta(
       'link[rel="canonical"]',
       'href',
-      'https://nextincep.wpenginepowered.com/ai-chatbot-development-services/'
+      'https://inceptivesdigital.com/ai-chatbot-development-services'
     )
 
     window.scrollTo(0, 0)

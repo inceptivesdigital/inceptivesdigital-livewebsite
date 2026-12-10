@@ -34,15 +34,17 @@ export default function AutomationImpact() {
           </div>
           <a
             href="#contact"
-            className="inline-flex min-h-11 items-center justify-center self-start bg-[#111214] px-7 py-3 text-sm font-semibold text-[#00CE44] transition-colors hover:bg-black lg:self-auto"
+            className="inline-flex min-h-11 items-center justify-center self-start rounded-xl bg-[#18191d] px-7 py-3 text-sm font-semibold text-[#00CE44] transition-colors hover:bg-black lg:self-auto"
           >
             Book an AI Consultation
           </a>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {outcomes.map(({ value, description }) => (
-            <article key={value} className="rounded-xl bg-[#00a93b] p-5 sm:p-6">
-              <p className="mb-2 text-5xl font-extrabold leading-none tracking-tight sm:text-6xl">{value}</p>
+            <article key={value} className="rounded-2xl bg-[#00a93b] p-5 sm:p-6">
+              <div className="mb-3 text-[44px] sm:text-[56px] lg:text-[64px] font-extrabold leading-none tracking-tight text-black">
+                {value}
+              </div>
               <p className="text-sm leading-relaxed text-black/85">{description}</p>
             </article>
           ))}

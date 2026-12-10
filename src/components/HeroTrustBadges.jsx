@@ -23,7 +23,7 @@ const badges = [
 
 export default function HeroTrustBadges({ className = '' }) {
   return (
-    <div className={`flex flex-wrap items-center gap-7 sm:gap-10 ${className}`}>
+    <div className={`mt-[20px] flex flex-wrap items-center gap-7 sm:gap-10 ${className}`}>
       {badges.map((badge) => (
         <a
           key={badge.name}

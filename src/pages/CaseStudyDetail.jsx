@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, CheckCircle2, TrendingUp, Zap, Shield, Cpu } from 'lucide-react'
 import BookingCTA from '../components/BookingCTA'
@@ -70,9 +71,32 @@ export default function CaseStudyDetail() {
 
   const study = studies[slug] || studies['halwar-connect']
 
+  useEffect(() => {
+    const pageTitle = `${study.title} Case Study | Inceptives Digital`
+    const canonicalSlug = slug || 'halwar-connect'
+    document.title = pageTitle
+
+    let metaDesc = document.querySelector('meta[name="description"]')
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta')
+      metaDesc.setAttribute('name', 'description')
+      document.head.appendChild(metaDesc)
+    }
+    metaDesc.setAttribute('content', study.desc)
+
+    let canonical = document.querySelector('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+    canonical.setAttribute('href', `https://inceptivesdigital.com/portfolio/${canonicalSlug}`)
+    window.scrollTo(0, 0)
+  }, [slug, study.desc, study.title])
+
   return (
     <div className="case-study-page pb-20">
-      <section className="px-4 sm:px-6 lg:px-8 mb-16">
+      <section className="hero-auto-height px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 mb-16">
         <div className="w-full mx-auto max-w-[1440px]">
           <Link
             to="/portfolio"

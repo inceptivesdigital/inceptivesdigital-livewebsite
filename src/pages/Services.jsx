@@ -75,7 +75,7 @@ export default function Services() {
     setMeta('meta[property="og:description"]', 'content', description)
     setMeta('meta[name="twitter:title"]', 'content', title)
     setMeta('meta[name="twitter:description"]', 'content', description)
-    setMeta('link[rel="canonical"]', 'href', 'https://nextincep.wpenginepowered.com/services')
+    setMeta('link[rel="canonical"]', 'href', 'https://inceptivesdigital.com/services')
 
     window.scrollTo(0, 0)
   }, [])
